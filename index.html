@@ -465,6 +465,67 @@ a.btn{text-decoration:none}
 .tq-back{border:1px solid var(--bd2);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:20px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;margin:0 0 10px}
 @media(max-width:420px){.tq-tile{min-height:120px;padding:14px 12px}}
 .tq-act{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;font-size:13.5px}.tq-act small{display:block;font-size:12px}.tq-act.pc{opacity:.8}
+/* v5.7.0 · Análisis de proyecto + Visitas del cliente */
+.ap-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ap-note{border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.07);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}.ap-note.er{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.07)}
+.ap-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;margin-bottom:16px}
+.ap-num{font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--tx2);margin-top:6px}.ap-meta b{color:var(--tx)}
+.ap-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ap-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;border-radius:8px;padding:3px 9px;white-space:nowrap}
+.ap-chip.ok{background:rgba(34,197,94,.14);color:var(--ok)}.ap-chip.wa{background:rgba(245,158,11,.15);color:var(--wa)}.ap-chip.er{background:rgba(239,68,68,.14);color:var(--er)}.ap-chip.in{background:rgba(56,189,248,.14);color:var(--pri)}.ap-chip.nn{background:rgba(148,163,184,.16);color:var(--tx2)}
+.ap-chip.kC{background:rgba(239,68,68,.15);color:#ef4444}.ap-chip.kM{background:rgba(249,115,22,.15);color:#f97316}.ap-chip.km{background:rgba(234,179,8,.16);color:#ca8a04}.ap-chip.kE{background:rgba(148,163,184,.18);color:var(--tx2)}
+.ap-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}.ap-tiles.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ap-t{border-radius:16px;padding:14px 15px;position:relative;overflow:hidden}
+.ap-t .l{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.88}
+.ap-t .v{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:4px 0 2px}.ap-t .v em{font-size:14px;font-style:normal;opacity:.75;margin-left:4px}
+.ap-t p{margin:0;font-size:12.5px;font-weight:600;opacity:.92}
+.ap-t.t1{background:linear-gradient(135deg,#0ea5e9,#1d4ed8);color:#eaf6ff}.ap-t.t2{background:linear-gradient(135deg,#22c55e,#15803d);color:#eafff1}.ap-t.t3{background:linear-gradient(135deg,#f97316,#c2410c);color:#fff4ea}.ap-t.t4{background:linear-gradient(135deg,#8b5cf6,#5b21b6);color:#f3ecff}.ap-t.t5{background:linear-gradient(135deg,#f59e0b,#b45309);color:#2a1300}
+.ap-t:after{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at 92% 0,rgba(255,255,255,.26),transparent 65%);pointer-events:none}
+.ap-lec{display:grid;gap:8px}
+.ap-lec>div{display:flex;gap:11px;align-items:flex-start;background:var(--card2);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.45}
+.ap-lec>div>i{width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:6px;flex:none}.ap-lec>div>div{min-width:0}.ap-lec b{display:block;color:var(--tx)}.ap-lec span{color:var(--tx2)}
+.ap-route{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;padding-top:4px}
+.ap-line{position:absolute;left:4%;right:4%;top:37px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ok) var(--p),var(--bd2) var(--p))}
+.ap-st{position:relative;text-align:center;cursor:pointer;border-radius:14px;padding:8px 2px;border:1px solid transparent;transition:.15s}
+.ap-st:hover,.ap-st.sel{background:var(--hov);border-color:var(--bd2)}
+.ap-st .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;font-size:13px;position:relative;z-index:1;border:3px solid var(--c);background:var(--card);color:var(--c)}
+.ap-st.term .dot{background:var(--c);color:#04121a}
+.ap-st.curso .dot:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--c);animation:apPu 1.8s infinite}
+@keyframes apPu{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+.ap-st .n{font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-st .h{font-size:11px;color:var(--tx2)}
+.ap-st .bdg{display:flex;justify-content:center;gap:3px;margin-top:4px;flex-wrap:wrap}.ap-st .bdg i{width:8px;height:8px;border-radius:50%}.ap-st .bdg i.q{border-radius:2px}
+.ap-det{margin-top:12px;background:var(--card2);border:1px solid var(--bd2);border-radius:12px;padding:12px 14px}
+.ap-fig{width:100%;overflow:hidden}.ap-fig svg{display:block}
+.ap-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--tx3);margin-top:8px}.ap-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.ap-leg i.dm{transform:rotate(45deg);border-radius:1px}
+.ap-hm{display:grid;gap:4px}
+.ap-hm .r{display:grid;grid-template-columns:minmax(120px,170px) repeat(var(--n),minmax(0,1fr)) 46px;gap:4px;align-items:center;font-size:13px}
+.ap-hm .c{height:34px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--hov);color:var(--tx3)}.ap-hm .c.on{color:#fff}
+.ap-hm .hd{font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:700}.ap-hm .r>b{text-align:center}
+.ap-vis{margin-bottom:12px}.ap-vh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;margin-bottom:5px}
+.ap-uq{display:flex;flex-wrap:wrap;gap:4px}.ap-uq i{width:17px;height:17px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:12px}.ap-uq i.ok{background:rgba(34,197,94,.16);color:#22c55e}
+.ap-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:16px}
+.ap-pc{cursor:pointer;transition:.15s}.ap-pc:hover{border-color:rgba(56,189,248,.45);transform:translateY(-2px)}
+.ap-pt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ap-nn{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.ap-mini{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--tx2);margin-top:10px}.ap-mini b{color:var(--tx)}
+.ap-sv{display:flex;gap:3px}.ap-sv span{min-width:22px;text-align:center;border-radius:6px;color:#fff;font-weight:800;font-size:12px;padding:1px 5px}
+.ap-fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.ap-ot td{vertical-align:top}.ap-ot select[data-ap=tipo]{min-width:128px}.ap-ot select[data-ap=zona]{min-width:190px}.ap-ot select[data-ap=criticidad]{min-width:112px}.ap-ot select[data-ap=ya_registrada]{min-width:205px}.ap-ot select[data-ap=estado]{min-width:118px}.ap-ot textarea{resize:vertical}
+#apTip{position:fixed;pointer-events:none;z-index:9999;background:#0b1424f2;color:#F5F7FA;border:1px solid #2b4167;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.45;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+@media(max-width:1200px){.ap-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.ap-route{grid-template-columns:repeat(5,minmax(0,1fr))}.ap-line{display:none}}
+@media(max-width:820px){.ap-hero{grid-template-columns:1fr}.ap-tiles,.ap-tiles.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-fg{grid-template-columns:1fr}.ap-route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#printSheet.apm{font-family:Arial,Helvetica,sans-serif;text-align:left!important;padding:0!important;color:#000;font-size:11px}
+#printSheet.apm table{border-collapse:collapse;width:100%;margin-bottom:8px}
+#printSheet.apm td,#printSheet.apm th{border:1px solid #444;padding:4px 6px;vertical-align:top}
+#printSheet.apm .hd .lg{width:32mm;text-align:center}#printSheet.apm .hd .lg img{max-width:28mm;max-height:16mm}
+#printSheet.apm .hd .ti{text-align:center}#printSheet.apm .hd .ti small{display:block;font-size:10px;letter-spacing:.1em}#printSheet.apm .hd .ti b{font-size:15px}
+#printSheet.apm .hd .cv{width:45mm}#printSheet.apm .hd .cv div{display:flex;justify-content:space-between;gap:6px}
+#printSheet.apm span{display:block;font-size:9px;text-transform:uppercase;color:#555}
+#printSheet.apm .ob th{background:#0B6FA4;color:#fff;font-size:10px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet.apm .rs td{text-align:center}#printSheet.apm .rs b{font-size:15px}
+#printSheet.apm .fm td{height:22mm;vertical-align:bottom;text-align:center;font-size:10px;width:33%}
+#printSheet.apm .cf{margin:4px 0 8px;font-size:11px}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -1377,7 +1438,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.6.4';
+const APP_VER='5.7.0';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -1480,8 +1541,8 @@ async function fotosZip(){
 const AU='Auditoría',G_=['Gerencia'],GS=['Gerencia','Supervisor',AU],GSC=['Gerencia','Supervisor','Calidad',AU],GA=['Gerencia',AU];
 const NAV=[
 {g:'Operación',items:[['captura','Captura rápida','clock',['Gerencia','Supervisor','Técnico',AU]],['faltantes','Horas faltantes','warn',['Gerencia','Supervisor','Técnico',AU]],['supervisor','Panel de supervisor','users',GS],['revision','Revisión de registros','check',['Gerencia','Supervisor']],['registros','Registros','db',GSC],['alertas','Alertas','bell',GS]]},
-{g:'Análisis',items:[['dashboard','Panel de Gerencia','dash',GS],['etapas','Comparar etapas','layers',GS],['retrabajo','Retrabajo','redo',GSC],['desempeno','Desempeño','trend',GSC],['auditoria','Auditoría','search',['Gerencia',AU]],['hist','Histórico anterior','cal',GA]]},
-{g:'Gestión',items:[['proyectos','Proyectos','folder',GSC],['expectativas','Expectativas','sliders',GS],['tecnicos','Técnicos','user',GA],['turnos','Turnos','cal',GS],['hallazgos','Hallazgos','flag',GSC],['liberaciones','Liberaciones','check',GSC],['vivo','Proyecto en vivo','dash',GSC],['calidad','Gestión de Calidad','trend',GSC]]},
+{g:'Análisis',items:[['dashboard','Panel de Gerencia','dash',GS],['analisis','Análisis de proyecto','search',GSC],['etapas','Comparar etapas','layers',GS],['retrabajo','Retrabajo','redo',GSC],['desempeno','Desempeño','trend',GSC],['auditoria','Auditoría','search',['Gerencia',AU]],['hist','Histórico anterior','cal',GA]]},
+{g:'Gestión',items:[['proyectos','Proyectos','folder',GSC],['expectativas','Expectativas','sliders',GS],['tecnicos','Técnicos','user',GA],['turnos','Turnos','cal',GS],['hallazgos','Hallazgos','flag',GSC],['liberaciones','Liberaciones','check',GSC],['vivo','Proyecto en vivo','dash',GSC],['calidad','Gestión de Calidad','trend',GSC],['visitas','Visitas del cliente','users',GSC]]},
 {g:'Sistema',items:[['respaldo','Copia de seguridad','down',['Gerencia','Supervisor','Calidad']],['catalogo','Etapas y actividades','layers',GA],['listas','Otro tiempo y líneas','sliders',GA],['ajustes','Ajustes y QR','qr',G_]]}];
 const ALLN=NAV.flatMap(g=>g.items.map(i=>({id:i[0],t:i[1],ic:i[2],r:i[3],g:g.g})));
 const PAGES={auditoria:pAuditoria,faltantes:pFaltantes,expectativas:pExpectativas,captura:pCaptura,supervisor:pSupervisor,revision:pRevision,registros:pRegistros,alertas:pAlertas,respaldo:pRespaldo,dashboard:pDashboard,etapas:pEtapas,retrabajo:pRetrabajo,proyectos:pProyectos,tecnicos:pTecnicos,turnos:pTurnos,hallazgos:pHallazgos,ajustes:pAjustes,catalogo:pCatalogo,listas:pListas,hist:pHist};
@@ -1519,6 +1580,7 @@ function renderPage(keep){
  const p=$('#page');p.innerHTML=h;p.classList.remove('fade');if(!keep){void p.offsetWidth;p.classList.add('fade')}
  if(U.page==='ajustes')drawQR('#qrhost',200);
  if(U.page==='vivo')vvMount();
+ if(U.page==='analisis'&&typeof apMount==='function')apMount();
  if(U.page==='desempeno'&&typeof DSV!=='undefined')DSV.post();
  scrollTo(0,keep?y:0);
 }
@@ -3711,7 +3773,8 @@ const isBak=()=>!!(NB.perfil&&['Gerencia','Calidad','Supervisor'].includes(NB.pe
 
 /* ---------- Copia de seguridad (archivo .sql que se restaura pegándolo en el Editor SQL de Supabase) ---------- */
 const BAK_CLAVE={etapas:'nombre',actividades:'codigo',catalogo_causas:'nombre',catalogo_origenes:'nombre',catalogo_otro_tiempo:'nombre',catalogo_ausencias:'nombre',catalogo_esperas:'nombre',catalogo_lineas_montaje:'nombre'};
-const BAK_TABLAS=[['ajustes','clave'],['etapas','orden'],['actividades','orden'],['catalogo_causas','orden'],['catalogo_origenes','orden'],['catalogo_otro_tiempo','orden'],['catalogo_ausencias','orden'],['catalogo_esperas','orden'],['catalogo_lineas_montaje','orden'],['turnos','creado.asc,id.asc'],['turno_dias','turno_id.asc,dia.asc'],['tecnicos','codigo.asc'],['proyectos','numero.asc'],['expectativas_etapa','proyecto_id.asc,etapa.asc'],['hallazgos','codigo.asc'],['hallazgo_historial','id.asc'],['hallazgo_fotos','subido_en.asc'],['programacion','semana.asc,tecnico_id.asc,dia.asc'],['registros_hh','registrado_en.asc,id.asc'],['liberaciones','creado_en.asc,codigo.asc'],['liberacion_historial','id.asc'],['historial','id.asc']];
+const BAK_OPC=['hallazgo_clasif','visitas_cliente','visita_obs'];
+const BAK_TABLAS=[['ajustes','clave'],['etapas','orden'],['actividades','orden'],['catalogo_causas','orden'],['catalogo_origenes','orden'],['catalogo_otro_tiempo','orden'],['catalogo_ausencias','orden'],['catalogo_esperas','orden'],['catalogo_lineas_montaje','orden'],['turnos','creado.asc,id.asc'],['turno_dias','turno_id.asc,dia.asc'],['tecnicos','codigo.asc'],['proyectos','numero.asc'],['expectativas_etapa','proyecto_id.asc,etapa.asc'],['hallazgos','codigo.asc'],['hallazgo_historial','id.asc'],['hallazgo_fotos','subido_en.asc'],['programacion','semana.asc,tecnico_id.asc,dia.asc'],['registros_hh','registrado_en.asc,id.asc'],['liberaciones','creado_en.asc,codigo.asc'],['liberacion_historial','id.asc'],['historial','id.asc'],['hallazgo_clasif','codigo.asc'],['visitas_cliente','fecha.asc,id.asc'],['visita_obs','visita_id.asc,orden.asc']];
 async function nbBackup(){
  if(!isBak()){toast('Tu rol no puede descargar la copia de seguridad.','wa');return}
  if(NB.bak)return;NB.bak=true;toast('Preparando la copia de seguridad… puede tardar unos segundos.','ok');
@@ -3721,7 +3784,7 @@ async function nbBackup(){
   const TBL=isGer()?[...BAK_TABLAS,['hist_hh','id.asc']]:BAK_TABLAS;
   for(const [t,ord] of TBL){
    const q=ord.includes('.')||ord.includes(',')?'select=*&order='+ord:'select=*&order='+ord+'.asc';
-   let rows;try{rows=await nbSel(t,q)}catch(e0){if(t==='hist_hh'){rows=[];NB.bakAv=1}else{e0.tabla=t;throw e0}}
+   let rows;try{rows=await nbSel(t,q)}catch(e0){if(t==='hist_hh'){rows=[];NB.bakAv=1}else if(BAK_OPC.includes(t)){rows=[]}else{e0.tabla=t;throw e0}}
    cuenta[t]=(t==='hist_hh'&&NB.bakAv)?'NO INCLUIDA (error al leerla)':rows.length;
    for(let i=0;i<rows.length;i+=400){
     let js=JSON.stringify(rows.slice(i,i+400));let tag='j';while(js.includes('$'+tag+'$'))tag+='x';
@@ -4622,6 +4685,302 @@ function pCalidad(){
  <div class="g12"><div class="c5">${nq}</div><div class="c7">${aten}</div></div>`}
 Object.assign(A,{cqPer:t=>{cqQ().per=t.dataset.v;renderPage(true)}});
 PAGES.calidad=pCalidad;
+
+/* ===================== v5.7.0 · Análisis de proyecto + Visitas del cliente ===================== */
+const AP_SEV={C:['Crítico','#ef4444'],M:['Mayor','#f97316'],m:['Menor','#eab308'],E:['Estético','#94a3b8']};
+const AP_SEVK=['C','M','m','E'];
+const AP_ZONAS=['Pozuelo / válvula interna','Cordón del robot','Recirculación','Manholes','Couplings y uniones','Drenaje','Escalera, pasarela y rejillas','Bastidor / chasis','Caps y hombros','Interior y rompeolas','Cuerpo (soldadura general)'];
+const AP_ZE={'Pozuelo / válvula interna':'Armado','Manholes':'Armado','Recirculación':'Armado','Couplings y uniones':'Armado','Drenaje':'Armado','Escalera, pasarela y rejillas':'Armado','Bastidor / chasis':'Soldadura','Caps y hombros':'Soldadura','Interior y rompeolas':'Soldadura','Cuerpo (soldadura general)':'Soldadura','Cordón del robot':'Soldador automático'};
+const AP_TIPOS=['Inspección en proceso','Inspección final antes de entrega','Reinspección después del lavado','Prueba neumática / hidrostática','Otra'];
+const AP_REG={SI:['Ya registrada (igual)','#38BDF8'],PARCIAL:['Ya registrada (mismo tipo)','#2563eb'],DESPUES:['Vista, registrada después','#8B5CF6'],NO:['No estaba registrada','#475569']};
+const AP_RES=['Conforme','Con observaciones','No conforme'];
+const AP_META=90;
+const AP={clas:[],vis:[],obs:[],t:0,busy:false,err:'',v:'uno',p:'',et:null,vp:''};
+const apSh=e=>({'Soldador automático':'Sold. aut.','Corrección de hallazgos':'Correcc.','Limpieza mecánica':'Limpieza','Lavado jabonoso y químico':'Lavado','Corte láser':'Corte'}[e]||e);
+const apD=s=>{if(!s)return '—';const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const d=String(s).slice(0,10);return (+d.slice(8,10))+' '+m[+d.slice(5,7)-1]+(d.slice(0,4)!==today().slice(0,4)?' '+d.slice(2,4):'')};
+const apDD=(a,b)=>Math.round((new Date(String(b).slice(0,10))-new Date(String(a).slice(0,10)))/864e5);
+const apCanW=()=>!NB.guest&&!isAud()&&can(['Gerencia','Calidad']);
+
+async function apLoad(force){
+ if(S.demo||NB.guest||!NB.sess){return}
+ if(AP.busy||(!force&&Date.now()-AP.t<20000))return;AP.busy=true;
+ try{
+  const [c,v,o]=await Promise.all([nbSel('hallazgo_clasif','select=*'),nbSel('visitas_cliente','select=*&order=fecha.asc'),nbSel('visita_obs','select=*&order=orden.asc')]);
+  AP.clas=c||[];AP.vis=v||[];AP.obs=o||[];AP.err=''}
+ catch(e){AP.err=/hallazgo_clasif|visitas_cliente|visita_obs|does not exist|schema cache/i.test(e.message||'')?'sql':(e.message||'Error')}
+ AP.t=Date.now();AP.busy=false;
+ if(typeof VV_CHKT!=='undefined'&&Date.now()-VV_CHKT>20000&&typeof nbReloadChk==='function'){VV_CHKT=Date.now();await nbReloadChk(true)}
+ if(['analisis','visitas'].includes(U.page))renderPage(true)}
+
+/* ---------- datos por proyecto ---------- */
+function apClas(code){return AP.clas.find(x=>x.codigo===code)||null}
+function apHall(p){return S.hallazgos.filter(h=>h.proy===p.num&&h.estado!=='Anulado').map(h=>{const c=apClas(h.codigo);return{...h,crit:c&&c.criticidad||'',zona:c&&c.zona||'',cerr:h.estado==='Cerrado'?(hDate(h.cierEn)||h.fecha):''}})}
+function apCli(p){const V=AP.vis.filter(v=>v.proyecto===p.num);return{V,O:AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}))}}
+function apStages(p){const c=vvCalc(p);const fin=p.estado&&p.estado!=='Activo';const H=apHall(p);
+ const ets=VV_ET.slice();H.forEach(h=>{if(h.etapa&&!ets.includes(h.etapa))ets.push(h.etapa)});
+ return{c,rows:ets.map(e=>{const r=c.rows.find(x=>x.e===e)||{e,real:0,exp:0,pct:0,lib:null,ok:false,cerr:false};
+  const L=(S.lib||[]).filter(l=>l.proy===p.num&&l.etapa===e&&l.estado!=='Anulada');
+  const st=fin||r.ok||r.cerr||r.pct>=1?'term':(r.real>0||r.pct>0||L.length)?'curso':'pend';
+  return{...r,e,st,L,H:H.filter(h=>h.etapa===e)}})}}
+function apCalc(p){
+ const S0=apStages(p),H=apHall(p),{V,O}=apCli(p);
+ const R=live().filter(r=>r.proy===p.num);const hh=sum(R.filter(isProd)),ret=sum(R.filter(r=>r.clase==='retrabajo'));
+ const tecs=new Set(R.map(r=>r.tec)).size;const dia={};R.filter(isProd).forEach(r=>{dia[r.fecha]=(dia[r.fecha]||0)+(+r.horas||0)});
+ const L=(S.lib||[]).filter(l=>l.proy===p.num&&l.estado!=='Anulada');
+ const lib=L.filter(l=>l.estado==='Liberada').length,rech=L.filter(l=>l.estado==='Rechazada').length;
+ const dec=L.filter(l=>l.decEn&&l.creado).map(l=>(new Date(l.decEn)-new Date(l.creado))/36e5).filter(x=>x>=0);
+ const hAbL=H.filter(hAb);const critAb=hAbL.filter(h=>h.crit==='C').length,mayAb=hAbL.filter(h=>h.crit==='M').length,sinC=H.filter(h=>!h.crit).length;
+ const obs=O.filter(o=>(o.tipo||'Observación')!=='Conformidad'),conf=O.filter(o=>o.tipo==='Conformidad');
+ const cliAb=obs.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
+ const reg=obs.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
+ const fin=p.estado&&p.estado!=='Activo';const atraso=!fin&&p.entrega&&p.entrega<today()?apDD(p.entrega,today()):0;const restan=!fin&&p.entrega&&p.entrega>=today()?apDD(today(),p.entrega):null;
+ return{...S0,av:Math.round(S0.c.total*100),H,V,O,obs,conf,cliAb,reg,hh,ret,tecs,dia,L,lib,rech,dec:dec.length?dec.reduce((a,b)=>a+b,0)/dec.length:null,hAbL,critAb,mayAb,sinC,atraso,restan,fin,sinCAb:hAbL.filter(h=>!h.crit).length,gate:!(critAb||mayAb)&&!hAbL.some(h=>!h.crit)}}
+
+function apAnalisis(p,k){const A=[];const add=(n,t,s)=>A.push({n,t,s});
+ if(k.atraso)add('er',`Entrega vencida hace ${k.atraso} día${k.atraso>1?'s':''}`,`La fecha de entrega era el ${apD(p.entrega)} y el avance va en ${k.av} %. Si el tanque ya salió, actualiza su estado en Proyectos.`);
+ else if(k.restan!=null&&k.restan<=7)add('wa',`Faltan ${k.restan} días para la entrega`,`Avance: ${k.av} %.`);
+ if(k.critAb)add('er',`${k.critAb} hallazgo${k.critAb>1?'s':''} crítico${k.critAb>1?'s':''} abierto${k.critAb>1?'s':''}: no está listo para la visita final`,'El Quality Gate pide cerrarlos antes de llamar al cliente.');
+ else if(k.mayAb)add('wa',`${k.mayAb} hallazgo${k.mayAb>1?'s':''} mayor${k.mayAb>1?'es':''} abierto${k.mayAb>1?'s':''}`,'Se deben cerrar antes de pedir la visita final.');
+ else if(k.H.length&&!k.sinC)add('ok','Sin críticos ni mayores abiertos','El Quality Gate permite pedir la visita final.');
+ if(k.sinC)add('in',`${k.sinC} hallazgo${k.sinC>1?'s':''} sin clasificar`,'Asígnales criticidad y zona en la tabla «Hallazgos del proyecto» para que cuenten en el análisis.');
+ if(k.cliAb.length)add(k.cliAb.some(o=>o.criticidad==='C')?'er':'wa',`${k.cliAb.length} observación${k.cliAb.length>1?'es':''} del cliente sin cerrar`,k.cliAb.slice(0,3).map(o=>esc(o.texto)).join(' · '));
+ const byZ={};[...k.H.map(h=>h.zona),...k.obs.map(o=>o.zona)].filter(Boolean).forEach(z=>byZ[z]=(byZ[z]||0)+1);const zt=Object.entries(byZ).sort((a,b)=>b[1]-a[1])[0];
+ if(zt&&zt[1]>=2)add('wa',`La zona con más hallazgos es «${esc(zt[0])}» (${zt[1]})`,'Sumando hallazgos internos y observaciones del cliente.');
+ if(k.L.length){const pr=Math.round(100*k.lib/k.L.length);add(k.rech?'wa':'ok',`${k.lib} de ${k.L.length} liberaciones aprobadas (${pr} %)`,k.rech?`${k.rech} rechazada${k.rech>1?'s':''}: ${k.L.filter(l=>l.estado==='Rechazada').map(l=>esc(l.etapa)+(l.obs?' ('+esc(l.obs.slice(0,70))+')':'')).join('; ')}.`:'Todas las solicitudes decididas pasaron a la primera.');
+  if(k.dec!=null)add(k.dec<=24?'ok':'wa',`Calidad decide una liberación en ${k.dec<1?Math.round(k.dec*60)+' min':nf(k.dec,1)+' h'} en promedio`,'Desde que Producción la solicita hasta que el inspector la decide.')}
+ if(k.obs.length){const pr=Math.round(100*k.reg/k.obs.length);add(pr>=AP_META?'ok':pr>=50?'wa':'er',`Cliente: ${k.obs.length} observaciones, ${pr} % ya estaban en nuestro registro`,`${k.obs.filter(o=>o.criticidad==='C').length} críticas. Meta: ${AP_META} % registradas antes de la visita.`)}
+ if(k.hh&&k.ret){const pr=100*k.ret/k.hh;add(pr>8?'er':'wa',`Retrabajo: ${nf(k.ret,1)} HH (${nf(pr,1)} % de las horas del proyecto)`,'Horas registradas como retrabajo.')}
+ const dev=k.rows.filter(s=>s.exp>0&&s.real>s.exp*1.15).sort((a,b)=>(b.real-b.exp)-(a.real-a.exp))[0];
+ if(dev)add('wa',`${esc(dev.e)}: ${nf(dev.real,0)} HH contra ${nf(dev.exp,0)} esperadas`,`Desviación de ${nf(dev.real-dev.exp,0)} HH.`);
+ k.conf.forEach(o=>add('ok','Cliente conforme: '+esc(o.texto),apD(o.v&&o.v.fecha)));
+ if(!A.length)add('in','Proyecto sin movimientos suficientes para analizar','Aún no hay horas, liberaciones ni hallazgos registrados.');
+ const ord='erwainok';return A.sort((a,b)=>ord.indexOf(a.n)-ord.indexOf(b.n))}
+
+/* ---------- piezas visuales ---------- */
+const AP_COL={er:'var(--er)',wa:'var(--wa)',ok:'var(--ok)',in:'var(--pri)'};
+const AP_STC={term:'#22c55e',curso:'#f59e0b',pend:'#64748b'};
+function apRing(p,s=150){const r=s/2-12,C=2*Math.PI*r,big=s>100;return `<svg class="ap-ring" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><defs><linearGradient id="apg${s}" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".55" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--bd2)" stroke-width="12"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="url(#apg${s})" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="${big?'48%':'57%'}" text-anchor="middle" fill="var(--tx)" font-size="${big?s/4.6:s/5.4}" font-weight="800">${p}%</text>${big?`<text x="50%" y="64%" text-anchor="middle" fill="var(--tx2)" font-size="${s/13}">avance</text>`:''}</svg>`}
+const apChip=(t,c)=>`<span class="ap-chip ${c}">${t}</span>`;
+function apLec(A){return `<div class="ap-lec">${A.map(a=>`<div style="--c:${AP_COL[a.n]}"><i></i><div><b>${a.t}</b><span>${a.s}</span></div></div>`).join('')}</div>`}
+function apHeat(items){if(!items.length)return empty('Sin hallazgos registrados todavía.');
+ const ord=(typeof ETAPAS!=='undefined'&&ETAPAS.length?ETAPAS:VV_ET);const ets=[...new Set(items.map(i=>i.et||'Sin etapa'))].sort((a,b)=>{const x=ord.indexOf(a),y=ord.indexOf(b);return (x<0?99:x)-(y<0?99:y)});
+ const ks=[...AP_SEVK,''];const cnt=(e,s)=>items.filter(i=>(i.et||'Sin etapa')===e&&(i.sev||'')===s).length;const mx=Math.max(1,...ets.flatMap(e=>ks.map(s=>cnt(e,s))));
+ const hasNo=items.some(i=>!i.sev);const K=hasNo?ks:AP_SEVK;
+ return `<div class="ap-hm" style="--n:${K.length}"><div class="r"><span></span>${K.map(s=>`<span class="hd" style="color:${s?AP_SEV[s][1]:'var(--tx3)'}">${s?AP_SEV[s][0]:'Sin clasificar'}</span>`).join('')}<span class="hd">Total</span></div>${ets.map(e=>`<div class="r"><span>${esc(e)}</span>${K.map(s=>{const n=cnt(e,s),col=s?AP_SEV[s][1]:'#64748b';return `<div class="c ${n?'on':''}" style="${n?`background:color-mix(in srgb,${col} ${Math.round(30+70*n/mx)}%,var(--card))`:''}" data-apt="${esc(e)} · ${s?AP_SEV[s][0]:'Sin clasificar'}: ${n}">${n||'·'}</div>`}).join('')}<b>${items.filter(i=>(i.et||'Sin etapa')===e).length}</b></div>`).join('')}</div>`}
+function apCliBlock(k){if(!k.V.length)return empty('Este proyecto no tiene visitas del cliente registradas. Regístralas en «Visitas del cliente».');
+ return k.V.map(v=>{const os=k.O.filter(o=>o.visita_id===v.id);const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
+  return `<div class="ap-vis"><div class="ap-vh"><b>${apD(v.fecha)} · ${esc(v.tipo||'Visita')}</b><span class="mut3">${v.avance_pct!=null?'tanque al '+v.avance_pct+' %':''}${v.resultado?' · '+esc(v.resultado):''}</span></div>
+  <div class="ap-uq">${ob.map(o=>`<i style="background:${(AP_REG[o.ya_registrada]||AP_REG.NO)[1]};box-shadow:inset 0 -4px 0 ${o.criticidad?AP_SEV[o.criticidad][1]:'#64748b'}" data-apt="${o.criticidad?AP_SEV[o.criticidad][0]:'Sin clasificar'} · ${esc(o.zona||'')}<br>${esc(o.texto)}<br>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]} · ${esc(o.estado||'Abierta')}"></i>`).join('')}${cf.map(o=>`<i class="ok" data-apt="Conformidad<br>${esc(o.texto)}">★</i>`).join('')}</div></div>`}).join('')+`<div class="ap-leg">${Object.values(AP_REG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>· franja inferior = criticidad · ★ conformidad</span></div>`}
+
+/* ---------- vista de un proyecto ---------- */
+function apUno(p){const k=apCalc(p);const A=apAnalisis(p,k);
+ const ent=k.fin?apChip(esc(p.estado),'ok'):k.atraso?apChip('Entrega vencida hace '+k.atraso+' d','er'):k.restan!=null?apChip('Faltan '+k.restan+' d para la entrega',k.restan<=7?'wa':'ok'):'';
+ const gate=!k.H.length?apChip('Sin hallazgos internos','nn'):(k.critAb||k.mayAb)?apChip('✕ Quality Gate: '+(k.critAb+k.mayAb)+' crítico/mayor abierto','er'):k.sinCAb?apChip('Quality Gate: '+k.sinCAb+' abierto'+(k.sinCAb>1?'s':'')+' sin clasificar','wa'):k.gate?apChip('✓ Quality Gate: apto para visita final','ok'):apChip('✕ Quality Gate: '+(k.critAb+k.mayAb)+' crítico/mayor abierto','er');
+ const pctReg=k.obs.length?Math.round(100*k.reg/k.obs.length):null;
+ const hero=`<section class="card ap-hero"><div><div class="mut3" style="font-size:12px">Proyecto</div><div class="ap-num">${esc(p.num)}</div></div><div><div style="font-size:17px;font-weight:700">${esc(p.ref||('Tanque '+nf(p.cap,0)+' gal'))}</div><div class="ap-meta"><span>Cliente <b>${esc(p.cliente||'—')}</b></span><span>Capacidad <b>${nf(p.cap,0)} gal${p.comp?' · '+esc(p.comp)+'C':''}</b></span><span>Inicio <b>${apD(p.inicio)}</b></span><span>Entrega <b>${apD(p.entrega)}</b></span><span>Técnicos <b>${k.tecs}</b></span></div><div class="ap-chips">${ent}${gate}</div></div><div>${apRing(k.av)}</div></section>`;
+ const tiles=`<div class="ap-tiles"><div class="ap-t t1"><div class="l">Horas hombre</div><div class="v">${nf(k.hh,0)}<em>HH</em></div><p>${k.tecs} técnicos registraron horas</p></div>
+ <div class="ap-t t2"><div class="l">Liberaciones</div><div class="v">${k.lib}<em>/ ${k.L.length}</em></div><p>${k.rech?k.rech+' rechazada'+(k.rech>1?'s':''):'Ninguna rechazada'}</p></div>
+ <div class="ap-t t3"><div class="l">Hallazgos internos</div><div class="v">${k.hAbL.length}<em>abiertos</em></div><p>${k.H.length-k.hAbL.length} cerrados · ${k.critAb} crítico${k.critAb===1?'':'s'} abierto${k.critAb===1?'':'s'}</p></div>
+ <div class="ap-t t4"><div class="l">Observaciones cliente</div><div class="v">${k.obs.length}</div><p>${pctReg==null?'Sin visitas registradas':pctReg+' % ya estaban registradas'}</p></div>
+ <div class="ap-t t5"><div class="l">Retrabajo</div><div class="v">${nf(k.ret,1)}<em>HH</em></div><p>${k.hh?nf(100*k.ret/k.hh,1)+' % de las horas':'—'}</p></div></div>`;
+ const route=`<div class="ap-route" style="--n:${k.rows.length}"><div class="ap-line" style="--p:${100*k.rows.filter(r=>r.st==='term').length/k.rows.length}%"></div>${k.rows.map((r,i)=>`<div class="ap-st ${r.st} ${AP.et===r.e?'sel':''}" data-act="apEt" data-e="${esc(r.e)}" style="--c:${AP_STC[r.st]}" data-apt="<b>${esc(r.e)}</b><br>Avance ${Math.round((r.st==='term'?1:r.pct||0)*100)} % · ${nf(r.real,1)} HH${r.exp?' de '+nf(r.exp,0)+' esperadas':''}<br>${r.L.length} liberaciones · ${r.H.length} hallazgos"><div class="dot">${i+1}</div><div class="n">${esc(apSh(r.e))}</div><div class="h">${nf(r.real,0)} HH</div><div class="bdg">${r.L.map(l=>`<i class="q" style="background:${l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#94a3b8'}"></i>`).join('')}${r.H.map(h=>`<i style="background:${h.crit?AP_SEV[h.crit][1]:'#64748b'}"></i>`).join('')}</div></div>`).join('')}</div><div id="apEtDet">${apEtDet(p,k)}</div>`;
+ const tl=`<div class="ap-fig"><svg id="apTl"></svg></div><div class="ap-leg"><span><i class="dm" style="background:#22c55e"></i>Liberada</span><span><i class="dm" style="background:#ef4444"></i>Rechazada</span><span><i style="background:#94a3b8;border-radius:50%"></i>Hallazgo interno (color = criticidad; la línea llega a su cierre)</span><span>▲ Visita del cliente</span><span style="color:#22c55e">★ Conformidad del cliente (por ejemplo, prueba neumática)</span></div>`;
+ const heatI=[...k.H.map(h=>({et:h.etapa,sev:h.crit})),...k.obs.map(o=>({et:AP_ZE[o.zona]||'Soldadura',sev:o.criticidad}))];
+ const W=apCanW();
+ const hTab=k.H.length?`<div class="tw"><table class="t"><thead><tr><th>Hallazgo</th><th>Etapa</th><th>Criticidad</th><th>Zona del tanque</th><th>Estado</th><th class="r">Días</th></tr></thead><tbody>${k.H.map(h=>`<tr><td><b>${esc(h.codigo)}</b><div class="mut" style="font-size:12.5px">${esc(h.desc)}</div></td><td>${esc(h.etapa||'—')}</td>
+ <td>${W?`<select class="sel sm" data-apc="${esc(h.codigo)}" data-k="criticidad"><option value="">Sin clasificar</option>${AP_SEVK.map(s=>`<option value="${s}" ${h.crit===s?'selected':''}>${AP_SEV[s][0]}</option>`).join('')}</select>`:(h.crit?apChip(AP_SEV[h.crit][0],'k'+h.crit):apChip('Sin clasificar','nn'))}</td>
+ <td>${W?`<select class="sel sm" data-apc="${esc(h.codigo)}" data-k="zona"><option value="">—</option>${AP_ZONAS.map(z=>`<option ${h.zona===z?'selected':''}>${esc(z)}</option>`).join('')}</select>`:esc(h.zona||'—')}</td>
+ <td>${badge(esc(h.estado),hAb(h)?'wa':'ok')}</td><td class="r">${apDD(h.fecha,h.cerr||today())}</td></tr>`).join('')}</tbody></table></div>`:empty('Este proyecto no tiene hallazgos internos.');
+ return `${hero}${tiles}
+ <div class="g12"><div class="c5">${card('Análisis inteligente','Lo que la app ve en este proyecto, de lo más urgente a lo bueno',apLec(A))}</div>
+ <div class="c7">${card('Ruta de etapas','Verde: terminada o liberada · ámbar: en curso · gris: pendiente. Toca una etapa para ver su detalle.',route)}</div></div>
+ <div class="g12"><div class="c12">${card('Línea de tiempo del proyecto','Horas por día, liberaciones, hallazgos internos y visitas del cliente. Pasa el cursor sobre cada marca.',tl)}</div></div>
+ <div class="g12"><div class="c6">${card('Hallazgos por etapa y criticidad','Internos y del cliente juntos. Las observaciones del cliente se ubican en la etapa según su zona.',apHeat(heatI))}</div>
+ <div class="c6">${card('Lo que vio el cliente frente a nuestro registro','Cada cuadro es una observación del cliente',apCliBlock(k),{acts:btn('Visitas','go','data-p="visitas"','sm ghost')})}</div></div>
+ <div class="g12"><div class="c12">${card('Hallazgos del proyecto',W?'Asigna criticidad y zona: se guarda al cambiarla':'Criticidad y zona según la matriz',hTab)}</div></div>`}
+function apEtDet(p,k){const e=AP.et;if(!e)return '';const r=k.rows.find(x=>x.e===e);if(!r)return '';
+ const L=r.L.slice().sort((a,b)=>(a.creado||'')<(b.creado||'')?-1:1);
+ return `<div class="ap-det"><b>${esc(e)}</b> <span class="mut3">· ${nf(r.real,1)} HH reales${r.exp?' de '+nf(r.exp,0)+' esperadas':''}</span>
+ ${L.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Liberación</th><th>Resultado</th><th>Inspector</th></tr></thead><tbody>${L.map(l=>`<tr class="clk" data-act="ldet" data-c="${esc(l.codigo)}"><td>${apD(l.fecha||l.creado)}</td><td>${esc(l.desc)}${l.obs?`<div class="mut3" style="font-size:12px">${esc(l.obs)}</div>`:''}</td><td>${badge(esc(l.estado),l.estado==='Liberada'?'ok':l.estado==='Rechazada'?'er':'n')}</td><td>${esc(l.decPor||l.asigNom||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut3" style="margin:8px 0 0">Sin liberaciones en esta etapa.</p>'}
+ ${r.H.length?`<div class="tw"><table class="t"><thead><tr><th>Hallazgo</th><th>Criticidad</th><th>Estado</th></tr></thead><tbody>${r.H.map(h=>`<tr class="clk" data-act="hdet" data-c="${esc(h.codigo)}"><td><b>${esc(h.codigo)}</b> ${esc(h.desc)}</td><td>${h.crit?apChip(AP_SEV[h.crit][0],'k'+h.crit):apChip('Sin clasificar','nn')}</td><td>${esc(h.estado)}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`}
+
+const AP_NS='http://www.w3.org/2000/svg';
+function apSvgEl(svg){return (t,a,par)=>{const e=document.createElementNS(AP_NS,t);for(const x in a)e.setAttribute(x,a[x]);(par||svg).appendChild(e);return e}}
+function apTimeline(p){const svg=$('#apTl');if(!svg)return;const k=apCalc(p);const W=Math.max(360,svg.parentElement.clientWidth),Lx=118,R=18;
+ const lanes=[['HH por día',58],['Liberaciones',34],['Hallazgos internos',38],['Cliente',34]];const H=26+lanes.reduce((a,l)=>a+l[1]+10,0)+22;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
+ const ds=[p.inicio,p.entrega,today(),...Object.keys(k.dia),...k.L.map(l=>l.fecha||hDate(l.creado)),...k.H.map(h=>h.fecha),...k.V.map(v=>v.fecha)].filter(Boolean).map(x=>String(x).slice(0,10)).sort();
+ if(!ds.length)return;const t0=new Date(ds[0]);t0.setDate(t0.getDate()-2);const t1=new Date(ds[ds.length-1]);t1.setDate(t1.getDate()+3);const X=d=>Lx+(W-Lx-R)*(new Date(String(d).slice(0,10))-t0)/(t1-t0);
+ const df=el('defs',{});const lg=el('linearGradient',{id:'apgb',x1:0,y1:0,x2:0,y2:1},df);el('stop',{offset:0,'stop-color':'#22D3EE'},lg);el('stop',{offset:1,'stop-color':'#8B5CF6','stop-opacity':.65},lg);
+ let y=22;const ly={};lanes.forEach(([n,h])=>{ly[n]=[y,h];el('rect',{x:Lx,y,width:W-Lx-R,height:h,rx:8,fill:'var(--hov)',opacity:.6});const t=el('text',{x:0,y:y+h/2+4,fill:'var(--tx2)','font-size':12,'font-weight':600});t.textContent=n;y+=h+10});
+ const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ for(let d=new Date(t0);d<=t1;d.setDate(d.getDate()+1)){if(d.getDate()===1){const s=d.toISOString().slice(0,10);el('line',{x1:X(s),x2:X(s),y1:14,y2:H-16,stroke:'var(--bd2)'});const t=el('text',{x:X(s)+3,y:12,fill:'var(--tx3)','font-size':11});t.textContent=MS[d.getMonth()]}}
+ const mark=(d,lab,col,top)=>{if(!d)return;const x=X(d);el('line',{x1:x,x2:x,y1:16,y2:H-16,stroke:col,'stroke-dasharray':'4 4','stroke-width':1.5,opacity:.85});const right=x>W-150;const t=el('text',{x:right?x-4:x+4,y:top?12:H-3,'text-anchor':right?'end':'start',fill:col,'font-size':11,'font-weight':700});t.textContent=lab+' '+apD(d)};
+ mark(p.inicio,'Inicio','#38BDF8');mark(p.entrega,'Entrega','#f59e0b');mark(today(),'Hoy','#8B5CF6',1);
+ const [hy,hh]=ly['HH por día'];const mx=Math.max(1,...Object.values(k.dia));const bw=Math.max(2,Math.min(14,(W-Lx-R)/((t1-t0)/864e5)*.7));
+ Object.entries(k.dia).forEach(([d,v])=>{const bh=(hh-8)*v/mx;const r=el('rect',{x:X(d)-bw/2,y:hy+hh-4-bh,width:bw,height:Math.max(1,bh),rx:2,fill:'url(#apgb)'});r.setAttribute('data-apt',`<b>${apD(d)}</b><br>${nf(v,1)} HH`)});
+ const [l2,h2]=ly['Liberaciones'];const cnt={};k.L.forEach(l=>{const d=l.fecha||hDate(l.creado);if(!d)return;cnt[d]=(cnt[d]||0)+1;const off=((cnt[d]-1)%3-1)*8,x=X(d),yc=l2+h2/2+off,s=6;const col=l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#94a3b8';const e=el('path',{d:`M${x},${yc-s} L${x+s},${yc} L${x},${yc+s} L${x-s},${yc}Z`,fill:col,stroke:'var(--card)','stroke-width':1.5});e.setAttribute('data-apt',`<b>${esc(l.codigo)} · ${apD(d)}</b><br>${esc(l.etapa)}: ${esc(l.desc)}<br><b>${esc(l.estado)}</b>${l.obs?' · '+esc(l.obs):''}`)});
+ const [l3,h3]=ly['Hallazgos internos'];k.H.forEach((h,i)=>{const yc=l3+8+(i%3)*11;const col=h.crit?AP_SEV[h.crit][1]:'#64748b';const fin=h.cerr||today();el('line',{x1:X(h.fecha),x2:X(fin),y1:yc,y2:yc,stroke:col,'stroke-width':3,opacity:h.cerr?.9:.5,'stroke-dasharray':h.cerr?'':'4 3'});const c=el('circle',{cx:X(h.fecha),cy:yc,r:6,fill:col,stroke:'var(--card)','stroke-width':1.5});c.setAttribute('data-apt',`<b>${esc(h.codigo)} · ${h.crit?AP_SEV[h.crit][0]:'Sin clasificar'}</b><br>${esc(h.desc)}<br>${apD(h.fecha)} → ${h.cerr?'cerrado '+apD(h.cerr):'abierto ('+apDD(h.fecha,today())+' días)'}`);if(h.cerr){const q=el('circle',{cx:X(h.cerr),cy:yc,r:4,fill:'#22c55e'});q.setAttribute('data-apt','Cerrado '+apD(h.cerr))}});
+ const [l4,h4]=ly['Cliente'];k.V.forEach(v=>{const os=k.O.filter(o=>o.visita_id===v.id);const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');const x=X(v.fecha),yc=l4+h4/2;
+  if(ob.length){const w=AP_SEVK.find(s=>ob.some(o=>o.criticidad===s));const col=w?AP_SEV[w][1]:'#64748b';const e=el('path',{d:`M${x},${yc-10} L${x+10},${yc+8} L${x-10},${yc+8}Z`,fill:col,stroke:'var(--card)','stroke-width':1.5});e.setAttribute('data-apt',`<b>${esc(v.tipo||'Visita')} · ${apD(v.fecha)}</b><br>${ob.length} observaciones · ${ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length} ya registradas${ob.filter(o=>o.criticidad==='C').map(o=>'<br>● '+esc(o.texto)).join('')}`);const t=el('text',{x,y:yc+5,'text-anchor':'middle',fill:'#fff','font-size':9,'font-weight':800,'pointer-events':'none'});t.textContent=ob.length}
+  cf.forEach((o,j)=>{const s=el('text',{x:x+14+j*14,y:yc+6,'text-anchor':'middle',fill:'#22c55e','font-size':18});s.textContent='★';s.setAttribute('data-apt',`<b>${apD(v.fecha)}</b><br>${esc(o.texto)}`)})})}
+
+/* ---------- todos los proyectos ---------- */
+function apTodos(){const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);const C=P.map(p=>({p,k:apCalc(p)}));
+ const act=C.filter(x=>!x.k.fin),venc=act.filter(x=>x.k.atraso),crit=C.reduce((a,x)=>a+x.k.critAb,0);
+ const lT=C.reduce((a,x)=>a+x.k.L.filter(l=>['Liberada','Rechazada'].includes(l.estado)).length,0),lR=C.reduce((a,x)=>a+x.k.rech,0);
+ const ob=C.reduce((a,x)=>a+x.k.obs.length,0),obR=C.reduce((a,x)=>a+x.k.reg,0),sinC=C.reduce((a,x)=>a+x.k.sinC,0);
+ const A=[];if(venc.length)A.push({n:'er',t:`${venc.length} proyecto${venc.length>1?'s':''} activo${venc.length>1?'s':''} con entrega vencida`,s:venc.map(x=>x.p.num+' ('+x.k.atraso+' d, '+x.k.av+' %)').join(' · ')+'. Si ya salieron, actualiza su estado en Proyectos.'});
+ if(crit)A.push({n:'er',t:`${crit} hallazgo${crit>1?'s':''} crítico${crit>1?'s':''} abierto${crit>1?'s':''}`,s:C.filter(x=>x.k.critAb).map(x=>x.p.num+': '+x.k.critAb).join(' · ')+'. Estos proyectos no deben pedir visita final.'});
+ if(sinC)A.push({n:'in',t:`${sinC} hallazgo${sinC>1?'s':''} sin clasificar`,s:'Ábrelos desde cada proyecto y asígnales criticidad y zona.'});
+ if(lT)A.push({n:lR?'wa':'ok',t:`${lT-lR} de ${lT} liberaciones decididas fueron aprobadas (${Math.round(100*(lT-lR)/lT)} %)`,s:lR?`${lR} rechazadas en: ${C.filter(x=>x.k.rech).map(x=>x.p.num).join(', ')}.`:'Ninguna rechazada.'});
+ if(ob)A.push({n:obR/ob>=AP_META/100?'ok':'wa',t:`Cliente: ${ob} observaciones, ${Math.round(100*obR/ob)} % ya estaban en nuestro registro`,s:`Meta: ${AP_META} %.`});
+ const sm=C.filter(x=>!x.k.hh&&!x.k.L.length).map(x=>x.p.num);if(sm.length)A.push({n:'in',t:`${sm.length} proyecto${sm.length>1?'s':''} todavía sin movimientos`,s:sm.join(', ')});
+ if(!A.length)A.push({n:'ok',t:'Todo en orden',s:'No hay alertas en los proyectos.'});
+ const heatI=C.flatMap(({k})=>[...k.H.map(h=>({et:h.etapa,sev:h.crit})),...k.obs.map(o=>({et:AP_ZE[o.zona]||'Soldadura',sev:o.criticidad}))]);
+ const tiles=`<div class="ap-tiles"><div class="ap-t t1"><div class="l">Proyectos activos</div><div class="v">${act.length}<em>/ ${P.length}</em></div><p>${P.length-act.length} finalizados o en pausa</p></div>
+ <div class="ap-t t3"><div class="l">Entregas vencidas</div><div class="v">${venc.length}</div><p>proyectos activos con fecha pasada</p></div>
+ <div class="ap-t t2"><div class="l">Liberaciones</div><div class="v">${lT-lR}<em>/ ${lT}</em></div><p>aprobadas de las decididas</p></div>
+ <div class="ap-t t4"><div class="l">Críticos abiertos</div><div class="v">${crit}</div><p>hallazgos internos</p></div>
+ <div class="ap-t t5"><div class="l">Horas en proyectos</div><div class="v">${nf(C.reduce((a,x)=>a+x.k.hh,0),0)}<em>HH</em></div><p>registradas en la app</p></div></div>`;
+ const cards=`<div class="ap-cards">${C.map(({p,k})=>`<div class="card ap-pc" data-act="apOpen" data-p="${esc(p.num)}"><div class="ap-pt"><div><div class="ap-nn">${esc(p.num)}</div><div class="mut3" style="font-size:12.5px">${nf(p.cap,0)} gal · ${esc(p.cliente||'')}</div></div>${apRing(k.av,78)}</div>
+  <div class="ap-chips">${k.fin?apChip(esc(p.estado),'ok'):k.atraso?apChip('Vencida '+k.atraso+' d','er'):apChip('Entrega '+apD(p.entrega),'in')}${k.critAb?apChip(k.critAb+' crítico'+(k.critAb>1?'s':''),'er'):''}${k.sinC?apChip(k.sinC+' sin clasificar','nn'):''}</div>
+  <div class="ap-mini"><span><b>${nf(k.hh,0)}</b> HH</span><span><b>${k.lib}/${k.L.length}</b> liberaciones</span><span><b>${k.H.length}</b> hallazgos</span><span><b>${k.obs.length}</b> obs. cliente</span></div></div>`).join('')}</div>`;
+ return `${tiles}<div class="g12"><div class="c5">${card('Análisis de la planta','Todos los proyectos',apLec(A))}</div><div class="c7">${card('Cronograma de la planta','Barra = inicio a entrega · relleno = avance · ◆ liberaciones · rojo = entrega vencida. Toca un proyecto para abrirlo.',`<div class="ap-fig"><svg id="apGt"></svg></div>`)}</div></div>
+ ${cards}<div class="g12"><div class="c12">${card('Hallazgos de todos los proyectos por etapa y criticidad','Internos y observaciones del cliente',apHeat(heatI))}</div></div>`}
+function apGantt(){const svg=$('#apGt');if(!svg)return;const W=Math.max(360,svg.parentElement.clientWidth),Lx=58,R=12,rh=26;const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);const C=P.map(p=>({p,k:apCalc(p)}));const H=24+C.length*rh+12;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
+ const ds=P.flatMap(p=>[p.inicio,p.entrega]).concat([today()]).filter(Boolean).sort();const t0=new Date(ds[0]);t0.setDate(t0.getDate()-3);const t1=new Date(ds[ds.length-1]);t1.setDate(t1.getDate()+4);const X=d=>Lx+(W-Lx-R)*(new Date(String(d).slice(0,10))-t0)/(t1-t0);
+ const df=el('defs',{});const lg=el('linearGradient',{id:'apgg'},df);el('stop',{offset:0,'stop-color':'#38BDF8'},lg);el('stop',{offset:1,'stop-color':'#8B5CF6'},lg);
+ const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ for(let d=new Date(t0);d<=t1;d.setDate(d.getDate()+1)){if(d.getDate()===1){const s=d.toISOString().slice(0,10);el('line',{x1:X(s),x2:X(s),y1:14,y2:H,stroke:'var(--bd)'});const t=el('text',{x:X(s)+3,y:12,fill:'var(--tx3)','font-size':11});t.textContent=MS[d.getMonth()]}}
+ C.forEach(({p,k},i)=>{const y=22+i*rh;const t=el('text',{x:0,y:y+13,fill:'var(--tx)','font-size':12.5,'font-weight':700,'data-act':'apOpen','data-p':p.num,style:'cursor:pointer'});t.textContent=p.num;
+  if(!p.inicio||!p.entrega)return;const x0=X(p.inicio),x1=X(p.entrega),w=Math.max(4,x1-x0);
+  const bg=el('rect',{x:x0,y:y+2,width:w,height:16,rx:8,fill:k.atraso?'rgba(239,68,68,.2)':'rgba(56,189,248,.14)',stroke:k.atraso?'#ef4444':'rgba(56,189,248,.45)','data-act':'apOpen','data-p':p.num,style:'cursor:pointer'});
+  bg.setAttribute('data-apt',`<b>${esc(p.num)}</b> · ${nf(p.cap,0)} gal<br>${apD(p.inicio)} → ${apD(p.entrega)} · avance ${k.av} %${k.atraso?'<br><b style="color:#f87171">Vencida hace '+k.atraso+' días</b>':''}`);
+  el('rect',{x:x0,y:y+2,width:w*k.av/100,height:16,rx:8,fill:'url(#apgg)',opacity:.9,'pointer-events':'none'});
+  if(k.atraso)el('line',{x1,x2:X(today()),y1:y+10,y2:y+10,stroke:'#ef4444','stroke-width':2,'stroke-dasharray':'3 3'});
+  k.L.forEach(l=>{const d=l.fecha||hDate(l.creado);if(!d)return;const x=X(d);const e=el('path',{d:`M${x},${y+4} L${x+4},${y+10} L${x},${y+16} L${x-4},${y+10}Z`,fill:l.estado==='Rechazada'?'#ef4444':'#bbf7d0',opacity:.95});e.setAttribute('data-apt',`${esc(l.codigo)} · ${esc(l.etapa)}<br>${esc(l.estado)}`)})});
+ el('line',{x1:X(today()),x2:X(today()),y1:14,y2:H,stroke:'#8B5CF6','stroke-width':2});const t=el('text',{x:X(today())+4,y:H-2,fill:'#a78bfa','font-size':11,'font-weight':700});t.textContent='Hoy'}
+
+/* ---------- página Análisis de proyecto ---------- */
+function apBanner(){if(S.demo||NB.guest)return `<div class="ap-note">Las visitas del cliente y la clasificación de hallazgos se ven con la sesión normal de la nube.</div>`;
+ if(AP.err==='sql')return `<div class="ap-note er">Falta instalar el <b>SQL 17</b> en Supabase. Sin él, el análisis funciona pero sin visitas del cliente ni criticidad de hallazgos.</div>`;
+ if(AP.err)return `<div class="ap-note er">No se pudieron leer las visitas del cliente: ${esc(AP.err)}</div>`;return ''}
+function pAnalisis(){
+ if(!S.proyectos.length)return card('Análisis de proyecto','',empty('Aún no hay proyectos.'));
+ apLoad();
+ const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?1:-1);if(!P.find(p=>p.num===AP.p))AP.p=(P.find(p=>p.estado==='Activo')||P[0]).num;
+ const p=P.find(x=>x.num===AP.p);
+ const bar=`<div class="fbar ap-bar"><div class="seg" role="group" aria-label="Vista"><button class="${AP.v==='uno'?'on':''}" data-act="apV" data-v="uno">Un proyecto</button><button class="${AP.v==='todos'?'on':''}" data-act="apV" data-v="todos">Todos los proyectos</button></div>
+ ${AP.v==='uno'?`<select class="sel" id="apSel" aria-label="Proyecto">${P.map(x=>`<option value="${esc(x.num)}" ${x.num===AP.p?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal · ${esc(x.estado)}</option>`).join('')}</select>`:''}
+ <div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' PDF','audPrint','','ghost')}</div>`;
+ return `<div class="ap">${bar}${apBanner()}${AP.v==='uno'?apUno(p):apTodos()}</div>`}
+function apMount(){if(!$('.ap'))return;if(AP.v==='uno'){const p=S.proyectos.find(x=>x.num===AP.p);if(p)apTimeline(p)}else apGantt()}
+
+/* ---------- Excel ---------- */
+function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);
+ const K=list.map(p=>({p,k:apCalc(p)}));const sv=s=>s?AP_SEV[s][0]:'Sin clasificar';
+ const sh=[
+ {name:'Resumen',cols:[{h:'Proyecto',w:10},{h:'Capacidad (gal)',w:14,t:'n'},{h:'Cliente',w:14},{h:'Estado',w:12},{h:'Inicio',w:12,t:'d'},{h:'Entrega',w:12,t:'d'},{h:'Avance (%)',w:11,t:'n'},{h:'HH',w:9,t:'n'},{h:'Retrabajo HH',w:12,t:'n'},{h:'Liberaciones',w:12,t:'n'},{h:'Rechazadas',w:11,t:'n'},{h:'Hallazgos abiertos',w:15,t:'n'},{h:'Críticos abiertos',w:14,t:'n'},{h:'Obs. cliente',w:12,t:'n'},{h:'% ya registradas',w:14,t:'n'},{h:'Quality Gate',w:16}],
+  rows:K.map(({p,k})=>[p.num,+p.cap||0,p.cliente,p.estado,p.inicio,p.entrega,k.av,Math.round(k.hh*10)/10,Math.round(k.ret*10)/10,k.L.length,k.rech,k.hAbL.length,k.critAb,k.obs.length,k.obs.length?Math.round(100*k.reg/k.obs.length):'',k.H.length?(k.gate?'Apto':'No apto'):'Sin hallazgos'])},
+ {name:'Etapas',cols:[{h:'Proyecto',w:10},{h:'Etapa',w:26},{h:'Estado',w:12},{h:'Avance (%)',w:11,t:'n'},{h:'HH reales',w:11,t:'n'},{h:'HH esperadas',w:13,t:'n'},{h:'Liberaciones',w:12,t:'n'},{h:'Hallazgos',w:11,t:'n'}],
+  rows:K.flatMap(({p,k})=>k.rows.map(r=>[p.num,r.e,{term:'Terminada',curso:'En curso',pend:'Pendiente'}[r.st],Math.round((r.st==='term'?1:r.pct||0)*100),Math.round(r.real*10)/10,r.exp||0,r.L.length,r.H.length]))},
+ {name:'Liberaciones',cols:[{h:'Proyecto',w:10},{h:'Código',w:16},{h:'Fecha',w:12,t:'d'},{h:'Etapa',w:20},{h:'Solicitud',w:50},{h:'Resultado',w:12},{h:'Observación',w:50},{h:'Inspector',w:20},{h:'Horas para decidir',w:16,t:'n'}],
+  rows:K.flatMap(({p,k})=>k.L.map(l=>[p.num,l.codigo,l.fecha||hDate(l.creado),l.etapa,l.desc,l.estado,l.obs,l.decPor,l.decEn&&l.creado?Math.round((new Date(l.decEn)-new Date(l.creado))/36e5*10)/10:'']))},
+ {name:'Hallazgos internos',cols:[{h:'Proyecto',w:10},{h:'Código',w:16},{h:'Fecha',w:12,t:'d'},{h:'Etapa',w:20},{h:'Zona',w:26},{h:'Criticidad',w:13},{h:'Descripción',w:60},{h:'Estado',w:12},{h:'Cierre',w:12,t:'d'}],
+  rows:K.flatMap(({p,k})=>k.H.map(h=>[p.num,h.codigo,h.fecha,h.etapa,h.zona,sv(h.crit),h.desc,h.estado,h.cerr]))},
+ {name:'Cliente',cols:[{h:'Proyecto',w:10},{h:'Fecha',w:12,t:'d'},{h:'Visita',w:30},{h:'Tipo',w:13},{h:'Observación',w:60},{h:'Zona',w:26},{h:'Criticidad',w:13},{h:'¿Ya registrada?',w:22},{h:'Estado',w:12},{h:'Hallazgo interno',w:16}],
+  rows:K.flatMap(({p,k})=>k.O.map(o=>[p.num,o.v.fecha,o.v.tipo,o.tipo||'Observación',o.texto,o.zona,o.tipo==='Conformidad'?'':sv(o.criticidad),o.tipo==='Conformidad'?'':(AP_REG[o.ya_registrada]||AP_REG.NO)[0],o.estado,o.hallazgo_codigo]))}];
+ try{dlBlob((AP.v==='uno'?'analisis_proyecto_'+AP.p:'analisis_todos_los_proyectos')+'_'+today()+'.xlsx',xlsxBlob(sh))}catch(e){toast('No se pudo crear el Excel: '+e.message,'er')}}
+
+/* ---------- guardar clasificación ---------- */
+async function apClasSave(code,k,v){
+ const cur=apClas(code)||{codigo:code,criticidad:null,zona:null};const row={codigo:code,criticidad:cur.criticidad||null,zona:cur.zona||null,[k]:v||null,por:U.name+' ('+U.role+')',en:new Date().toISOString()};
+ const i=AP.clas.findIndex(x=>x.codigo===code);if(i>=0)AP.clas[i]=row;else AP.clas.push(row);
+ if(S.demo){renderPage(true);return}
+ try{await nbUp('hallazgo_clasif',[row],'codigo');toast('Clasificación guardada','ok');renderPage(true)}catch(e){toast(nbMsg(e),'er');apLoad(true)}}
+
+/* ---------- página Visitas del cliente (matriz de evaluación) ---------- */
+function pVisitas(){apLoad();
+ const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?1:-1);const W=apCanW();const fp=AP.vp;
+ const V=AP.vis.filter(v=>!fp||v.proyecto===fp).slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
+ const ob=AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)&&o.tipo!=='Conformidad');const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
+ const abiertas=ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
+ const bar=`<div class="fbar ap-bar"><select class="sel" id="apVp" aria-label="Proyecto"><option value="">Todos los proyectos</option>${P.map(x=>`<option value="${esc(x.num)}" ${x.num===fp?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal</option>`).join('')}</select><div style="flex:1"></div>${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
+ const tiles=`<div class="ap-tiles k4"><div class="ap-t t4"><div class="l">Visitas</div><div class="v">${V.length}</div><p>${new Set(V.map(v=>v.proyecto)).size} proyectos</p></div><div class="ap-t t3"><div class="l">Observaciones</div><div class="v">${ob.length}</div><p>${AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).join(' · ')}</p></div><div class="ap-t t1"><div class="l">Ya registradas</div><div class="v">${ob.length?Math.round(100*reg/ob.length):0}<em>%</em></div><p>meta ${AP_META} %</p></div><div class="ap-t t5"><div class="l">Sin cerrar</div><div class="v">${abiertas.length}</div><p>observaciones del cliente</p></div></div>`;
+ const list=V.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Visita</th><th>Inspector</th><th class="r">Obs.</th><th>Criticidad</th><th class="r">Ya registradas</th><th>Resultado</th><th></th></tr></thead><tbody>${V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id);const o2=os.filter(o=>o.tipo!=='Conformidad');const r=o2.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
+  return `<tr class="clk" data-act="apVOpen" data-id="${v.id}"><td>${apD(v.fecha)}</td><td><b>${esc(v.proyecto)}</b></td><td>${esc(v.tipo||'')}${v.avance_pct!=null?`<div class="mut3" style="font-size:12px">tanque al ${v.avance_pct} %</div>`:''}</td><td>${esc(v.inspector||'')}</td><td class="r">${o2.length}${os.length>o2.length?' <span style="color:#22c55e">★'+(os.length-o2.length)+'</span>':''}</td>
+  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'Aún no hay visitas registradas'+(fp?' para este proyecto':'')+'.');
+ return `<div class="ap">${bar}${apBanner()}${tiles}<div class="g12"><div class="c12">${card('Matriz de evaluación de inspecciones del cliente','Una visita por fila. Tócala para ver o editar sus observaciones.',list)}</div></div></div>`}
+
+let AP_ED=null;
+function apObsRow(o,i){return `<tr data-i="${i}"><td class="r mut3">${i+1}</td>
+ <td><select class="sel sm" data-ap="tipo">${['Observación','Conformidad'].map(t=>`<option ${o.tipo===t?'selected':''}>${t}</option>`).join('')}</select></td>
+ <td><textarea class="inp" data-ap="texto" rows="2" style="min-width:220px">${esc(o.texto||'')}</textarea></td>
+ <td><select class="sel sm" data-ap="zona"><option value="">—</option>${AP_ZONAS.map(z=>`<option ${o.zona===z?'selected':''}>${esc(z)}</option>`).join('')}</select></td>
+ <td><select class="sel sm" data-ap="criticidad"><option value="">—</option>${AP_SEVK.map(s=>`<option value="${s}" ${o.criticidad===s?'selected':''}>${AP_SEV[s][0]}</option>`).join('')}</select></td>
+ <td><select class="sel sm" data-ap="ya_registrada">${Object.entries(AP_REG).map(([k,[l]])=>`<option value="${k}" ${(o.ya_registrada||'NO')===k?'selected':''}>${l}</option>`).join('')}</select></td>
+ <td><input class="inp sm" data-ap="hallazgo_codigo" list="apHl" value="${esc(o.hallazgo_codigo||'')}" placeholder="LQ-…" style="width:120px"></td>
+ <td><select class="sel sm" data-ap="estado">${['Abierta','Corregida','Cerrada'].map(t=>`<option ${(o.estado||'Abierta')===t?'selected':''}>${t}</option>`).join('')}</select></td>
+ <td>${btn(icon('x',14),'apORm',`data-i="${i}" aria-label="Quitar fila"`,'sm ghost')}</td></tr>`}
+function apVRead(){if(!AP_ED)return;['proyecto','fecha','tipo','inspector','avance_pct','resultado','notas'].forEach(k=>{const e=$('#apv_'+k);if(e)AP_ED.v[k]=e.value});
+ $$('#apORows tr[data-i]').forEach(tr=>{const i=+tr.dataset.i;tr.querySelectorAll('[data-ap]').forEach(e=>{AP_ED.o[i][e.dataset.ap]=e.value})})}
+function apVForm(){const v=AP_ED.v,W=apCanW(),ro=!W;const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?1:-1);
+ const hl=S.hallazgos.filter(h=>!v.proyecto||h.proy===v.proyecto).map(h=>`<option value="${esc(h.codigo)}">${esc(h.desc.slice(0,60))}</option>`).join('');
+ openModal(mh(v.id?'Visita del cliente · '+esc(v.proyecto)+' · '+apD(v.fecha):'Registrar visita del cliente')+`<fieldset ${ro?'disabled':''} style="border:0;padding:0;margin:0;min-width:0">
+ <div class="ap-fg">${fld('Proyecto',`<select class="sel" id="apv_proyecto">${P.map(p=>`<option ${v.proyecto===p.num?'selected':''}>${esc(p.num)}</option>`).join('')}</select>`)}${fld('Fecha',`<input type="date" class="inp" id="apv_fecha" value="${esc(v.fecha||today())}">`)}${fld('Tipo de visita',`<select class="sel" id="apv_tipo">${AP_TIPOS.map(t=>`<option ${v.tipo===t?'selected':''}>${t}</option>`).join('')}</select>`)}
+ ${fld('Inspector del cliente',`<input class="inp" id="apv_inspector" value="${esc(v.inspector||'')}">`)}${fld('Avance del tanque (%)',`<input type="number" min="0" max="100" class="inp" id="apv_avance_pct" value="${v.avance_pct??''}">`)}${fld('Resultado',`<select class="sel" id="apv_resultado"><option value="">—</option>${AP_RES.map(t=>`<option ${v.resultado===t?'selected':''}>${t}</option>`).join('')}</select>`)}</div>
+ ${fld('Notas',`<textarea class="inp" id="apv_notas" rows="2">${esc(v.notas||'')}</textarea>`)}
+ <div class="lb" style="margin:12px 0 6px">Observaciones y conformidades (${AP_ED.o.length})</div>
+ <div class="tw" style="max-height:46vh;overflow:auto"><table class="t ap-ot"><thead><tr><th>#</th><th>Tipo</th><th>Lo que dijo el cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya la teníamos?</th><th>Hallazgo</th><th>Estado</th><th></th></tr></thead><tbody id="apORows">${AP_ED.o.map(apObsRow).join('')}</tbody></table></div>
+ <datalist id="apHl">${hl}</datalist>${W?`<div style="margin-top:8px">${btn(icon('plus',15)+' Agregar fila','apOAdd','','sm ghost')}</div>`:''}</fieldset>
+ <p class="mut3" style="font-size:12px;margin-top:8px">Criticidad: Crítico = afecta seguridad, hermeticidad o función · Mayor = incumple plano o norma · Menor = detalle que se corrige sin afectar función · Estético = acabado.</p>
+ <div class="mf">${v.id&&W?btn('Eliminar visita','apVDel','','dng'):''}${v.id?btn(icon('print',15)+' Imprimir matriz','apVPrint',`data-id="${v.id}"`,'ghost'):''}${btn(W?'Cancelar':'Cerrar','mClose','','ghost')}${W?btn('Guardar visita','apVSave'):''}</div>`,'xl')}
+function apVOpen(id){const v=AP.vis.find(x=>x.id===id);AP_ED=v?{v:{...v},o:AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0)).map(o=>({...o}))}:{v:{proyecto:AP.vp||AP.p||'',fecha:today(),tipo:AP_TIPOS[0]},o:[{tipo:'Observación',ya_registrada:'NO',estado:'Abierta'}]};apVForm()}
+async function apVSave(){apVRead();const v=AP_ED.v;
+ if(!v.proyecto||!v.fecha){toast('Elige el proyecto y la fecha','wa');return}
+ const O=AP_ED.o.filter(o=>(o.texto||'').trim());
+ if(O.some(o=>o.tipo!=='Conformidad'&&!o.criticidad)){toast('Cada observación necesita su criticidad','wa');return}
+ const vr={proyecto:v.proyecto,fecha:v.fecha,tipo:v.tipo||null,inspector:(v.inspector||'').trim()||null,avance_pct:v.avance_pct===''||v.avance_pct==null?null:Math.max(0,Math.min(100,+v.avance_pct)),resultado:v.resultado||null,notas:(v.notas||'').trim()||null};
+ const mk=(id)=>O.map((o,i)=>({visita_id:id,orden:i+1,tipo:o.tipo||'Observación',texto:o.texto.trim(),zona:o.zona||null,criticidad:o.tipo==='Conformidad'?null:(o.criticidad||null),ya_registrada:o.tipo==='Conformidad'?null:(o.ya_registrada||'NO'),hallazgo_codigo:(o.hallazgo_codigo||'').trim()||null,estado:o.tipo==='Conformidad'?'Cerrada':(o.estado||'Abierta')}));
+ if(S.demo){const id=v.id||('d'+Date.now());const i=AP.vis.findIndex(x=>x.id===id);const row={...vr,id};if(i>=0)AP.vis[i]=row;else AP.vis.push(row);AP.obs=AP.obs.filter(o=>o.visita_id!==id).concat(mk(id).map((o,j)=>({...o,id:id+'-'+j})));closeModal();renderPage(true);return}
+ try{let id=v.id;
+  if(id){await nbReq('PATCH','/rest/v1/visitas_cliente?id=eq.'+id,{body:{...vr,modificado_por:U.name+' ('+U.role+')',modificado_en:new Date().toISOString()},headers:{Prefer:'return=minimal'}});await nbReq('DELETE','/rest/v1/visita_obs?visita_id=eq.'+id,{headers:{Prefer:'return=minimal'}})}
+  else{const r=await nbReq('POST','/rest/v1/visitas_cliente',{body:{...vr,creado_por:U.name+' ('+U.role+')'},headers:{Prefer:'return=representation'}});id=r[0].id}
+  const rows=mk(id);if(rows.length)await nbReq('POST','/rest/v1/visita_obs',{body:rows,headers:{Prefer:'return=minimal'}});
+  closeModal();toast('Visita guardada ('+rows.length+' filas)','ok');await apLoad(true)}
+ catch(e){toast(nbMsg(e),'er')}}
+function apVDel(){const id=AP_ED&&AP_ED.v.id;if(!id)return;confirmM('Eliminar visita','Se borra la visita y todas sus observaciones. No se puede deshacer.','Eliminar',async()=>{closeModal();if(S.demo){AP.vis=AP.vis.filter(v=>v.id!==id);AP.obs=AP.obs.filter(o=>o.visita_id!==id);renderPage(true);return}try{await nbReq('DELETE','/rest/v1/visitas_cliente?id=eq.'+id,{headers:{Prefer:'return=minimal'}});toast('Visita eliminada','ok');await apLoad(true)}catch(e){toast(nbMsg(e),'er')}},1)}
+function apVPrint(id){const v=AP.vis.find(x=>x.id===id);if(!v)return;const p=S.proyectos.find(x=>x.num===v.proyecto)||{};const os=AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0));const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
+ const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;const gate=!ob.some(o=>(o.criticidad==='C'||o.criticidad==='M')&&o.estado!=='Cerrada'&&o.estado!=='Corregida');
+ const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className='apm';
+ ps.innerHTML=`<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD</small><b>Matriz de evaluación · Inspección del cliente</b></td><td class="cv"><div><span>Proyecto</span><b>${esc(v.proyecto)}</b></div><div><span>Fecha</span><b>${apD(v.fecha)}</b></div></td></tr></table>
+ <table class="dt"><tr><td><span>Cliente</span>${esc(p.cliente||'')}</td><td><span>Tanque</span>${p.cap?nf(p.cap,0)+' gal':''}</td><td><span>Tipo de visita</span>${esc(v.tipo||'')}</td><td><span>Inspector del cliente</span>${esc(v.inspector||'')}</td><td><span>Avance del tanque</span>${v.avance_pct!=null?v.avance_pct+' %':''}</td><td><span>Resultado</span>${esc(v.resultado||'')}</td></tr></table>
+ <table class="ob"><thead><tr><th>#</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${ob.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${AP_SEV[o.criticidad]?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]}</td><td>${esc(o.hallazgo_codigo||'')}</td><td>${esc(o.estado||'')}</td></tr>`).join('')||'<tr><td colspan="7">Sin observaciones</td></tr>'}</tbody></table>
+ ${cf.length?`<p class="cf"><b>Conformidades:</b> ${cf.map(o=>esc(o.texto)).join(' · ')}</p>`:''}
+ <table class="rs"><tr>${AP_SEVK.map(s=>`<td><span>${AP_SEV[s][0]}</span><b>${ob.filter(o=>o.criticidad===s).length}</b></td>`).join('')}<td><span>Ya registradas</span><b>${ob.length?Math.round(100*reg/ob.length):0} %</b></td><td><span>Quality Gate</span><b>${gate?'Apto':'No apto'}</b></td></tr></table>
+ ${v.notas?`<p class="cf"><b>Notas:</b> ${esc(v.notas)}</p>`:''}
+ <table class="fm"><tr><td>Inspector de Calidad Latamks<br><br></td><td>Supervisor de producción<br><br></td><td>Inspector del cliente<br><br></td></tr></table>`;
+ document.documentElement.setAttribute('data-theme','light');const limp=()=>{window.removeEventListener('afterprint',limp);setTimeout(()=>{ps.className='';ps.innerHTML='';if(th)document.documentElement.setAttribute('data-theme',th)},300)};window.addEventListener('afterprint',limp);setTimeout(()=>{try{window.print()}catch(e){toast('La impresión no está disponible aquí.');limp()}},250)}
+
+/* ---------- eventos ---------- */
+Object.assign(A,{
+ apV:t=>{AP.v=t.dataset.v;renderPage(true)},
+ apOpen:t=>{AP.v='uno';AP.p=t.dataset.p||t.getAttribute('data-p');AP.et=null;renderPage();scrollTo(0,0)},
+ apEt:t=>{AP.et=AP.et===t.dataset.e?null:t.dataset.e;$$('.ap-st').forEach(x=>x.classList.toggle('sel',x.dataset.e===AP.et));const p=S.proyectos.find(x=>x.num===AP.p);const d=$('#apEtDet');if(p&&d)d.innerHTML=apEtDet(p,apCalc(p))},
+ apXls:()=>apXls(),
+ apVNew:()=>apVOpen(null),apVOpen:t=>apVOpen(t.dataset.id),apVSave:()=>apVSave(),apVDel:()=>apVDel(),
+ apVPrint:(t,e)=>{if(e)e.stopPropagation();apVPrint(t.dataset.id)},
+ apOAdd:()=>{apVRead();AP_ED.o.push({tipo:'Observación',ya_registrada:'NO',estado:'Abierta'});$('#apORows').innerHTML=AP_ED.o.map(apObsRow).join('')},
+ apORm:t=>{apVRead();AP_ED.o.splice(+t.dataset.i,1);$('#apORows').innerHTML=AP_ED.o.map(apObsRow).join('')}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='apSel'){AP.p=t.value;AP.et=null;renderPage(true);return}
+ if(t.id==='apVp'){AP.vp=t.value;renderPage(true);return}
+ if(t.dataset&&t.dataset.apc){apClasSave(t.dataset.apc,t.dataset.k,t.value)}});
+{const tip=document.createElement('div');tip.id='apTip';document.body.appendChild(tip);
+ document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-apt]');if(!t){tip.style.opacity=0;return}tip.innerHTML=t.getAttribute('data-apt');tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-340)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px'})}
+let apRT;addEventListener('resize',()=>{clearTimeout(apRT);apRT=setTimeout(()=>{if(U.page==='analisis')apMount()},160)});
+PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
+
 
 /* ===================== v5.0.0 · Desempeño (etapa 1: motor + Individual + Equipo + Metas) ===================== */
 const DS_DIMS=[['cump','Cumplimiento de jornada','Horas registradas dentro de la jornada ÷ horas programadas','#38bdf8'],
