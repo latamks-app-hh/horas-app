@@ -558,6 +558,14 @@ a.btn{text-decoration:none}
 .ap-avs{display:flex;flex-wrap:wrap;gap:10px}.ap-avs label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}.ap-avs .inp{width:90px}
 
 #printSheet.apm .apmp{break-after:page;page-break-after:always}#printSheet.apm .apmp:last-child{break-after:auto;page-break-after:auto}
+
+.ap-t.kvc:before{content:"↗";position:absolute;top:10px;right:13px;font-size:15px;font-weight:800;opacity:.7}
+.ap-t.kvc{transition:transform .15s,box-shadow .15s}.ap-t.kvc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.ap-kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:14px 0}
+.ap-dn{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ap-dn svg circle{transition:stroke-width .15s}.ap-dn svg circle[data-apt]:hover{stroke-width:26}
+.ap-dnl{display:grid;gap:6px;flex:1;min-width:180px}.ap-dnl div{display:grid;grid-template-columns:12px 1fr auto 44px;gap:8px;align-items:center;font-size:13px}.ap-dnl i{width:12px;height:12px;border-radius:3px}.ap-dnl em{font-style:normal;color:var(--tx3);text-align:right}
+@media(max-width:820px){.ap-kg{grid-template-columns:1fr}}
+.ap-kg>div>.hb{margin-bottom:16px}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -4940,7 +4948,7 @@ function pVisitas(){apLoad();
  const ob=AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)&&o.tipo!=='Conformidad');const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
  const abiertas=ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
  const bar=`<div class="fbar ap-bar">${apSeg()}${apFechas()}${apMs(P)}<div style="flex:1"></div>${btn(icon('down',16)+' Excel','apVXls','data-tip="Todas las visitas del filtro, con sus observaciones"','ghost')}${btn(icon('print',16)+' PDF de matrices','apVPrintAll','data-tip="Una matriz por página, de las visitas del filtro"','ghost')}${btn(icon('print',16)+' Informe','apInf','','ghost')}${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
- const tiles=`<div class="ap-tiles k4"><div class="ap-t t4"><div class="l">Visitas</div><div class="v">${V.length}</div><p>${new Set(V.map(v=>v.proyecto)).size} proyectos</p></div><div class="ap-t t3"><div class="l">Observaciones</div><div class="v">${ob.length}</div><p>${AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).join(' · ')}</p></div><div class="ap-t t1"><div class="l">Ya registradas</div><div class="v">${ob.length?Math.round(100*reg/ob.length):0}<em>%</em></div><p>meta ${AP_META} %</p></div><div class="ap-t t5"><div class="l">Sin cerrar</div><div class="v">${abiertas.length}</div><p>observaciones del cliente</p></div></div>`;
+ const tiles=`<div class="ap-tiles k4"><div class="ap-t t4 kvc" data-act="kpiOpen" data-k="apVis" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Visitas</div><div class="v">${V.length}</div><p>${new Set(V.map(v=>v.proyecto)).size} proyectos</p></div><div class="ap-t t3 kvc" data-act="kpiOpen" data-k="apObs" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Observaciones</div><div class="v">${ob.length}</div><p>${AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).join(' · ')}</p></div><div class="ap-t t1 kvc" data-act="kpiOpen" data-k="apReg" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Ya registradas</div><div class="v">${ob.length?Math.round(100*reg/ob.length):0}<em>%</em></div><p>meta ${AP_META} %</p></div><div class="ap-t t5 kvc" data-act="kpiOpen" data-k="apAbi" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Sin cerrar</div><div class="v">${abiertas.length}</div><p>observaciones del cliente</p></div></div>`;
  const list=V.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Visita</th><th>Inspector</th><th class="r">Obs.</th><th>Criticidad</th><th class="r">Ya registradas</th><th>Resultado</th><th></th></tr></thead><tbody>${V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id);const o2=os.filter(o=>o.tipo!=='Conformidad');const r=o2.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
   return `<tr class="clk" data-act="apVOpen" data-id="${v.id}"><td>${apD(v.fecha)}</td><td><b>${esc(v.proyecto)}</b></td><td>${esc(v.tipo||'')}${v.avance_pct!=null?`<div class="mut3" style="font-size:12px">tanque al ${v.avance_pct} %</div>`:''}</td><td>${esc(v.inspector||'')}</td><td class="r">${o2.length}${os.length>o2.length?' <span style="color:#22c55e">★'+(os.length-o2.length)+'</span>':''}</td>
   <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'No hay visitas en «'+(fp.length?'Proyecto '+fp.join(', '):AP_SCN[AP.sc])+'»'+(AP.d1||AP.d2?' en esas fechas':'')+'.'+(AP.sc==='act'?' Toca «Histórico» para ver las de tanques ya entregados.':''));
@@ -5087,6 +5095,87 @@ function apInforme(){
  <table class="fm"><tr><td>Elaboró · Control de Calidad</td><td>Revisó · Gerencia</td></tr></table>`;
  document.documentElement.setAttribute('data-theme','light');const limp=()=>{window.removeEventListener('afterprint',limp);setTimeout(()=>{ps.className='';ps.innerHTML='';if(th)document.documentElement.setAttribute('data-theme',th)},300)};window.addEventListener('afterprint',limp);setTimeout(()=>{try{window.print()}catch(e){toast('La impresión no está disponible aquí.');limp()}},250)}
 Object.assign(A,{apVXls:()=>apVXls(),apVPrintAll:()=>apVPrintAll(),apDx:()=>{AP.d1='';AP.d2='';renderPage(true)},apSc:t=>{AP.sc=t.dataset.v;AP.vps=[];renderPage(true)},apInf:()=>apInforme()});
+
+/* ---------- Tarjetas interactivas de Visitas del cliente ---------- */
+function apKD(){const V=apVList(),ids=new Set(V.map(v=>v.id));const O=AP.obs.filter(o=>ids.has(o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}));
+ const ob=O.filter(o=>o.tipo!=='Conformidad'),cf=O.filter(o=>o.tipo==='Conformidad');const isReg=o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL',isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ return{V,O,ob,cf,isReg,isCer,reg:ob.filter(isReg),ab:ob.filter(o=>!isCer(o))}}
+const apKSub=()=>`<p class="mut" style="margin:-6px 0 16px">Visitas del filtro actual: <b>${esc(apInfAlcance())}</b>. Cambia el filtro en la página y vuelve a abrir la tarjeta.</p>`;
+const apKBars=(items,u)=>hbars(items.map(i=>({...i,tip:i.tip||(i.k+'\n'+i.v+' '+(u||''))})));
+function apDonut(segs,center,sub){const T=segs.reduce((a,s)=>a+s.v,0)||1,R=62,C=2*Math.PI*R;let off=0;
+ return `<div class="ap-dn"><svg viewBox="0 0 160 160" width="170" height="170"><circle cx="80" cy="80" r="${R}" fill="none" stroke="var(--bd2)" stroke-width="20"/>${segs.filter(s=>s.v).map(s=>{const l=C*s.v/T;const e=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${s.c}" stroke-width="20" stroke-dasharray="${Math.max(0,l-2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 80 80)" data-apt="<b>${esc(s.k)}</b><br>${s.v} (${Math.round(100*s.v/T)} %)"><animate attributeName="stroke-dasharray" from="0 ${C.toFixed(1)}" to="${Math.max(0,l-2).toFixed(1)} ${C.toFixed(1)}" dur=".7s" fill="freeze"/></circle>`;off+=l;return e}).join('')}<text x="80" y="80" text-anchor="middle" font-size="26" font-weight="800" fill="var(--tx)">${center}</text><text x="80" y="100" text-anchor="middle" font-size="11" fill="var(--tx2)">${sub}</text></svg>
+ <div class="ap-dnl">${segs.map(s=>`<div><i style="background:${s.c}"></i><span>${esc(s.k)}</span><b>${s.v}</b><em>${Math.round(100*s.v/T)} %</em></div>`).join('')}</div></div>`}
+const apSevSegs=ob=>AP_SEVK.map(s=>({k:AP_SEV[s][0],v:ob.filter(o=>o.criticidad===s).length,c:AP_SEV[s][1]}));
+const apGrp=(a,f)=>{const m={};a.forEach(x=>{const k=f(x)||'Sin dato';m[k]=(m[k]||0)+1});return Object.entries(m).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v)};
+const apObsT=(rows,extra)=>kvTbl([['Fecha',o=>apD(o.v.fecha)],['Proyecto',o=>`<b>${esc(o.v.proyecto)}</b>`],['Observación',o=>esc(o.texto)],['Zona',o=>esc(o.zona||'')],['Criticidad',o=>o.criticidad?apChip(AP_SEV[o.criticidad][0],'k'+o.criticidad):''],['¿Ya registrada?',o=>(AP_REG[o.ya_registrada]||AP_REG.NO)[0]],...(extra||[]),['Estado',o=>badge(esc(o.estado||'Abierta'),o.estado==='Cerrada'||o.estado==='Corregida'?'ok':'wa')]],rows.slice(0,60),rows.length);
+
+KV.apVis=function(){const D=apKD(),head=mh('Visitas del cliente');if(!D.V.length)return head+apKSub()+empty('No hay visitas en este filtro.');
+ const pj=apGrp(D.V,v=>v.proyecto),ti=apGrp(D.V,v=>v.tipo),me=apGrp(D.V,v=>v.fecha.slice(0,7)).sort((a,b)=>a.k<b.k?-1:1);
+ const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const res=apGrp(D.V,v=>v.resultado);
+ const L=[`<b>${D.V.length}</b> visitas a <b>${pj.length}</b> proyecto${pj.length>1?'s':''}, entre el ${apD(D.V[0].fecha)} y el ${apD(D.V[D.V.length-1].fecha)}.`,
+  `El proyecto más visitado es <b>${esc(pj[0].k)}</b> (${pj[0].v} visitas).`,
+  `En promedio el cliente deja <b>${nf(D.ob.length/D.V.length,1)}</b> observaciones por visita.`,
+  `${D.V.filter(v=>v.resultado==='Conforme').length} visitas terminaron <b>conformes</b> y el cliente dejó <b>${D.cf.length}</b> conformidad${D.cf.length===1?'':'es'} (pruebas y validaciones aprobadas).`];
+ const sinI=D.V.filter(v=>!v.inspector),sinR=D.V.filter(v=>!v.resultado),sinO=D.V.filter(v=>!D.O.some(o=>o.visita_id===v.id));
+ const C=kvCtl(!sinI.length,sinI.length?`${sinI.length} visita${sinI.length>1?'s':''} sin inspector del cliente`:'Todas las visitas tienen inspector',sinI.slice(0,6).map(v=>apD(v.fecha)+' · '+esc(v.proyecto)).join('<br>'))
+  +kvCtl(!sinR.length,sinR.length?`${sinR.length} visita${sinR.length>1?'s':''} sin resultado`:'Todas las visitas tienen resultado',sinR.slice(0,6).map(v=>apD(v.fecha)+' · '+esc(v.proyecto)).join('<br>'))
+  +kvCtl(!sinO.length,sinO.length?`${sinO.length} visita${sinO.length>1?'s':''} sin observaciones ni conformidades`:'Todas las visitas tienen sus filas',sinO.slice(0,6).map(v=>apD(v.fecha)+' · '+esc(v.proyecto)).join('<br>'));
+ const tb=kvTbl([['Fecha',v=>apD(v.fecha)],['Proyecto',v=>`<b>${esc(v.proyecto)}</b>`],['Tipo',v=>esc(v.tipo||'')],['Inspector',v=>esc(v.inspector||'')],['Obs.',v=>D.ob.filter(o=>o.visita_id===v.id).length,'r'],['Resultado',v=>esc(v.resultado||'')]],D.V.slice().reverse().slice(0,60),D.V.length);
+ return head+apKSub()+kvBig(D.V.length,'visitas',[pj.length+' proyectos',D.cf.length+' conformidades'])
+ +`<div class="ap-kg"><div>${kvKh('Visitas por mes','')}${apKBars(me.map(x=>({k:MS[+x.k.slice(5,7)-1]+' '+x.k.slice(0,4),v:x.v,c:'#8b5cf6'})),'visitas')}</div><div>${kvKh('Por proyecto','')}${apKBars(pj.map(x=>({...x,c:'#38bdf8'})),'visitas')}</div></div>
+ <div class="ap-kg"><div>${kvKh('Por tipo de visita','')}${apKBars(ti.map(x=>({...x,c:'#22d3ee'})),'visitas')}</div><div>${kvKh('Resultado','')}${apDonut(res.map(x=>({k:x.k,v:x.v,c:x.k==='Conforme'?'#22c55e':x.k==='No conforme'?'#ef4444':x.k==='Con observaciones'?'#f59e0b':'#64748b'})),D.V.length,'visitas')}</div></div>`
+ +kvLect(L)+`<div style="margin-top:20px">${kvKh('Controles del registro','Se revisan solos al guardar cada visita')}${C}</div><div style="margin-top:22px">${kvKh('De dónde sale: las visitas','')}${tb}</div>`+kvBtns('apVis')};
+
+KV.apObs=function(){const D=apKD(),head=mh('Observaciones del cliente');if(!D.ob.length)return head+apKSub()+empty('No hay observaciones en este filtro.');
+ const zo=apGrp(D.ob,o=>o.zona),pj=apGrp(D.ob,o=>o.v.proyecto);const cr=D.ob.filter(o=>o.criticidad==='C');
+ const L=[`El cliente dejó <b>${D.ob.length}</b> observaciones: ${AP_SEVK.map(s=>`<b>${D.ob.filter(o=>o.criticidad===s).length}</b> ${AP_SEV[s][0].toLowerCase()}`).join(', ')}.`,
+  `La zona con más observaciones es <b>${esc(zo[0].k)}</b> (${zo[0].v}, ${kvPct(zo[0].v,D.ob.length)}).`,
+  `El proyecto con más observaciones es <b>${esc(pj[0].k)}</b> (${pj[0].v}).`];
+ if(cr.length)L.push(`De las <b>${cr.length}</b> críticas, ${cr.filter(D.isCer).length} están cerradas o corregidas y ${cr.filter(D.isReg).length} ya estaban en nuestro registro.`);
+ const sinZ=D.ob.filter(o=>!o.zona);const C=kvCtl(!sinZ.length,sinZ.length?`${sinZ.length} observaci${sinZ.length>1?'ones':'ón'} sin zona del tanque`:'Todas las observaciones tienen zona',sinZ.slice(0,6).map(o=>esc(o.v.proyecto)+' · '+esc(o.texto.slice(0,60))).join('<br>'));
+ return head+apKSub()+kvBig(D.ob.length,'observaciones',[cr.length+' críticas',nf(D.ob.length/D.V.length,1)+' por visita'])
+ +`<div class="ap-kg"><div>${kvKh('Por criticidad','Pasa el cursor sobre el anillo')}${apDonut(apSevSegs(D.ob),D.ob.length,'observaciones')}</div><div>${kvKh('Por zona del tanque','')}${apKBars(zo.map(x=>({...x,c:'#f97316'})),'observaciones')}</div></div>
+ <div class="ap-kg"><div>${kvKh('Por proyecto','')}${apKBars(pj.map(x=>({...x,c:'#38bdf8'})),'observaciones')}</div><div>${kvKh('Mapa por etapa','Según la zona')}${apHeat(D.ob.map(o=>({et:AP_ZE[o.zona]||'Soldadura',sev:o.criticidad})))}</div></div>`
+ +kvLect(L)+`<div style="margin-top:20px">${kvKh('Controles del registro','')}${C}</div><div style="margin-top:22px">${kvKh('De dónde sale: cada observación','')}${apObsT(D.ob.slice().sort((a,b)=>AP_SEVK.indexOf(a.criticidad)-AP_SEVK.indexOf(b.criticidad)))}</div>`+kvBtns('apObs')};
+
+KV.apReg=function(){const D=apKD(),head=mh('¿Ya estaban en nuestro registro?');if(!D.ob.length)return head+apKSub()+empty('No hay observaciones en este filtro.');
+ const n=D.ob.length,c=k=>D.ob.filter(o=>(o.ya_registrada||'NO')===k).length,p=Math.round(100*D.reg.length/n);
+ const bySev=AP_SEVK.map(s=>{const x=D.ob.filter(o=>o.criticidad===s);return{k:AP_SEV[s][0],v:x.length?Math.round(100*x.filter(D.isReg).length/x.length):0,n:x.length,c:AP_SEV[s][1]}}).filter(x=>x.n);
+ const zs=apGrp(D.ob,o=>o.zona).map(z=>{const x=D.ob.filter(o=>(o.zona||'Sin dato')===z.k);return{k:z.k,n:x.length,v:Math.round(100*x.filter(D.isReg).length/x.length)}}).sort((a,b)=>a.v-b.v);
+ const pj=apGrp(D.ob,o=>o.v.proyecto).map(z=>{const x=D.ob.filter(o=>o.v.proyecto===z.k);return{k:z.k,n:x.length,v:Math.round(100*x.filter(D.isReg).length/x.length)}});
+ const falta=Math.max(0,Math.ceil(AP_META/100*n)-D.reg.length);
+ const L=[`Cálculo: (ya registradas igual + mismo tipo) ÷ observaciones = (${c('SI')} + ${c('PARCIAL')}) ÷ ${n} = <b>${p} %</b>.`,
+  p>=AP_META?`Se cumple la meta del ${AP_META} %.`:`Para la meta del ${AP_META} % faltaron <b>${falta}</b> observaciones que debimos tener registradas antes de la visita.`,
+  `${c('DESPUES')} se vieron pero se registraron después de la visita; ${c('NO')} no estaban en el registro.`];
+ const z0=zs.filter(z=>z.n>=2)[0];if(z0)L.push(`La zona donde más se nos escapa es <b>${esc(z0.k)}</b>: solo ${z0.v} % de ${z0.n} observaciones ya estaba registrado. Ahí conviene reforzar la inspección interna.`);
+ const noR=D.ob.filter(o=>!D.isReg(o));
+ return head+apKSub()+kvBig(p+' %','ya registradas',[`meta ${AP_META} %`,D.reg.length+' de '+n+' observaciones'])
+ +`<div class="ap-kg"><div>${kvKh('Comparación con nuestro registro','')}${apDonut(Object.entries(AP_REG).map(([k,[l,col]])=>({k:l,v:c(k),c:col})),p+'%','ya registradas')}</div><div>${kvKh('% ya registrado por criticidad','')}${hbars(bySev.map(x=>({k:x.k,v:x.v,c:x.c,tip:x.k+'\n'+x.v+' % de '+x.n})))}${kvKh('% ya registrado por proyecto','')}${hbars(pj.map(x=>({k:x.k,v:x.v,c:x.v>=AP_META?'#22c55e':x.v>=50?'#f59e0b':'#ef4444',tip:x.k+'\n'+x.v+' % de '+x.n})))}</div></div>
+ ${kvKh('% ya registrado por zona','De menor a mayor: arriba están las zonas donde el cliente ve más que nosotros')}${hbars(zs.map(x=>({k:x.k,v:x.v,c:x.v>=AP_META?'#22c55e':x.v>=50?'#f59e0b':'#ef4444',tip:x.k+'\n'+x.v+' % de '+x.n})))}`
+ +kvLect(L)+`<div style="margin-top:22px">${kvKh('De dónde sale: observaciones que no estaban en nuestro registro ('+noR.length+')','')}${apObsT(noR)}</div>`+kvBtns('apReg')};
+
+KV.apAbi=function(){const D=apKD(),head=mh('Observaciones del cliente sin cerrar');if(!D.ob.length)return head+apKSub()+empty('No hay observaciones en este filtro.');
+ const A=D.ab.map(o=>({...o,d:apDD(o.v.fecha,today())})).sort((a,b)=>AP_SEVK.indexOf(a.criticidad)-AP_SEVK.indexOf(b.criticidad)||b.d-a.d);
+ if(!A.length)return head+apKSub()+kvBig(0,'sin cerrar',['todas las observaciones están cerradas o corregidas'])+kvBtns('apAbi');
+ const bk=[['0 a 7 días',0,7,'#22c55e'],['8 a 15 días',8,15,'#38bdf8'],['16 a 30 días',16,30,'#f59e0b'],['Más de 30 días',31,1e5,'#ef4444']].map(([k,a,b,c])=>({k,v:A.filter(o=>o.d>=a&&o.d<=b).length,c}));
+ const pj=apGrp(A,o=>o.v.proyecto),cm=A.filter(o=>o.criticidad==='C'||o.criticidad==='M');
+ const L=[`Quedan <b>${A.length}</b> de ${D.ob.length} observaciones sin cerrar (${kvPct(A.length,D.ob.length)}).`,
+  cm.length?`<b>${cm.length}</b> son críticas o mayores: con ellas abiertas el Quality Gate no deja pedir la visita final.`:'Ninguna abierta es crítica ni mayor.',
+  `El proyecto con más pendientes es <b>${esc(pj[0].k)}</b> (${pj[0].v}).`,`La más antigua lleva <b>${A.reduce((m,o)=>Math.max(m,o.d),0)}</b> días desde la visita.`,
+  'Cuando la corrijas, abre la visita, cambia el estado de la fila a «Corregida» o «Cerrada» y guarda.'];
+ const old=A.filter(o=>o.d>15);const C=kvCtl(!cm.length,cm.length?`${cm.length} crítica${cm.length>1?'s':''} o mayor${cm.length>1?'es':''} abierta${cm.length>1?'s':''}`:'Sin críticas ni mayores abiertas',cm.slice(0,6).map(o=>esc(o.v.proyecto)+' · '+esc(o.texto.slice(0,60))).join('<br>'))
+  +kvCtl(!old.length,old.length?`${old.length} abierta${old.length>1?'s':''} hace más de 15 días`:'Ninguna lleva más de 15 días abierta',old.slice(0,6).map(o=>esc(o.v.proyecto)+' · '+o.d+' días · '+esc(o.texto.slice(0,50))).join('<br>'));
+ return head+apKSub()+kvBig(A.length,'sin cerrar',[cm.length+' críticas o mayores',pj.length+' proyectos'])
+ +`<div class="ap-kg"><div>${kvKh('Por criticidad','')}${apDonut(apSevSegs(A),A.length,'abiertas')}</div><div>${kvKh('Tiempo desde la visita','')}${apKBars(bk,'observaciones')}${kvKh('Por proyecto','')}${apKBars(pj.map(x=>({...x,c:'#f59e0b'})),'observaciones')}</div></div>`
+ +kvLect(L)+`<div style="margin-top:20px">${kvKh('Controles','')}${C}</div><div style="margin-top:22px">${kvKh('De dónde sale: cada observación abierta','')}${apObsT(A,[['Días',o=>o.d,'r']])}</div>`+kvBtns('apAbi')};
+
+{const oc=[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo de visita',w:28},{h:'Observación del cliente',w:60},{h:'Zona',w:26},{h:'Criticidad',w:12},{h:'¿Ya registrada?',w:24},{h:'Estado',w:12}];
+ const orow=o=>[o.v.fecha,o.v.proyecto,o.v.tipo,o.texto,o.zona,o.criticidad?AP_SEV[o.criticidad][0]:'',(AP_REG[o.ya_registrada]||AP_REG.NO)[0],o.estado];
+ KVX.apVis=()=>{const D=apKD();return[{name:'Visitas',cols:[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo',w:28},{h:'Inspector',w:24},{h:'Observaciones',w:13,t:'n'},{h:'Conformidades',w:13,t:'n'},{h:'Resultado',w:18}],rows:D.V.map(v=>[v.fecha,v.proyecto,v.tipo,v.inspector,D.ob.filter(o=>o.visita_id===v.id).length,D.cf.filter(o=>o.visita_id===v.id).length,v.resultado])}]};
+ KVX.apObs=()=>[{name:'Observaciones',cols:oc,rows:apKD().ob.map(orow)}];
+ KVX.apReg=()=>{const D=apKD();return[{name:'No registradas',cols:oc,rows:D.ob.filter(o=>!D.isReg(o)).map(orow)},{name:'Todas',cols:oc,rows:D.ob.map(orow)}]};
+ KVX.apAbi=()=>[{name:'Sin cerrar',cols:[...oc,{h:'Días desde la visita',w:12,t:'n'}],rows:apKD().ab.map(o=>[...orow(o),apDD(o.v.fecha,today())])}];
+ Object.assign(KVT,{apVis:'visitas_cliente',apObs:'observaciones_cliente',apReg:'comparacion_con_registro',apAbi:'observaciones_sin_cerrar'})}
 
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
