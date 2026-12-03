@@ -526,6 +526,29 @@ a.btn{text-decoration:none}
 #printSheet.apm .rs td{text-align:center}#printSheet.apm .rs b{font-size:15px}
 #printSheet.apm .fm td{height:22mm;vertical-align:bottom;text-align:center;font-size:10px;width:33%}
 #printSheet.apm .cf{margin:4px 0 8px;font-size:11px}
+
+#printSheet.apr{font-family:Arial,Helvetica,sans-serif;text-align:left!important;padding:0!important;color:#111;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet.apr table{border-collapse:collapse;width:100%}
+#printSheet.apr .hd td{border:1.2px solid #222;padding:5px 7px;vertical-align:middle}
+#printSheet.apr .hd .lg{width:30mm;text-align:center}#printSheet.apr .hd .lg img{max-width:26mm;max-height:16mm}
+#printSheet.apr .hd .ti{text-align:center}#printSheet.apr .hd .ti small{display:block;font-size:9px;letter-spacing:.1em;color:#444}#printSheet.apr .hd .ti b{display:block;font-size:17px;margin:2px 0}#printSheet.apr .hd .ti i{font-size:11px;color:#333}
+#printSheet.apr .hd .cv{width:62mm}#printSheet.apr .hd .cv div{display:flex;justify-content:space-between;gap:8px;padding:1px 0}#printSheet.apr .hd .cv span{color:#555;font-size:9.5px;text-transform:uppercase}
+#printSheet.apr .kp{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+#printSheet.apr .kp div{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;background:#f8fafc}#printSheet.apr .kp b{display:block;font-size:20px;line-height:1.1}#printSheet.apr .kp span{font-size:9.5px;color:#444}
+#printSheet.apr .kp .q1{background:#e0f2fe;border-color:#7dd3fc}#printSheet.apr .kp .q2{background:#dcfce7;border-color:#86efac}#printSheet.apr .kp .q3{background:#fee2e2;border-color:#fca5a5}#printSheet.apr .kp .q4{background:#ecfccb;border-color:#bef264}
+#printSheet.apr h2{font-size:13px;margin:12px 0 5px;color:#0b4f7a;border-bottom:1.5px solid #0b6fa4;padding-bottom:2px}
+#printSheet.apr .pb{break-before:page;page-break-before:always}
+#printSheet.apr .lec{margin:0;padding-left:16px;line-height:1.5}#printSheet.apr .lec li{margin:2px 0}
+#printSheet.apr .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#printSheet.apr .bar{display:flex;height:20px;border-radius:5px;overflow:hidden;background:#e5e7eb}#printSheet.apr .bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-style:normal;font-size:10px}
+#printSheet.apr .lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:10px}#printSheet.apr .lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#printSheet.apr .tb th{background:#0B6FA4;color:#fff;font-size:9.5px;text-align:left;padding:4px 5px;border:1px solid #0B6FA4}#printSheet.apr .tb td{border:1px solid #cbd5e1;padding:3px 5px;vertical-align:top}#printSheet.apr .tb .r{text-align:right}#printSheet.apr .tb tbody tr:nth-child(even) td{background:#f8fafc}
+#printSheet.apr .zb{height:9px;background:#e5e7eb;border-radius:4px;overflow:hidden}#printSheet.apr .zb i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#8b5cf6)}
+#printSheet.apr .nt{margin:0 0 5px;color:#444}
+#printSheet.apr .fm{margin-top:18px}#printSheet.apr .fm td{border-top:1px solid #222;width:50%;padding-top:4px;text-align:center;font-size:10px;height:16mm;vertical-align:bottom}
+#printSheet.apr .fm{border-collapse:separate!important;border-spacing:30px 0}
+
+.ap-dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2)}.ap-dt .inp{width:auto;min-width:140px;padding-top:7px;padding-bottom:7px}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -4695,7 +4718,9 @@ const AP_TIPOS=['Inspección en proceso','Inspección final antes de entrega','R
 const AP_REG={SI:['Ya registrada (igual)','#38BDF8'],PARCIAL:['Ya registrada (mismo tipo)','#2563eb'],DESPUES:['Vista, registrada después','#8B5CF6'],NO:['No estaba registrada','#475569']};
 const AP_RES=['Conforme','Con observaciones','No conforme'];
 const AP_META=90;
-const AP={clas:[],vis:[],obs:[],t:0,busy:false,err:'',v:'uno',p:'',et:null,vp:''};
+const AP={clas:[],vis:[],obs:[],t:0,busy:false,err:'',v:'uno',p:'',et:null,vp:'',sc:'act',d1:'',d2:''};
+const apVisOk=v=>(!AP.d1||v.fecha>=AP.d1)&&(!AP.d2||v.fecha<=AP.d2);
+const apFechas=()=>`<div class="ap-dt" role="group" aria-label="Fechas de las visitas"><span>Visitas desde</span><input type="date" class="inp" id="apD1" value="${esc(AP.d1)}"><span>hasta</span><input type="date" class="inp" id="apD2" value="${esc(AP.d2)}">${AP.d1||AP.d2?btn(icon('x',14),'apDx','aria-label="Quitar fechas" data-tip="Quitar fechas"','sm ghost'):''}</div>`;
 const apSh=e=>({'Soldador automático':'Sold. aut.','Corrección de hallazgos':'Correcc.','Limpieza mecánica':'Limpieza','Lavado jabonoso y químico':'Lavado','Corte láser':'Corte'}[e]||e);
 const apD=s=>{if(!s)return '—';const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const d=String(s).slice(0,10);return (+d.slice(8,10))+' '+m[+d.slice(5,7)-1]+(d.slice(0,4)!==today().slice(0,4)?' '+d.slice(2,4):'')};
 const apDD=(a,b)=>Math.round((new Date(String(b).slice(0,10))-new Date(String(a).slice(0,10)))/864e5);
@@ -4715,7 +4740,7 @@ async function apLoad(force){
 /* ---------- datos por proyecto ---------- */
 function apClas(code){return AP.clas.find(x=>x.codigo===code)||null}
 function apHall(p){return S.hallazgos.filter(h=>h.proy===p.num&&h.estado!=='Anulado').map(h=>{const c=apClas(h.codigo);return{...h,crit:c&&c.criticidad||'',zona:c&&c.zona||'',cerr:h.estado==='Cerrado'?(hDate(h.cierEn)||h.fecha):''}})}
-function apCli(p){const V=AP.vis.filter(v=>v.proyecto===p.num);return{V,O:AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}))}}
+function apCli(p){const V=AP.vis.filter(v=>v.proyecto===p.num&&apVisOk(v));return{V,O:AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}))}}
 function apStages(p){const c=vvCalc(p);const fin=p.estado&&p.estado!=='Activo';const H=apHall(p);
  const ets=VV_ET.slice();H.forEach(h=>{if(h.etapa&&!ets.includes(h.etapa))ets.push(h.etapa)});
  return{c,rows:ets.map(e=>{const r=c.rows.find(x=>x.e===e)||{e,real:0,exp:0,pct:0,lib:null,ok:false,cerr:false};
@@ -4825,7 +4850,7 @@ function apTimeline(p){const svg=$('#apTl');if(!svg)return;const k=apCalc(p);con
   cf.forEach((o,j)=>{const s=el('text',{x:x+14+j*14,y:yc+6,'text-anchor':'middle',fill:'#22c55e','font-size':18});s.textContent='★';s.setAttribute('data-apt',`<b>${apD(v.fecha)}</b><br>${esc(o.texto)}`)})})}
 
 /* ---------- todos los proyectos ---------- */
-function apTodos(){const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);const C=P.map(p=>({p,k:apCalc(p)}));
+function apTodos(){const P=apScopeP();if(!P.length)return empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».');const C=P.map(p=>({p,k:apCalc(p)}));
  const act=C.filter(x=>!x.k.fin),venc=act.filter(x=>x.k.atraso),crit=C.reduce((a,x)=>a+x.k.critAb,0);
  const lT=C.reduce((a,x)=>a+x.k.L.filter(l=>['Liberada','Rechazada'].includes(l.estado)).length,0),lR=C.reduce((a,x)=>a+x.k.rech,0);
  const ob=C.reduce((a,x)=>a+x.k.obs.length,0),obR=C.reduce((a,x)=>a+x.k.reg,0),sinC=C.reduce((a,x)=>a+x.k.sinC,0);
@@ -4845,9 +4870,9 @@ function apTodos(){const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);con
  const cards=`<div class="ap-cards">${C.map(({p,k})=>`<div class="card ap-pc" data-act="apOpen" data-p="${esc(p.num)}"><div class="ap-pt"><div><div class="ap-nn">${esc(p.num)}</div><div class="mut3" style="font-size:12.5px">${nf(p.cap,0)} gal · ${esc(p.cliente||'')}</div></div>${apRing(k.av,78)}</div>
   <div class="ap-chips">${k.fin?apChip(esc(p.estado),'ok'):k.atraso?apChip('Vencida '+k.atraso+' d','er'):apChip('Entrega '+apD(p.entrega),'in')}${k.critAb?apChip(k.critAb+' crítico'+(k.critAb>1?'s':''),'er'):''}${k.sinC?apChip(k.sinC+' sin clasificar','nn'):''}</div>
   <div class="ap-mini"><span><b>${nf(k.hh,0)}</b> HH</span><span><b>${k.lib}/${k.L.length}</b> liberaciones</span><span><b>${k.H.length}</b> hallazgos</span><span><b>${k.obs.length}</b> obs. cliente</span></div></div>`).join('')}</div>`;
- return `${tiles}<div class="g12"><div class="c5">${card('Análisis de la planta','Todos los proyectos',apLec(A))}</div><div class="c7">${card('Cronograma de la planta','Barra = inicio a entrega · relleno = avance · ◆ liberaciones · rojo = entrega vencida. Toca un proyecto para abrirlo.',`<div class="ap-fig"><svg id="apGt"></svg></div>`)}</div></div>
+ return `${tiles}<div class="g12"><div class="c5">${card('Análisis de la planta',AP_SCN[AP.sc],apLec(A))}</div><div class="c7">${card('Cronograma de la planta','Barra = inicio a entrega · relleno = avance · ◆ liberaciones · rojo = entrega vencida. Toca un proyecto para abrirlo.',`<div class="ap-fig"><svg id="apGt"></svg></div>`)}</div></div>
  ${cards}<div class="g12"><div class="c12">${card('Hallazgos de todos los proyectos por etapa y criticidad','Internos y observaciones del cliente',apHeat(heatI))}</div></div>`}
-function apGantt(){const svg=$('#apGt');if(!svg)return;const W=Math.max(360,svg.parentElement.clientWidth),Lx=58,R=12,rh=26;const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);const C=P.map(p=>({p,k:apCalc(p)}));const H=24+C.length*rh+12;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
+function apGantt(){const svg=$('#apGt');if(!svg)return;const W=Math.max(360,svg.parentElement.clientWidth),Lx=58,R=12,rh=26;const P=apScopeP();const C=P.map(p=>({p,k:apCalc(p)}));if(!C.length)return;const H=24+C.length*rh+12;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
  const ds=P.flatMap(p=>[p.inicio,p.entrega]).concat([today()]).filter(Boolean).sort();const t0=new Date(ds[0]);t0.setDate(t0.getDate()-3);const t1=new Date(ds[ds.length-1]);t1.setDate(t1.getDate()+4);const X=d=>Lx+(W-Lx-R)*(new Date(String(d).slice(0,10))-t0)/(t1-t0);
  const df=el('defs',{});const lg=el('linearGradient',{id:'apgg'},df);el('stop',{offset:0,'stop-color':'#38BDF8'},lg);el('stop',{offset:1,'stop-color':'#8B5CF6'},lg);
  const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -4868,16 +4893,16 @@ function apBanner(){if(S.demo||NB.guest)return `<div class="ap-note">Las visitas
 function pAnalisis(){
  if(!S.proyectos.length)return card('Análisis de proyecto','',empty('Aún no hay proyectos.'));
  apLoad();
- const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?1:-1);if(!P.find(p=>p.num===AP.p))AP.p=(P.find(p=>p.estado==='Activo')||P[0]).num;
+ const P=apScopeP().reverse();if(P.length&&!P.find(p=>p.num===AP.p))AP.p=P[0].num;
  const p=P.find(x=>x.num===AP.p);
- const bar=`<div class="fbar ap-bar"><div class="seg" role="group" aria-label="Vista"><button class="${AP.v==='uno'?'on':''}" data-act="apV" data-v="uno">Un proyecto</button><button class="${AP.v==='todos'?'on':''}" data-act="apV" data-v="todos">Todos los proyectos</button></div>
+ const bar=`<div class="fbar ap-bar">${apSeg()}<div class="seg" role="group" aria-label="Vista"><button class="${AP.v==='uno'?'on':''}" data-act="apV" data-v="uno">Un proyecto</button><button class="${AP.v==='todos'?'on':''}" data-act="apV" data-v="todos">Resumen de todos</button></div>
  ${AP.v==='uno'?`<select class="sel" id="apSel" aria-label="Proyecto">${P.map(x=>`<option value="${esc(x.num)}" ${x.num===AP.p?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal · ${esc(x.estado)}</option>`).join('')}</select>`:''}
- <div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' PDF','audPrint','','ghost')}</div>`;
- return `<div class="ap">${bar}${apBanner()}${AP.v==='uno'?apUno(p):apTodos()}</div>`}
+ ${apFechas()}<div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' Pantalla en PDF','audPrint','','ghost')}${btn(icon('print',16)+' Informe del cliente','apInf')}</div>`;
+ return `<div class="ap">${bar}${apBanner()}${AP.v==='uno'?(p?apUno(p):empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».')):apTodos()}</div>`}
 function apMount(){if(!$('.ap'))return;if(AP.v==='uno'){const p=S.proyectos.find(x=>x.num===AP.p);if(p)apTimeline(p)}else apGantt()}
 
 /* ---------- Excel ---------- */
-function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);
+function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apScopeP();
  const K=list.map(p=>({p,k:apCalc(p)}));const sv=s=>s?AP_SEV[s][0]:'Sin clasificar';
  const sh=[
  {name:'Resumen',cols:[{h:'Proyecto',w:10},{h:'Capacidad (gal)',w:14,t:'n'},{h:'Cliente',w:14},{h:'Estado',w:12},{h:'Inicio',w:12,t:'d'},{h:'Entrega',w:12,t:'d'},{h:'Avance (%)',w:11,t:'n'},{h:'HH',w:9,t:'n'},{h:'Retrabajo HH',w:12,t:'n'},{h:'Liberaciones',w:12,t:'n'},{h:'Rechazadas',w:11,t:'n'},{h:'Hallazgos abiertos',w:15,t:'n'},{h:'Críticos abiertos',w:14,t:'n'},{h:'Obs. cliente',w:12,t:'n'},{h:'% ya registradas',w:14,t:'n'},{h:'Quality Gate',w:16}],
@@ -4901,15 +4926,15 @@ async function apClasSave(code,k,v){
 
 /* ---------- página Visitas del cliente (matriz de evaluación) ---------- */
 function pVisitas(){apLoad();
- const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?1:-1);const W=apCanW();const fp=AP.vp;
- const V=AP.vis.filter(v=>!fp||v.proyecto===fp).slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
+ const W=apCanW();const fp=AP.vp;const Vs=AP.vis.filter(v=>apInScope(v)&&apVisOk(v));const P=[...new Set(Vs.map(v=>v.proyecto))].sort().reverse().map(n=>S.proyectos.find(x=>x.num===n)||{num:n,cap:0});
+ const V=Vs.filter(v=>!fp||v.proyecto===fp).slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
  const ob=AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)&&o.tipo!=='Conformidad');const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
  const abiertas=ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
- const bar=`<div class="fbar ap-bar"><select class="sel" id="apVp" aria-label="Proyecto"><option value="">Todos los proyectos</option>${P.map(x=>`<option value="${esc(x.num)}" ${x.num===fp?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal</option>`).join('')}</select><div style="flex:1"></div>${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
+ const bar=`<div class="fbar ap-bar">${apSeg()}${apFechas()}<select class="sel" id="apVp" aria-label="Proyecto"><option value="">${AP.sc==='act'?'Todos los activos':AP.sc==='hist'?'Todo el histórico':'Todos los proyectos'}</option>${P.map(x=>`<option value="${esc(x.num)}" ${x.num===fp?'selected':''}>${esc(x.num)}${x.cap?' · '+nf(x.cap,0)+' gal':''}</option>`).join('')}</select><div style="flex:1"></div>${btn(icon('print',16)+' Informe','apInf','','ghost')}${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
  const tiles=`<div class="ap-tiles k4"><div class="ap-t t4"><div class="l">Visitas</div><div class="v">${V.length}</div><p>${new Set(V.map(v=>v.proyecto)).size} proyectos</p></div><div class="ap-t t3"><div class="l">Observaciones</div><div class="v">${ob.length}</div><p>${AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).join(' · ')}</p></div><div class="ap-t t1"><div class="l">Ya registradas</div><div class="v">${ob.length?Math.round(100*reg/ob.length):0}<em>%</em></div><p>meta ${AP_META} %</p></div><div class="ap-t t5"><div class="l">Sin cerrar</div><div class="v">${abiertas.length}</div><p>observaciones del cliente</p></div></div>`;
  const list=V.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Visita</th><th>Inspector</th><th class="r">Obs.</th><th>Criticidad</th><th class="r">Ya registradas</th><th>Resultado</th><th></th></tr></thead><tbody>${V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id);const o2=os.filter(o=>o.tipo!=='Conformidad');const r=o2.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
   return `<tr class="clk" data-act="apVOpen" data-id="${v.id}"><td>${apD(v.fecha)}</td><td><b>${esc(v.proyecto)}</b></td><td>${esc(v.tipo||'')}${v.avance_pct!=null?`<div class="mut3" style="font-size:12px">tanque al ${v.avance_pct} %</div>`:''}</td><td>${esc(v.inspector||'')}</td><td class="r">${o2.length}${os.length>o2.length?' <span style="color:#22c55e">★'+(os.length-o2.length)+'</span>':''}</td>
-  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'Aún no hay visitas registradas'+(fp?' para este proyecto':'')+'.');
+  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'No hay visitas en «'+(fp?'Proyecto '+fp:AP_SCN[AP.sc])+'»'+(AP.d1||AP.d2?' en esas fechas':'')+'.'+(AP.sc==='act'?' Toca «Histórico» para ver las de tanques ya entregados.':''));
  return `<div class="ap">${bar}${apBanner()}${tiles}<div class="g12"><div class="c12">${card('Matriz de evaluación de inspecciones del cliente','Una visita por fila. Tócala para ver o editar sus observaciones.',list)}</div></div></div>`}
 
 let AP_ED=null;
@@ -4975,10 +5000,65 @@ Object.assign(A,{
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='apSel'){AP.p=t.value;AP.et=null;renderPage(true);return}
  if(t.id==='apVp'){AP.vp=t.value;renderPage(true);return}
+ if(t.id==='apD1'||t.id==='apD2'){AP[t.id==='apD1'?'d1':'d2']=t.value;if(AP.d1&&AP.d2&&AP.d1>AP.d2){toast('La fecha «desde» es posterior a «hasta»','wa')}renderPage(true);return}
  if(t.dataset&&t.dataset.apc){apClasSave(t.dataset.apc,t.dataset.k,t.value)}});
 {const tip=document.createElement('div');tip.id='apTip';document.body.appendChild(tip);
  document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-apt]');if(!t){tip.style.opacity=0;return}tip.innerHTML=t.getAttribute('data-apt');tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-340)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px'})}
 let apRT;addEventListener('resize',()=>{clearTimeout(apRT);apRT=setTimeout(()=>{if(U.page==='analisis')apMount()},160)});
+/* ---------- filtro Activos / Histórico ---------- */
+const apAct=p=>!!p&&p.estado==='Activo';
+const AP_SCN={act:'Proyectos activos',hist:'Histórico',todos:'Todos los proyectos'};
+function apScopeP(){const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);return AP.sc==='hist'?P.filter(p=>!apAct(p)):AP.sc==='todos'?P:P.filter(apAct)}
+function apInScope(v){const p=S.proyectos.find(x=>x.num===v.proyecto);return AP.sc==='hist'?!apAct(p):AP.sc==='todos'?true:apAct(p)}
+const apSeg=()=>`<div class="seg" role="group" aria-label="Proyectos">${[['act','Activos'],['hist','Histórico'],['todos','Todos']].map(([v,l])=>`<button class="${AP.sc===v?'on':''}" data-act="apSc" data-v="${v}">${l}</button>`).join('')}</div>`;
+
+/* ---------- Informe: visitas del cliente comparadas con el control interno ---------- */
+function apInfVis(){if(U.page==='visitas')return AP.vis.filter(v=>apInScope(v)&&apVisOk(v)&&(!AP.vp||v.proyecto===AP.vp));
+ const nums=AP.v==='uno'?[AP.p]:apScopeP().map(p=>p.num);return AP.vis.filter(v=>nums.includes(v.proyecto)&&apVisOk(v))}
+function apInfAlcance(){const f=AP.d1||AP.d2?' · visitas '+(AP.d1?'desde '+apD(AP.d1):'')+(AP.d2?' hasta '+apD(AP.d2):''):'';if(U.page==='visitas')return (AP.vp?'Proyecto '+AP.vp:AP_SCN[AP.sc])+f;return (AP.v==='uno'?'Proyecto '+AP.p:AP_SCN[AP.sc])+f}
+function apInforme(){
+ const V=apInfVis().slice().sort((a,b)=>a.fecha<b.fecha?-1:1);
+ if(!V.length){toast('No hay visitas del cliente en este filtro'+(AP.d1||AP.d2?' y estas fechas':'')+' para hacer el informe.','wa');return}
+ const ids=new Set(V.map(v=>v.id));const O=AP.obs.filter(o=>ids.has(o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}));
+ const ob=O.filter(o=>o.tipo!=='Conformidad'),cf=O.filter(o=>o.tipo==='Conformidad');const n=ob.length||1;
+ const isReg=o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL';const isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ const reg=ob.filter(isReg).length,des=ob.filter(o=>o.ya_registrada==='DESPUES').length,no=ob.filter(o=>!o.ya_registrada||o.ya_registrada==='NO').length;
+ const cer=ob.filter(isCer).length,ab=ob.length-cer;const pr=x=>Math.round(100*x/n);
+ const nums=[...new Set(V.map(v=>v.proyecto))].sort();
+ const P=nums.map(num=>{const p=S.proyectos.find(x=>x.num===num);const k=p?apCalc(p):null;const os=ob.filter(o=>o.v.proyecto===num);return{num,p,k,os,vis:V.filter(v=>v.proyecto===num).length,cf:cf.filter(o=>o.v.proyecto===num).length}});
+ const f1=V[0].fecha,f2=V[V.length-1].fecha;
+ const bar=(segs)=>`<div class="bar">${segs.filter(s=>s[0]).map(([v,c,l])=>`<i style="width:${100*v/n}%;background:${c}">${100*v/n>=7?v:''}</i>`).join('')}</div><div class="lg">${segs.map(([v,c,l])=>`<span><i style="background:${c}"></i>${l}: <b>${v}</b> (${pr(v)} %)</span>`).join('')}</div>`;
+ // lectura automática
+ const L=[];const pReg=pr(reg);
+ L.push(`De <b>${ob.length}</b> observaciones del cliente, <b>${reg} (${pReg} %)</b> ya estaban en nuestro registro interno antes de la visita${des?` y <b>${des}</b> se registraron después`:''}. Meta: ${AP_META} %.`);
+ L.push(`<b>${cer} (${pr(cer)} %)</b> están cerradas o corregidas${ab?`; quedan <b>${ab}</b> abiertas, de ellas <b>${ob.filter(o=>!isCer(o)&&(o.criticidad==='C'||o.criticidad==='M')).length}</b> críticas o mayores`:''}.`);
+ const cr=ob.filter(o=>o.criticidad==='C');if(cr.length)L.push(`Críticas: <b>${cr.length}</b>; ${cr.filter(isReg).length} ya estaban registradas y ${cr.filter(isCer).length} están cerradas.`);
+ const zs={};ob.forEach(o=>{const z=o.zona||'Sin zona';zs[z]=zs[z]||{n:0,r:0,c:0};zs[z].n++;if(isReg(o))zs[z].r++;if(isCer(o))zs[z].c++});const ZL=Object.entries(zs).sort((a,b)=>b[1].n-a[1].n);
+ if(ZL.length)L.push(`La zona con más observaciones es <b>${esc(ZL[0][0])}</b> (${ZL[0][1].n}); ahí se concentra el refuerzo de control.`);
+ const gz=ZL.filter(([z,s])=>s.n>=2&&s.r/s.n<.5).map(([z])=>esc(z));if(gz.length)L.push(`Zonas donde el cliente ve más de lo que registramos (menos del 50 % ya registrado): <b>${gz.join(', ')}</b>.`);
+ if(cf.length)L.push(`El cliente dejó <b>${cf.length}</b> conformidad${cf.length>1?'es':''} (pruebas y validaciones aprobadas).`);
+ const lT=P.reduce((a,x)=>a+(x.k?x.k.L.length:0),0),lA=P.reduce((a,x)=>a+(x.k?x.k.lib:0),0),hI=P.reduce((a,x)=>a+(x.k?x.k.H.length:0),0);
+ if(lT||hI)L.push(`Control interno en estos proyectos: <b>${lA} de ${lT}</b> liberaciones de etapa aprobadas por Calidad y <b>${hI}</b> hallazgos internos registrados en la app.`);
+ const sevRow=s=>{const x=ob.filter(o=>o.criticidad===s);return `<tr><td><b style="color:${AP_SEV[s][1]}">${AP_SEV[s][0]}</b></td><td class="r">${x.length}</td><td class="r">${x.filter(isReg).length}</td><td class="r">${x.filter(o=>o.ya_registrada==='DESPUES').length}</td><td class="r">${x.filter(o=>!o.ya_registrada||o.ya_registrada==='NO').length}</td><td class="r">${x.length?Math.round(100*x.filter(isReg).length/x.length)+' %':'—'}</td><td class="r">${x.filter(isCer).length}</td><td class="r">${x.length-x.filter(isCer).length}</td></tr>`};
+ const pend=ob.filter(o=>!isCer(o)).sort((a,b)=>AP_SEVK.indexOf(a.criticidad)-AP_SEVK.indexOf(b.criticidad));
+ const noReg=ob.filter(o=>!isReg(o)&&isCer(o));
+ const det=(rows)=>`<table class="tb"><thead><tr><th>Proyecto</th><th>Visita</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Estado</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.v.proyecto)}</td><td>${apD(o.v.fecha)}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${o.criticidad?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]}</td><td>${esc(o.estado||'')}</td></tr>`).join('')}</tbody></table>`;
+ const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className='apr';
+ ps.innerHTML=`<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>Informe de inspecciones del cliente</b><i>Comparación con el control interno de Latamks</i></td><td class="cv"><div><span>Alcance</span><b>${esc(apInfAlcance())}</b></div><div><span>Periodo</span><b>${apD(f1)} – ${apD(f2)}</b></div><div><span>Generado</span><b>${apD(today())} · ${esc(U.name)}</b></div></td></tr></table>
+ <div class="kp"><div><b>${V.length}</b><span>visitas</span></div><div><b>${nums.length}</b><span>proyectos</span></div><div><b>${ob.length}</b><span>observaciones</span></div><div class="q1"><b>${pReg} %</b><span>ya registradas (meta ${AP_META} %)</span></div><div class="q2"><b>${pr(cer)} %</b><span>cerradas o corregidas</span></div><div class="q3"><b>${ob.filter(o=>o.criticidad==='C').length}</b><span>críticas</span></div><div class="q4"><b>${cf.length}</b><span>conformidades</span></div></div>
+ <h2>1. Lectura del periodo</h2><ul class="lec">${L.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="two"><div><h2>2. ¿Lo teníamos registrado?</h2>${bar([[reg,'#0ea5e9','Ya registrada'],[des,'#8b5cf6','Registrada después'],[no,'#94a3b8','No estaba registrada']])}</div>
+ <div><h2>3. ¿Cómo terminó?</h2>${bar([[ob.filter(o=>o.estado==='Cerrada').length,'#16a34a','Cerrada'],[ob.filter(o=>o.estado==='Corregida').length,'#22c55e','Corregida'],[ab,'#f59e0b','Abierta']])}</div></div>
+ <h2>4. Por criticidad</h2><table class="tb"><thead><tr><th>Criticidad</th><th class="r">Observaciones</th><th class="r">Ya registradas</th><th class="r">Registradas después</th><th class="r">No registradas</th><th class="r">% ya registradas</th><th class="r">Cerradas</th><th class="r">Abiertas</th></tr></thead><tbody>${AP_SEVK.map(sevRow).join('')}</tbody></table>
+ <h2>5. Por proyecto</h2><table class="tb"><thead><tr><th>Proyecto</th><th>Estado</th><th class="r">Visitas</th><th class="r">Obs.</th><th class="r">Críticas</th><th class="r">% ya registradas</th><th class="r">Abiertas</th><th class="r">Conformidades</th><th class="r">Liberaciones aprobadas</th><th>Quality Gate</th></tr></thead><tbody>${P.map(x=>`<tr><td><b>${esc(x.num)}</b>${x.p?' · '+nf(x.p.cap,0)+' gal':''}</td><td>${esc(x.p?x.p.estado:'Entregado (antes de la app)')}</td><td class="r">${x.vis}</td><td class="r">${x.os.length}</td><td class="r">${x.os.filter(o=>o.criticidad==='C').length}</td><td class="r">${x.os.length?Math.round(100*x.os.filter(isReg).length/x.os.length)+' %':'—'}</td><td class="r">${x.os.filter(o=>!isCer(o)).length}</td><td class="r">${x.cf}</td><td class="r">${x.k&&x.k.L.length?x.k.lib+' / '+x.k.L.length:'—'}</td><td>${!x.k?'—':!x.k.H.length&&!x.os.some(o=>!isCer(o)&&(o.criticidad==='C'||o.criticidad==='M'))?'Apto':(x.k.critAb||x.k.mayAb||x.os.some(o=>!isCer(o)&&(o.criticidad==='C'||o.criticidad==='M')))?'No apto':'Apto'}</td></tr>`).join('')}</tbody></table>
+ <h2>6. Por zona del tanque</h2><table class="tb"><thead><tr><th>Zona</th><th class="r">Observaciones</th><th class="r">% ya registradas</th><th class="r">Cerradas</th><th style="width:38%"></th></tr></thead><tbody>${ZL.map(([z,s])=>`<tr><td>${esc(z)}</td><td class="r">${s.n}</td><td class="r">${Math.round(100*s.r/s.n)} %</td><td class="r">${s.c}</td><td><div class="zb"><i style="width:${100*s.n/ZL[0][1].n}%"></i></div></td></tr>`).join('')}</tbody></table>
+ <h2>7. Controles establecidos</h2><ul class="lec"><li><b>Quality Gate:</b> no se pide la visita final del cliente mientras haya hallazgos críticos o mayores abiertos.</li><li><b>Liberación por etapa en la app:</b> Calidad aprueba o rechaza cada etapa antes de que Producción avance.</li><li><b>Registro de visitas del cliente:</b> cada observación se clasifica por zona y criticidad y se compara con el registro interno; meta ${AP_META} % ya registradas antes de la visita.</li><li><b>Hallazgos internos con seguimiento:</b> responsable, corrección, verificación y cierre con fecha.</li></ul>
+ ${pend.length?`<h2 class="pb">Anexo A · Observaciones abiertas (${pend.length})</h2>${det(pend)}`:''}
+ ${noReg.length?`<h2 class="${pend.length?'':'pb'}">Anexo ${pend.length?'B':'A'} · Observaciones cerradas que no estaban en nuestro registro (${noReg.length})</h2><p class="nt">Se corrigieron, pero el cliente las vio antes que nosotros: son la base para reforzar la inspección interna.</p>${det(noReg)}`:''}
+ <table class="fm"><tr><td>Elaboró · Control de Calidad</td><td>Revisó · Gerencia</td></tr></table>`;
+ document.documentElement.setAttribute('data-theme','light');const limp=()=>{window.removeEventListener('afterprint',limp);setTimeout(()=>{ps.className='';ps.innerHTML='';if(th)document.documentElement.setAttribute('data-theme',th)},300)};window.addEventListener('afterprint',limp);setTimeout(()=>{try{window.print()}catch(e){toast('La impresión no está disponible aquí.');limp()}},250)}
+Object.assign(A,{apDx:()=>{AP.d1='';AP.d2='';renderPage(true)},apSc:t=>{AP.sc=t.dataset.v;AP.vp='';renderPage(true)},apInf:()=>apInforme()});
+
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
 
