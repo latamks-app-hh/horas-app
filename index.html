@@ -549,6 +549,15 @@ a.btn{text-decoration:none}
 #printSheet.apr .fm{border-collapse:separate!important;border-spacing:30px 0}
 
 .ap-dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2)}.ap-dt .inp{width:auto;min-width:140px;padding-top:7px;padding-bottom:7px}
+
+.ap-ms{position:relative}.ap-ms>summary{list-style:none;cursor:pointer;min-width:200px;display:flex;align-items:center}.ap-ms>summary::-webkit-details-marker{display:none}
+.ap-msl{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:260px;max-height:320px;overflow:auto;background:var(--card);border:1px solid var(--bd2);border-radius:12px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.ap-msl label{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:8px;font-size:13.5px;cursor:pointer}.ap-msl label:hover{background:var(--hov)}
+.ap-pjs{display:flex;flex-wrap:wrap;gap:6px}.ap-pj{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd2);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13.5px;cursor:pointer}.ap-pj small{font-weight:500;color:var(--tx3)}.ap-pj.on{border-color:var(--pri);background:rgba(56,189,248,.12)}
+.ap-pjo{margin-top:4px;width:100%}.ap-pjo summary{cursor:pointer;font-size:12.5px;color:var(--tx2);margin-bottom:6px}
+.ap-avs{display:flex;flex-wrap:wrap;gap:10px}.ap-avs label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}.ap-avs .inp{width:90px}
+
+#printSheet.apm .apmp{break-after:page;page-break-after:always}#printSheet.apm .apmp:last-child{break-after:auto;page-break-after:auto}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -4718,7 +4727,7 @@ const AP_TIPOS=['Inspección en proceso','Inspección final antes de entrega','R
 const AP_REG={SI:['Ya registrada (igual)','#38BDF8'],PARCIAL:['Ya registrada (mismo tipo)','#2563eb'],DESPUES:['Vista, registrada después','#8B5CF6'],NO:['No estaba registrada','#475569']};
 const AP_RES=['Conforme','Con observaciones','No conforme'];
 const AP_META=90;
-const AP={clas:[],vis:[],obs:[],t:0,busy:false,err:'',v:'uno',p:'',et:null,vp:'',sc:'act',d1:'',d2:''};
+const AP={clas:[],vis:[],obs:[],t:0,busy:false,err:'',v:'uno',p:'',et:null,vp:'',vps:[],msOpen:false,sc:'act',d1:'',d2:''};
 const apVisOk=v=>(!AP.d1||v.fecha>=AP.d1)&&(!AP.d2||v.fecha<=AP.d2);
 const apFechas=()=>`<div class="ap-dt" role="group" aria-label="Fechas de las visitas"><span>Visitas desde</span><input type="date" class="inp" id="apD1" value="${esc(AP.d1)}"><span>hasta</span><input type="date" class="inp" id="apD2" value="${esc(AP.d2)}">${AP.d1||AP.d2?btn(icon('x',14),'apDx','aria-label="Quitar fechas" data-tip="Quitar fechas"','sm ghost'):''}</div>`;
 const apSh=e=>({'Soldador automático':'Sold. aut.','Corrección de hallazgos':'Correcc.','Limpieza mecánica':'Limpieza','Lavado jabonoso y químico':'Lavado','Corte láser':'Corte'}[e]||e);
@@ -4850,7 +4859,7 @@ function apTimeline(p){const svg=$('#apTl');if(!svg)return;const k=apCalc(p);con
   cf.forEach((o,j)=>{const s=el('text',{x:x+14+j*14,y:yc+6,'text-anchor':'middle',fill:'#22c55e','font-size':18});s.textContent='★';s.setAttribute('data-apt',`<b>${apD(v.fecha)}</b><br>${esc(o.texto)}`)})})}
 
 /* ---------- todos los proyectos ---------- */
-function apTodos(){const P=apScopeP();if(!P.length)return empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».');const C=P.map(p=>({p,k:apCalc(p)}));
+function apTodos(){const P=apSelP();if(!P.length)return empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».');const C=P.map(p=>({p,k:apCalc(p)}));
  const act=C.filter(x=>!x.k.fin),venc=act.filter(x=>x.k.atraso),crit=C.reduce((a,x)=>a+x.k.critAb,0);
  const lT=C.reduce((a,x)=>a+x.k.L.filter(l=>['Liberada','Rechazada'].includes(l.estado)).length,0),lR=C.reduce((a,x)=>a+x.k.rech,0);
  const ob=C.reduce((a,x)=>a+x.k.obs.length,0),obR=C.reduce((a,x)=>a+x.k.reg,0),sinC=C.reduce((a,x)=>a+x.k.sinC,0);
@@ -4872,7 +4881,7 @@ function apTodos(){const P=apScopeP();if(!P.length)return empty('No hay proyecto
   <div class="ap-mini"><span><b>${nf(k.hh,0)}</b> HH</span><span><b>${k.lib}/${k.L.length}</b> liberaciones</span><span><b>${k.H.length}</b> hallazgos</span><span><b>${k.obs.length}</b> obs. cliente</span></div></div>`).join('')}</div>`;
  return `${tiles}<div class="g12"><div class="c5">${card('Análisis de la planta',AP_SCN[AP.sc],apLec(A))}</div><div class="c7">${card('Cronograma de la planta','Barra = inicio a entrega · relleno = avance · ◆ liberaciones · rojo = entrega vencida. Toca un proyecto para abrirlo.',`<div class="ap-fig"><svg id="apGt"></svg></div>`)}</div></div>
  ${cards}<div class="g12"><div class="c12">${card('Hallazgos de todos los proyectos por etapa y criticidad','Internos y observaciones del cliente',apHeat(heatI))}</div></div>`}
-function apGantt(){const svg=$('#apGt');if(!svg)return;const W=Math.max(360,svg.parentElement.clientWidth),Lx=58,R=12,rh=26;const P=apScopeP();const C=P.map(p=>({p,k:apCalc(p)}));if(!C.length)return;const H=24+C.length*rh+12;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
+function apGantt(){const svg=$('#apGt');if(!svg)return;const W=Math.max(360,svg.parentElement.clientWidth),Lx=58,R=12,rh=26;const P=apSelP();const C=P.map(p=>({p,k:apCalc(p)}));if(!C.length)return;const H=24+C.length*rh+12;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
  const ds=P.flatMap(p=>[p.inicio,p.entrega]).concat([today()]).filter(Boolean).sort();const t0=new Date(ds[0]);t0.setDate(t0.getDate()-3);const t1=new Date(ds[ds.length-1]);t1.setDate(t1.getDate()+4);const X=d=>Lx+(W-Lx-R)*(new Date(String(d).slice(0,10))-t0)/(t1-t0);
  const df=el('defs',{});const lg=el('linearGradient',{id:'apgg'},df);el('stop',{offset:0,'stop-color':'#38BDF8'},lg);el('stop',{offset:1,'stop-color':'#8B5CF6'},lg);
  const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -4896,13 +4905,13 @@ function pAnalisis(){
  const P=apScopeP().reverse();if(P.length&&!P.find(p=>p.num===AP.p))AP.p=P[0].num;
  const p=P.find(x=>x.num===AP.p);
  const bar=`<div class="fbar ap-bar">${apSeg()}<div class="seg" role="group" aria-label="Vista"><button class="${AP.v==='uno'?'on':''}" data-act="apV" data-v="uno">Un proyecto</button><button class="${AP.v==='todos'?'on':''}" data-act="apV" data-v="todos">Resumen de todos</button></div>
- ${AP.v==='uno'?`<select class="sel" id="apSel" aria-label="Proyecto">${P.map(x=>`<option value="${esc(x.num)}" ${x.num===AP.p?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal · ${esc(x.estado)}</option>`).join('')}</select>`:''}
+ ${AP.v==='uno'?`<select class="sel" id="apSel" aria-label="Proyecto">${P.map(x=>`<option value="${esc(x.num)}" ${x.num===AP.p?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal · ${esc(x.estado)}</option>`).join('')}</select>`:apMs(apScopeP().slice().reverse())}
  ${apFechas()}<div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' Pantalla en PDF','audPrint','','ghost')}${btn(icon('print',16)+' Informe del cliente','apInf')}</div>`;
  return `<div class="ap">${bar}${apBanner()}${AP.v==='uno'?(p?apUno(p):empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».')):apTodos()}</div>`}
 function apMount(){if(!$('.ap'))return;if(AP.v==='uno'){const p=S.proyectos.find(x=>x.num===AP.p);if(p)apTimeline(p)}else apGantt()}
 
 /* ---------- Excel ---------- */
-function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apScopeP();
+function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP();
  const K=list.map(p=>({p,k:apCalc(p)}));const sv=s=>s?AP_SEV[s][0]:'Sin clasificar';
  const sh=[
  {name:'Resumen',cols:[{h:'Proyecto',w:10},{h:'Capacidad (gal)',w:14,t:'n'},{h:'Cliente',w:14},{h:'Estado',w:12},{h:'Inicio',w:12,t:'d'},{h:'Entrega',w:12,t:'d'},{h:'Avance (%)',w:11,t:'n'},{h:'HH',w:9,t:'n'},{h:'Retrabajo HH',w:12,t:'n'},{h:'Liberaciones',w:12,t:'n'},{h:'Rechazadas',w:11,t:'n'},{h:'Hallazgos abiertos',w:15,t:'n'},{h:'Críticos abiertos',w:14,t:'n'},{h:'Obs. cliente',w:12,t:'n'},{h:'% ya registradas',w:14,t:'n'},{h:'Quality Gate',w:16}],
@@ -4926,19 +4935,19 @@ async function apClasSave(code,k,v){
 
 /* ---------- página Visitas del cliente (matriz de evaluación) ---------- */
 function pVisitas(){apLoad();
- const W=apCanW();const fp=AP.vp;const Vs=AP.vis.filter(v=>apInScope(v)&&apVisOk(v));const P=[...new Set(Vs.map(v=>v.proyecto))].sort().reverse().map(n=>S.proyectos.find(x=>x.num===n)||{num:n,cap:0});
- const V=Vs.filter(v=>!fp||v.proyecto===fp).slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
+ const W=apCanW();const fp=AP.vps;const Vs=AP.vis.filter(v=>apInScope(v)&&apVisOk(v));const P=[...new Set([...apScopeP().map(p=>p.num),...Vs.map(v=>v.proyecto)])].sort().reverse().map(n=>S.proyectos.find(x=>x.num===n)||{num:n,cap:0,estado:'Entregado'});
+ const V=Vs.filter(v=>!fp.length||fp.includes(v.proyecto)).slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
  const ob=AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)&&o.tipo!=='Conformidad');const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
  const abiertas=ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
- const bar=`<div class="fbar ap-bar">${apSeg()}${apFechas()}<select class="sel" id="apVp" aria-label="Proyecto"><option value="">${AP.sc==='act'?'Todos los activos':AP.sc==='hist'?'Todo el histórico':'Todos los proyectos'}</option>${P.map(x=>`<option value="${esc(x.num)}" ${x.num===fp?'selected':''}>${esc(x.num)}${x.cap?' · '+nf(x.cap,0)+' gal':''}</option>`).join('')}</select><div style="flex:1"></div>${btn(icon('print',16)+' Informe','apInf','','ghost')}${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
+ const bar=`<div class="fbar ap-bar">${apSeg()}${apFechas()}${apMs(P)}<div style="flex:1"></div>${btn(icon('down',16)+' Excel','apVXls','data-tip="Todas las visitas del filtro, con sus observaciones"','ghost')}${btn(icon('print',16)+' PDF de matrices','apVPrintAll','data-tip="Una matriz por página, de las visitas del filtro"','ghost')}${btn(icon('print',16)+' Informe','apInf','','ghost')}${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
  const tiles=`<div class="ap-tiles k4"><div class="ap-t t4"><div class="l">Visitas</div><div class="v">${V.length}</div><p>${new Set(V.map(v=>v.proyecto)).size} proyectos</p></div><div class="ap-t t3"><div class="l">Observaciones</div><div class="v">${ob.length}</div><p>${AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).join(' · ')}</p></div><div class="ap-t t1"><div class="l">Ya registradas</div><div class="v">${ob.length?Math.round(100*reg/ob.length):0}<em>%</em></div><p>meta ${AP_META} %</p></div><div class="ap-t t5"><div class="l">Sin cerrar</div><div class="v">${abiertas.length}</div><p>observaciones del cliente</p></div></div>`;
  const list=V.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Visita</th><th>Inspector</th><th class="r">Obs.</th><th>Criticidad</th><th class="r">Ya registradas</th><th>Resultado</th><th></th></tr></thead><tbody>${V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id);const o2=os.filter(o=>o.tipo!=='Conformidad');const r=o2.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
   return `<tr class="clk" data-act="apVOpen" data-id="${v.id}"><td>${apD(v.fecha)}</td><td><b>${esc(v.proyecto)}</b></td><td>${esc(v.tipo||'')}${v.avance_pct!=null?`<div class="mut3" style="font-size:12px">tanque al ${v.avance_pct} %</div>`:''}</td><td>${esc(v.inspector||'')}</td><td class="r">${o2.length}${os.length>o2.length?' <span style="color:#22c55e">★'+(os.length-o2.length)+'</span>':''}</td>
-  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'No hay visitas en «'+(fp?'Proyecto '+fp:AP_SCN[AP.sc])+'»'+(AP.d1||AP.d2?' en esas fechas':'')+'.'+(AP.sc==='act'?' Toca «Histórico» para ver las de tanques ya entregados.':''));
- return `<div class="ap">${bar}${apBanner()}${tiles}<div class="g12"><div class="c12">${card('Matriz de evaluación de inspecciones del cliente','Una visita por fila. Tócala para ver o editar sus observaciones.',list)}</div></div></div>`}
+  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'No hay visitas en «'+(fp.length?'Proyecto '+fp.join(', '):AP_SCN[AP.sc])+'»'+(AP.d1||AP.d2?' en esas fechas':'')+'.'+(AP.sc==='act'?' Toca «Histórico» para ver las de tanques ya entregados.':''));
+ return `<div class="ap">${bar}${apBanner()}${tiles}<div class="g12"><div class="c12">${card('Matriz de evaluación de inspecciones del cliente','Aquí quedan guardadas todas las visitas diligenciadas. Toca una fila para verla o editarla; 🖨 imprime su matriz. «Excel» y «PDF de matrices» descargan todas las del filtro.',list)}</div></div></div>`}
 
 let AP_ED=null;
-function apObsRow(o,i){return `<tr data-i="${i}"><td class="r mut3">${i+1}</td>
+function apObsRow(o,i){const PJ=AP_ED&&!AP_ED.v.id?(AP_ED.v.projs||[]):[];return `<tr data-i="${i}"><td class="r mut3">${i+1}</td>${PJ.length>1?`<td><select class="sel sm" data-ap="proyecto" style="min-width:96px"><option value="">—</option>${PJ.map(n=>`<option ${o.proyecto===n?'selected':''}>${esc(n)}</option>`).join('')}</select></td>`:''}
  <td><select class="sel sm" data-ap="tipo">${['Observación','Conformidad'].map(t=>`<option ${o.tipo===t?'selected':''}>${t}</option>`).join('')}</select></td>
  <td><textarea class="inp" data-ap="texto" rows="2" style="min-width:220px">${esc(o.texto||'')}</textarea></td>
  <td><select class="sel sm" data-ap="zona"><option value="">—</option>${AP_ZONAS.map(z=>`<option ${o.zona===z?'selected':''}>${esc(z)}</option>`).join('')}</select></td>
@@ -4947,45 +4956,59 @@ function apObsRow(o,i){return `<tr data-i="${i}"><td class="r mut3">${i+1}</td>
  <td><input class="inp sm" data-ap="hallazgo_codigo" list="apHl" value="${esc(o.hallazgo_codigo||'')}" placeholder="LQ-…" style="width:120px"></td>
  <td><select class="sel sm" data-ap="estado">${['Abierta','Corregida','Cerrada'].map(t=>`<option ${(o.estado||'Abierta')===t?'selected':''}>${t}</option>`).join('')}</select></td>
  <td>${btn(icon('x',14),'apORm',`data-i="${i}" aria-label="Quitar fila"`,'sm ghost')}</td></tr>`}
-function apVRead(){if(!AP_ED)return;['proyecto','fecha','tipo','inspector','avance_pct','resultado','notas'].forEach(k=>{const e=$('#apv_'+k);if(e)AP_ED.v[k]=e.value});
+function apVRead(){if(!AP_ED)return;$$('[data-apav]').forEach(e=>{AP_ED.v.av=AP_ED.v.av||{};AP_ED.v.av[e.dataset.apav]=e.value});['proyecto','fecha','tipo','inspector','avance_pct','resultado','notas'].forEach(k=>{const e=$('#apv_'+k);if(e)AP_ED.v[k]=e.value});
  $$('#apORows tr[data-i]').forEach(tr=>{const i=+tr.dataset.i;tr.querySelectorAll('[data-ap]').forEach(e=>{AP_ED.o[i][e.dataset.ap]=e.value})})}
 function apVForm(){const v=AP_ED.v,W=apCanW(),ro=!W;const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?1:-1);
- const hl=S.hallazgos.filter(h=>!v.proyecto||h.proy===v.proyecto).map(h=>`<option value="${esc(h.codigo)}">${esc(h.desc.slice(0,60))}</option>`).join('');
+ const multi=!v.id;const PJ=multi?(v.projs||[]):[v.proyecto];const act=P.filter(p=>p.estado==='Activo'),otr=P.filter(p=>p.estado!=='Activo');
+ const chip=p=>`<label class="ap-pj ${PJ.includes(p.num)?'on':''}"><input type="checkbox" data-apvp="${esc(p.num)}" ${PJ.includes(p.num)?'checked':''}> ${esc(p.num)} <small>${nf(p.cap,0)} gal</small></label>`;
+ const hl=S.hallazgos.filter(h=>!PJ.length||PJ.includes(h.proy)).map(h=>`<option value="${esc(h.codigo)}">${esc(h.desc.slice(0,60))}</option>`).join('');
  openModal(mh(v.id?'Visita del cliente · '+esc(v.proyecto)+' · '+apD(v.fecha):'Registrar visita del cliente')+`<fieldset ${ro?'disabled':''} style="border:0;padding:0;margin:0;min-width:0">
- <div class="ap-fg">${fld('Proyecto',`<select class="sel" id="apv_proyecto">${P.map(p=>`<option ${v.proyecto===p.num?'selected':''}>${esc(p.num)}</option>`).join('')}</select>`)}${fld('Fecha',`<input type="date" class="inp" id="apv_fecha" value="${esc(v.fecha||today())}">`)}${fld('Tipo de visita',`<select class="sel" id="apv_tipo">${AP_TIPOS.map(t=>`<option ${v.tipo===t?'selected':''}>${t}</option>`).join('')}</select>`)}
- ${fld('Inspector del cliente',`<input class="inp" id="apv_inspector" value="${esc(v.inspector||'')}">`)}${fld('Avance del tanque (%)',`<input type="number" min="0" max="100" class="inp" id="apv_avance_pct" value="${v.avance_pct??''}">`)}${fld('Resultado',`<select class="sel" id="apv_resultado"><option value="">—</option>${AP_RES.map(t=>`<option ${v.resultado===t?'selected':''}>${t}</option>`).join('')}</select>`)}</div>
+ ${multi?fld('Proyectos inspeccionados en esta visita (marca uno o varios)',`<div class="ap-pjs">${act.map(chip).join('')}${otr.length?`<details class="ap-pjo" ${otr.some(p=>PJ.includes(p.num))?'open':''}><summary>Otros proyectos (${otr.length})</summary><div class="ap-pjs">${otr.map(chip).join('')}</div></details>`:''}</div>`):''}<div class="ap-fg">${multi?'':fld('Proyecto',`<select class="sel" id="apv_proyecto">${P.map(p=>`<option ${v.proyecto===p.num?'selected':''}>${esc(p.num)}</option>`).join('')}</select>`)}${fld('Fecha',`<input type="date" class="inp" id="apv_fecha" value="${esc(v.fecha||today())}">`)}${fld('Tipo de visita',`<select class="sel" id="apv_tipo">${AP_TIPOS.map(t=>`<option ${v.tipo===t?'selected':''}>${t}</option>`).join('')}</select>`)}
+ ${fld('Inspector del cliente',`<input class="inp" id="apv_inspector" value="${esc(v.inspector||'')}">`)}${multi?'':fld('Avance del tanque (%)',`<input type="number" min="0" max="100" class="inp" id="apv_avance_pct" value="${v.avance_pct??''}">`)}${fld('Resultado',`<select class="sel" id="apv_resultado"><option value="">—</option>${AP_RES.map(t=>`<option ${v.resultado===t?'selected':''}>${t}</option>`).join('')}</select>`)}</div>
+ ${multi&&PJ.length?fld('Avance de cada tanque (%)',`<div class="ap-avs">${PJ.map(n=>`<label>${esc(n)} <input type="number" min="0" max="100" class="inp" data-apav="${esc(n)}" value="${esc((v.av||{})[n]??'')}"></label>`).join('')}</div>`):''}
  ${fld('Notas',`<textarea class="inp" id="apv_notas" rows="2">${esc(v.notas||'')}</textarea>`)}
  <div class="lb" style="margin:12px 0 6px">Observaciones y conformidades (${AP_ED.o.length})</div>
- <div class="tw" style="max-height:46vh;overflow:auto"><table class="t ap-ot"><thead><tr><th>#</th><th>Tipo</th><th>Lo que dijo el cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya la teníamos?</th><th>Hallazgo</th><th>Estado</th><th></th></tr></thead><tbody id="apORows">${AP_ED.o.map(apObsRow).join('')}</tbody></table></div>
+ <div class="tw" style="max-height:46vh;overflow:auto"><table class="t ap-ot"><thead><tr><th>#</th>${multi&&PJ.length>1?'<th>Proyecto</th>':''}<th>Tipo</th><th>Lo que dijo el cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya la teníamos?</th><th>Hallazgo</th><th>Estado</th><th></th></tr></thead><tbody id="apORows">${AP_ED.o.map(apObsRow).join('')}</tbody></table></div>
  <datalist id="apHl">${hl}</datalist>${W?`<div style="margin-top:8px">${btn(icon('plus',15)+' Agregar fila','apOAdd','','sm ghost')}</div>`:''}</fieldset>
  <p class="mut3" style="font-size:12px;margin-top:8px">Criticidad: Crítico = afecta seguridad, hermeticidad o función · Mayor = incumple plano o norma · Menor = detalle que se corrige sin afectar función · Estético = acabado.</p>
  <div class="mf">${v.id&&W?btn('Eliminar visita','apVDel','','dng'):''}${v.id?btn(icon('print',15)+' Imprimir matriz','apVPrint',`data-id="${v.id}"`,'ghost'):''}${btn(W?'Cancelar':'Cerrar','mClose','','ghost')}${W?btn('Guardar visita','apVSave'):''}</div>`,'xl')}
-function apVOpen(id){const v=AP.vis.find(x=>x.id===id);AP_ED=v?{v:{...v},o:AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0)).map(o=>({...o}))}:{v:{proyecto:AP.vp||AP.p||'',fecha:today(),tipo:AP_TIPOS[0]},o:[{tipo:'Observación',ya_registrada:'NO',estado:'Abierta'}]};apVForm()}
+function apVOpen(id){const v=AP.vis.find(x=>x.id===id);AP_ED=v?{v:{...v},o:AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0)).map(o=>({...o}))}:{v:{projs:AP.vps.filter(n=>(S.proyectos.find(x=>x.num===n)||{}).estado==='Activo'),av:{},fecha:today(),tipo:AP_TIPOS[0]},o:[{tipo:'Observación',ya_registrada:'NO',estado:'Abierta'}]};apVForm()}
 async function apVSave(){apVRead();const v=AP_ED.v;
- if(!v.proyecto||!v.fecha){toast('Elige el proyecto y la fecha','wa');return}
- const O=AP_ED.o.filter(o=>(o.texto||'').trim());
+ const PJ=v.id?[v.proyecto]:(v.projs||[]);
+ if(!PJ.length||!v.fecha){toast('Marca al menos un proyecto y la fecha','wa');return}
+ const O=AP_ED.o.filter(o=>(o.texto||'').trim()).map(o=>({...o,proyecto:PJ.length===1?PJ[0]:o.proyecto}));
+ if(O.some(o=>!PJ.includes(o.proyecto))){toast('Indica a qué proyecto corresponde cada observación','wa');return}
  if(O.some(o=>o.tipo!=='Conformidad'&&!o.criticidad)){toast('Cada observación necesita su criticidad','wa');return}
- const vr={proyecto:v.proyecto,fecha:v.fecha,tipo:v.tipo||null,inspector:(v.inspector||'').trim()||null,avance_pct:v.avance_pct===''||v.avance_pct==null?null:Math.max(0,Math.min(100,+v.avance_pct)),resultado:v.resultado||null,notas:(v.notas||'').trim()||null};
- const mk=(id)=>O.map((o,i)=>({visita_id:id,orden:i+1,tipo:o.tipo||'Observación',texto:o.texto.trim(),zona:o.zona||null,criticidad:o.tipo==='Conformidad'?null:(o.criticidad||null),ya_registrada:o.tipo==='Conformidad'?null:(o.ya_registrada||'NO'),hallazgo_codigo:(o.hallazgo_codigo||'').trim()||null,estado:o.tipo==='Conformidad'?'Cerrada':(o.estado||'Abierta')}));
- if(S.demo){const id=v.id||('d'+Date.now());const i=AP.vis.findIndex(x=>x.id===id);const row={...vr,id};if(i>=0)AP.vis[i]=row;else AP.vis.push(row);AP.obs=AP.obs.filter(o=>o.visita_id!==id).concat(mk(id).map((o,j)=>({...o,id:id+'-'+j})));closeModal();renderPage(true);return}
- try{let id=v.id;
-  if(id){await nbReq('PATCH','/rest/v1/visitas_cliente?id=eq.'+id,{body:{...vr,modificado_por:U.name+' ('+U.role+')',modificado_en:new Date().toISOString()},headers:{Prefer:'return=minimal'}});await nbReq('DELETE','/rest/v1/visita_obs?visita_id=eq.'+id,{headers:{Prefer:'return=minimal'}})}
-  else{const r=await nbReq('POST','/rest/v1/visitas_cliente',{body:{...vr,creado_por:U.name+' ('+U.role+')'},headers:{Prefer:'return=representation'}});id=r[0].id}
-  const rows=mk(id);if(rows.length)await nbReq('POST','/rest/v1/visita_obs',{body:rows,headers:{Prefer:'return=minimal'}});
-  closeModal();toast('Visita guardada ('+rows.length+' filas)','ok');await apLoad(true)}
+ const vr={fecha:v.fecha,tipo:v.tipo||null,inspector:(v.inspector||'').trim()||null,avance_pct:v.avance_pct===''||v.avance_pct==null?null:Math.max(0,Math.min(100,+v.avance_pct)),resultado:v.resultado||null,notas:(v.notas||'').trim()||null};
+ const pc=x=>x===''||x==null?null:Math.max(0,Math.min(100,+x));delete vr.avance_pct;
+ const mk=(id,n)=>O.filter(o=>o.proyecto===n).map((o,i)=>({visita_id:id,orden:i+1,tipo:o.tipo||'Observación',texto:o.texto.trim(),zona:o.zona||null,criticidad:o.tipo==='Conformidad'?null:(o.criticidad||null),ya_registrada:o.tipo==='Conformidad'?null:(o.ya_registrada||'NO'),hallazgo_codigo:(o.hallazgo_codigo||'').trim()||null,estado:o.tipo==='Conformidad'?'Cerrada':(o.estado||'Abierta')}));
+ if(S.demo){PJ.forEach((n,k)=>{const id=v.id||('d'+Date.now()+k);const i=AP.vis.findIndex(x=>x.id===id);const row={...vr,proyecto:n,avance_pct:pc(v.id?v.avance_pct:(v.av||{})[n]),id};if(i>=0)AP.vis[i]=row;else AP.vis.push(row);AP.obs=AP.obs.filter(o=>o.visita_id!==id).concat(mk(id,n).map((o,j)=>({...o,id:id+'-'+j})))});closeModal();renderPage(true);return}
+ try{let tot=0;
+  if(v.id){const id=v.id;await nbReq('PATCH','/rest/v1/visitas_cliente?id=eq.'+id,{body:{...vr,proyecto:v.proyecto,avance_pct:pc(v.avance_pct),modificado_por:U.name+' ('+U.role+')',modificado_en:new Date().toISOString()},headers:{Prefer:'return=minimal'}});await nbReq('DELETE','/rest/v1/visita_obs?visita_id=eq.'+id,{headers:{Prefer:'return=minimal'}});const rows=mk(id,v.proyecto);tot+=rows.length;if(rows.length)await nbReq('POST','/rest/v1/visita_obs',{body:rows,headers:{Prefer:'return=minimal'}})}
+  else for(const n of PJ){const r=await nbReq('POST','/rest/v1/visitas_cliente',{body:{...vr,proyecto:n,avance_pct:pc((v.av||{})[n]),creado_por:U.name+' ('+U.role+')'},headers:{Prefer:'return=representation'}});const rows=mk(r[0].id,n);tot+=rows.length;if(rows.length)await nbReq('POST','/rest/v1/visita_obs',{body:rows,headers:{Prefer:'return=minimal'}})}
+  closeModal();toast('Visita guardada'+(PJ.length>1?' en '+PJ.length+' proyectos':'')+' ('+tot+' filas)','ok');await apLoad(true)}
  catch(e){toast(nbMsg(e),'er')}}
 function apVDel(){const id=AP_ED&&AP_ED.v.id;if(!id)return;confirmM('Eliminar visita','Se borra la visita y todas sus observaciones. No se puede deshacer.','Eliminar',async()=>{closeModal();if(S.demo){AP.vis=AP.vis.filter(v=>v.id!==id);AP.obs=AP.obs.filter(o=>o.visita_id!==id);renderPage(true);return}try{await nbReq('DELETE','/rest/v1/visitas_cliente?id=eq.'+id,{headers:{Prefer:'return=minimal'}});toast('Visita eliminada','ok');await apLoad(true)}catch(e){toast(nbMsg(e),'er')}},1)}
-function apVPrint(id){const v=AP.vis.find(x=>x.id===id);if(!v)return;const p=S.proyectos.find(x=>x.num===v.proyecto)||{};const os=AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0));const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
+function apMatHtml(id){const v=AP.vis.find(x=>x.id===id);if(!v)return '';const p=S.proyectos.find(x=>x.num===v.proyecto)||{};const os=AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0));const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
  const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;const gate=!ob.some(o=>(o.criticidad==='C'||o.criticidad==='M')&&o.estado!=='Cerrada'&&o.estado!=='Corregida');
- const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className='apm';
- ps.innerHTML=`<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD</small><b>Matriz de evaluación · Inspección del cliente</b></td><td class="cv"><div><span>Proyecto</span><b>${esc(v.proyecto)}</b></div><div><span>Fecha</span><b>${apD(v.fecha)}</b></div></td></tr></table>
+ return `<div class="apmp"><table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD</small><b>Matriz de evaluación · Inspección del cliente</b></td><td class="cv"><div><span>Proyecto</span><b>${esc(v.proyecto)}</b></div><div><span>Fecha</span><b>${apD(v.fecha)}</b></div></td></tr></table>
  <table class="dt"><tr><td><span>Cliente</span>${esc(p.cliente||'')}</td><td><span>Tanque</span>${p.cap?nf(p.cap,0)+' gal':''}</td><td><span>Tipo de visita</span>${esc(v.tipo||'')}</td><td><span>Inspector del cliente</span>${esc(v.inspector||'')}</td><td><span>Avance del tanque</span>${v.avance_pct!=null?v.avance_pct+' %':''}</td><td><span>Resultado</span>${esc(v.resultado||'')}</td></tr></table>
  <table class="ob"><thead><tr><th>#</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${ob.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${AP_SEV[o.criticidad]?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]}</td><td>${esc(o.hallazgo_codigo||'')}</td><td>${esc(o.estado||'')}</td></tr>`).join('')||'<tr><td colspan="7">Sin observaciones</td></tr>'}</tbody></table>
  ${cf.length?`<p class="cf"><b>Conformidades:</b> ${cf.map(o=>esc(o.texto)).join(' · ')}</p>`:''}
  <table class="rs"><tr>${AP_SEVK.map(s=>`<td><span>${AP_SEV[s][0]}</span><b>${ob.filter(o=>o.criticidad===s).length}</b></td>`).join('')}<td><span>Ya registradas</span><b>${ob.length?Math.round(100*reg/ob.length):0} %</b></td><td><span>Quality Gate</span><b>${gate?'Apto':'No apto'}</b></td></tr></table>
  ${v.notas?`<p class="cf"><b>Notas:</b> ${esc(v.notas)}</p>`:''}
- <table class="fm"><tr><td>Inspector de Calidad Latamks<br><br></td><td>Supervisor de producción<br><br></td><td>Inspector del cliente<br><br></td></tr></table>`;
+ <table class="fm"><tr><td>Inspector de Calidad Latamks<br><br></td><td>Supervisor de producción<br><br></td><td>Inspector del cliente<br><br></td></tr></table></div>`}
+function apPrintHtml(html,cls){const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className=cls;ps.innerHTML=html;
  document.documentElement.setAttribute('data-theme','light');const limp=()=>{window.removeEventListener('afterprint',limp);setTimeout(()=>{ps.className='';ps.innerHTML='';if(th)document.documentElement.setAttribute('data-theme',th)},300)};window.addEventListener('afterprint',limp);setTimeout(()=>{try{window.print()}catch(e){toast('La impresión no está disponible aquí.');limp()}},250)}
+function apVPrint(id){const h=apMatHtml(id);if(h)apPrintHtml(h,'apm')}
+function apVList(){return AP.vis.filter(v=>apInScope(v)&&apVisOk(v)&&(!AP.vps.length||AP.vps.includes(v.proyecto))).slice().sort((a,b)=>a.fecha===b.fecha?(a.proyecto<b.proyecto?-1:1):a.fecha<b.fecha?-1:1)}
+function apVPrintAll(){const V=apVList();if(!V.length){toast('No hay visitas en este filtro.','wa');return}apPrintHtml(V.map(v=>apMatHtml(v.id)).join(''),'apm');toast(V.length+' matrices listas para guardar en PDF','ok')}
+function apVXls(){const V=apVList();if(!V.length){toast('No hay visitas en este filtro.','wa');return}const sv=s=>s?AP_SEV[s][0]:'';
+ const O=V.flatMap(v=>AP.obs.filter(o=>o.visita_id===v.id).sort((a,b)=>(a.orden||0)-(b.orden||0)).map(o=>[v.fecha,v.proyecto,v.tipo,v.inspector,o.orden,o.tipo||'Observación',o.texto,o.zona,sv(o.criticidad),o.tipo==='Conformidad'?'':(AP_REG[o.ya_registrada]||AP_REG.NO)[0],o.hallazgo_codigo,o.estado]));
+ const sh=[{name:'Visitas',cols:[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo de visita',w:30},{h:'Inspector del cliente',w:26},{h:'Avance del tanque (%)',w:12,t:'n'},{h:'Resultado',w:18},{h:'Observaciones',w:13,t:'n'},{h:'Críticas',w:9,t:'n'},{h:'Mayores',w:9,t:'n'},{h:'Menores',w:9,t:'n'},{h:'Estéticas',w:9,t:'n'},{h:'Conformidades',w:13,t:'n'},{h:'% ya registradas',w:14,t:'n'},{h:'Notas',w:50},{h:'Registró',w:24}],
+  rows:V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id),ob=os.filter(o=>o.tipo!=='Conformidad');const r=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;return[v.fecha,v.proyecto,v.tipo,v.inspector,v.avance_pct==null?'':v.avance_pct,v.resultado,ob.length,...AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length),os.length-ob.length,ob.length?Math.round(100*r/ob.length):'',v.notas,v.creado_por]})},
+ {name:'Matriz (observaciones)',cols:[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo de visita',w:28},{h:'Inspector',w:24},{h:'#',w:5,t:'n'},{h:'Tipo',w:13},{h:'Observación del cliente',w:60},{h:'Zona',w:26},{h:'Criticidad',w:12},{h:'¿Ya registrada?',w:24},{h:'Hallazgo interno',w:16},{h:'Estado',w:12}],rows:O}];
+ try{dlBlob('visitas_cliente_'+today()+'.xlsx',xlsxBlob(sh))}catch(e){toast('No se pudo crear el Excel: '+e.message,'er')}}
 
 /* ---------- eventos ---------- */
 Object.assign(A,{
@@ -4999,7 +5022,8 @@ Object.assign(A,{
  apORm:t=>{apVRead();AP_ED.o.splice(+t.dataset.i,1);$('#apORows').innerHTML=AP_ED.o.map(apObsRow).join('')}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='apSel'){AP.p=t.value;AP.et=null;renderPage(true);return}
- if(t.id==='apVp'){AP.vp=t.value;renderPage(true);return}
+ if(t.dataset&&t.dataset.apf!==undefined){const n=t.dataset.apf;if(!n)AP.vps=[];else AP.vps=t.checked?[...new Set([...AP.vps,n])]:AP.vps.filter(x=>x!==n);AP.msOpen=true;renderPage(true);return}
+ if(t.dataset&&t.dataset.apvp!==undefined){apVRead();const n=t.dataset.apvp,v=AP_ED.v;v.projs=t.checked?[...new Set([...(v.projs||[]),n])].sort():(v.projs||[]).filter(x=>x!==n);apVForm();return}
  if(t.id==='apD1'||t.id==='apD2'){AP[t.id==='apD1'?'d1':'d2']=t.value;if(AP.d1&&AP.d2&&AP.d1>AP.d2){toast('La fecha «desde» es posterior a «hasta»','wa')}renderPage(true);return}
  if(t.dataset&&t.dataset.apc){apClasSave(t.dataset.apc,t.dataset.k,t.value)}});
 {const tip=document.createElement('div');tip.id='apTip';document.body.appendChild(tip);
@@ -5010,12 +5034,17 @@ const apAct=p=>!!p&&p.estado==='Activo';
 const AP_SCN={act:'Proyectos activos',hist:'Histórico',todos:'Todos los proyectos'};
 function apScopeP(){const P=S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1);return AP.sc==='hist'?P.filter(p=>!apAct(p)):AP.sc==='todos'?P:P.filter(apAct)}
 function apInScope(v){const p=S.proyectos.find(x=>x.num===v.proyecto);return AP.sc==='hist'?!apAct(p):AP.sc==='todos'?true:apAct(p)}
+function apSelP(){const P=apScopeP();return AP.vps.length?P.filter(p=>AP.vps.includes(p.num)):P}
+const apMs=P=>{const s=AP.vps;const lab=!s.length?(AP.sc==='act'?'Todos los activos':AP.sc==='hist'?'Todo el histórico':'Todos los proyectos'):s.length<=3?'Proyecto'+(s.length>1?'s ':' ')+s.slice().sort().join(', '):s.length+' proyectos';
+ return `<details class="ap-ms" ${AP.msOpen?'open':''}><summary class="sel">${esc(lab)}</summary><div class="ap-msl"><label><input type="checkbox" data-apf="" ${!s.length?'checked':''}> <b>Todos</b></label>${P.map(x=>`<label><input type="checkbox" data-apf="${esc(x.num)}" ${s.includes(x.num)?'checked':''}> <b>${esc(x.num)}</b>${x.cap?' · '+nf(x.cap,0)+' gal':''} <span class="mut3">${esc(x.estado||'')}</span></label>`).join('')||'<span class="mut3">Sin proyectos</span>'}</div></details>`};
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ap-ms'))AP.msOpen=e.target.open},true);
+document.addEventListener('click',e=>{if(AP.msOpen&&!e.target.closest('.ap-ms')){AP.msOpen=false;$$('.ap-ms').forEach(d=>d.open=false)}});
 const apSeg=()=>`<div class="seg" role="group" aria-label="Proyectos">${[['act','Activos'],['hist','Histórico'],['todos','Todos']].map(([v,l])=>`<button class="${AP.sc===v?'on':''}" data-act="apSc" data-v="${v}">${l}</button>`).join('')}</div>`;
 
 /* ---------- Informe: visitas del cliente comparadas con el control interno ---------- */
-function apInfVis(){if(U.page==='visitas')return AP.vis.filter(v=>apInScope(v)&&apVisOk(v)&&(!AP.vp||v.proyecto===AP.vp));
- const nums=AP.v==='uno'?[AP.p]:apScopeP().map(p=>p.num);return AP.vis.filter(v=>nums.includes(v.proyecto)&&apVisOk(v))}
-function apInfAlcance(){const f=AP.d1||AP.d2?' · visitas '+(AP.d1?'desde '+apD(AP.d1):'')+(AP.d2?' hasta '+apD(AP.d2):''):'';if(U.page==='visitas')return (AP.vp?'Proyecto '+AP.vp:AP_SCN[AP.sc])+f;return (AP.v==='uno'?'Proyecto '+AP.p:AP_SCN[AP.sc])+f}
+function apInfVis(){if(U.page==='visitas')return AP.vis.filter(v=>apInScope(v)&&apVisOk(v)&&(!AP.vps.length||AP.vps.includes(v.proyecto)));
+ const nums=AP.v==='uno'?[AP.p]:apSelP().map(p=>p.num);return AP.vis.filter(v=>nums.includes(v.proyecto)&&apVisOk(v))}
+function apInfAlcance(){const f=AP.d1||AP.d2?' · visitas '+(AP.d1?'desde '+apD(AP.d1):'')+(AP.d2?' hasta '+apD(AP.d2):''):'';const sp=AP.vps.length?'Proyectos '+AP.vps.slice().sort().join(', '):AP_SCN[AP.sc];if(U.page==='visitas')return sp+f;return (AP.v==='uno'?'Proyecto '+AP.p:sp)+f}
 function apInforme(){
  const V=apInfVis().slice().sort((a,b)=>a.fecha<b.fecha?-1:1);
  if(!V.length){toast('No hay visitas del cliente en este filtro'+(AP.d1||AP.d2?' y estas fechas':'')+' para hacer el informe.','wa');return}
@@ -5057,7 +5086,7 @@ function apInforme(){
  ${noReg.length?`<h2 class="${pend.length?'':'pb'}">Anexo ${pend.length?'B':'A'} · Observaciones cerradas que no estaban en nuestro registro (${noReg.length})</h2><p class="nt">Se corrigieron, pero el cliente las vio antes que nosotros: son la base para reforzar la inspección interna.</p>${det(noReg)}`:''}
  <table class="fm"><tr><td>Elaboró · Control de Calidad</td><td>Revisó · Gerencia</td></tr></table>`;
  document.documentElement.setAttribute('data-theme','light');const limp=()=>{window.removeEventListener('afterprint',limp);setTimeout(()=>{ps.className='';ps.innerHTML='';if(th)document.documentElement.setAttribute('data-theme',th)},300)};window.addEventListener('afterprint',limp);setTimeout(()=>{try{window.print()}catch(e){toast('La impresión no está disponible aquí.');limp()}},250)}
-Object.assign(A,{apDx:()=>{AP.d1='';AP.d2='';renderPage(true)},apSc:t=>{AP.sc=t.dataset.v;AP.vp='';renderPage(true)},apInf:()=>apInforme()});
+Object.assign(A,{apVXls:()=>apVXls(),apVPrintAll:()=>apVPrintAll(),apDx:()=>{AP.d1='';AP.d2='';renderPage(true)},apSc:t=>{AP.sc=t.dataset.v;AP.vps=[];renderPage(true)},apInf:()=>apInforme()});
 
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
