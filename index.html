@@ -581,6 +581,24 @@ a.btn{text-decoration:none}
 #printSheet.apr .pj.pb{break-before:page;page-break-before:always}
 #printSheet.apr tr{break-inside:avoid}
 #printSheet.apr .tlsvg{break-inside:avoid;page-break-inside:avoid}#printSheet.apr p.nt,#printSheet.apr td.nt{font-size:10px!important;line-height:1.4}
+
+#printSheet.apr .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}#printSheet.apr .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0;align-items:start}#printSheet.apr .g31{display:grid;grid-template-columns:2.2fr 1fr;gap:18px;align-items:start}
+#printSheet.apr .g2,#printSheet.apr .g3,#printSheet.apr .g31{break-inside:avoid}
+#printSheet.apr h3{font-size:11px;margin:4px 0;color:#334155;text-transform:uppercase;letter-spacing:.04em}
+#printSheet.apr .pgz{max-width:240px;margin:0 auto}
+#printSheet.apr .pdn{display:flex;gap:10px;align-items:center}#printSheet.apr .pdl{display:grid;gap:3px;flex:1;font-size:10px}#printSheet.apr .pdl div{display:grid;grid-template-columns:9px 1fr auto 32px;gap:5px;align-items:center}#printSheet.apr .pdl i{width:9px;height:9px;border-radius:2px}#printSheet.apr .pdl em{font-style:normal;color:#64748b;text-align:right}
+#printSheet.apr .phb{display:grid;gap:5px}#printSheet.apr .phb .r{display:grid;grid-template-columns:minmax(90px,30%) 1fr 54px auto;gap:8px;align-items:center;font-size:10.5px}
+#printSheet.apr .phb .b{position:relative;height:13px;background:#eef2f7;border-radius:7px;overflow:visible;display:flex}#printSheet.apr .phb .b i{display:block;height:100%;border-radius:7px;font-style:normal;font-size:8.5px;color:#fff;font-weight:700;text-align:center;line-height:13px;overflow:hidden}
+#printSheet.apr .phb .b.st i{border-radius:0}#printSheet.apr .phb .b.st i:first-child{border-radius:7px 0 0 7px}#printSheet.apr .phb .b.st i:last-child{border-radius:0 7px 7px 0}
+#printSheet.apr .phb .b u{position:absolute;top:-3px;bottom:-3px;width:2.5px;background:#111;margin-left:-1px}
+#printSheet.apr .phb b{text-align:right}#printSheet.apr .phb em{font-style:normal;color:#475569;font-size:9.5px;white-space:nowrap}
+#printSheet.apr .pmn{display:flex;align-items:center;gap:5px}#printSheet.apr .pmn span{position:relative;flex:1;height:9px;background:#eef2f7;border-radius:5px}#printSheet.apr .pmn span i{display:block;height:100%;border-radius:5px}#printSheet.apr .pmn span u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#111}#printSheet.apr .pmn b{font-size:10px;min-width:34px;text-align:right}
+#printSheet.apr .pid{display:grid;grid-template-columns:repeat(4,1fr);border:1.2px solid #222;margin:10px 0 0}#printSheet.apr .pid>div{padding:5px 8px;border-right:1px solid #cbd5e1}#printSheet.apr .pid>div:last-child{border:0}#printSheet.apr .pid span{display:block;font-size:9px;color:#555;text-transform:uppercase}#printSheet.apr .pid b{font-size:12.5px}#printSheet.apr .pid .pn{font-size:16px;color:#0b4f7a}
+#printSheet.apr .kp div{background:#f8fafc}
+.ap-tp{display:flex;gap:8px;margin-bottom:12px}
+
+#printSheet.apr .pdn{flex-wrap:wrap;justify-content:center}#printSheet.apr .pdl{min-width:175px}
+#printSheet.apr p{font-size:11px;margin:4px 0}#printSheet.apr .sp3>div,#printSheet.apr .g2>div{break-inside:avoid}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -1291,7 +1309,7 @@ function pSupervisor(){
  const mini=(l,v,c='',kv='')=>`<div class="card mini flat${kv?' kvc':''}" ${kv?`data-act="kpiOpen" data-k="${kv}" role="button" tabindex="0" data-tip="Clic para ver el análisis"`:''}><div><div class="m-v ${c}">${v}</div><div class="m-l">${l}</div></div></div>`;
  const A=alerts().filter(a=>a.fecha===d||(a.reg&&rd.some(r=>r.id===a.reg)));
  const act=S.proyectos.filter(p=>p.estado==='Activo').map(p=>{const hd=sum(rd.filter(r=>r.proy===p.num&&isProd(r)));const real=sum(live().filter(r=>r.proy===p.num&&isProd(r)));const s=semaf(real,p.exp&&p.exp.total);return{p,hd,real,s}});
- return `<div class="fbar"><input type="date" class="inp" style="width:170px" data-f="supF" value="${d}" aria-label="Fecha">${sel('supT',S.turnos.map(t=>[t.id,t.nombre]),U.supT,{ph:'Todos los turnos'})}${btn('Hoy','supHoy','','ghost sm')}<span class="mut" style="margin-left:6px">${dfull(d)}</span><div style="margin-left:auto;display:flex;gap:8px">${btn(icon('check',14)+' Revisar y corregir registros','goRev','','sm')}${btn(icon('print',14)+' Tarjetas','tarjTodas','','ghost sm')}</div></div>
+ return `<div class="fbar"><input type="date" class="inp" style="width:170px" data-f="supF" value="${d}" aria-label="Fecha">${sel('supT',S.turnos.map(t=>[t.id,t.nombre]),U.supT,{ph:'Todos los turnos'})}${btn('Hoy','supHoy','','ghost sm')}<span class="mut" style="margin-left:6px">${dfull(d)}</span><div style="margin-left:auto;display:flex;gap:8px">${btn(icon('check',14)+' Revisar y corregir registros','goRev','','sm')}${btn(icon('print',14)+' Tarjetas','tarjTodas','','ghost sm')}${btn(icon('print',14)+' Informe del supervisor','rpmOpen','data-k="sup"','sm')}</div></div>
  <div class="g12 minis">${[mini('Personal del turno',rows.length,'','sPers'),mini('HH programadas',hh(P),'','sProg'),mini('HH registradas',hh(G),'','sReg'),mini('HH faltantes',hh(falt),falt>.01?'dn':'','sFalt'),mini('HH excedentes',hh(exc),exc>.01?'dn':'','sExc')].map(x=>`<div class="c3" style="grid-column:span 2">${x}</div>`).join('')}<div class="c3" style="grid-column:span 2">${mini('Retrabajos del día',rets.length,'','sRet')}</div></div>
  <div class="g12"><div class="c12">${card('Revisión del día','Valida, corrige o completa lo que registraron los técnicos',`<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="rvk"><b>${rd.filter(r=>r.pend).length}</b><span>por validar</span></div><div class="rvk"><b>${rd.filter(r=>r.estado==='Incompleto').length}</b><span>incompletos</span></div><div class="rvk"><b>${rows.filter(x=>x.j.df<-.01).length}</b><span>con horas faltantes</span></div><div style="margin-left:auto">${btn(icon('check',15)+' Abrir revisión de registros','goRev')}</div></div>`)}</div></div>
  <div class="g12"><div class="c4">${card('Proyectos activos','HH de producción del día y acumuladas',act.length?act.map(x=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--bd)"><span class="stat" style="--c:${x.s.col}"></span><div style="flex:1"><b>${x.p.num}</b> <span class="mut">${x.p.cap} gal</span><div class="mut3" style="font-size:12px">${esc(stageOf(x.p))}</div></div><div style="text-align:right"><b>${hh(x.hd)}</b><div class="mut3" style="font-size:12px">${nf(x.real,0)} acum.</div></div></div>`).join(''):empty('Sin proyectos activos'))}</div>
@@ -1493,7 +1511,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.7.2';
+const APP_VER='5.8.0';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -2981,12 +2999,27 @@ async function repPages(R){
   const k=Math.ceil(n/8);labels.forEach((d,i)=>{if(i%k===0||i===n-1)tx(dlabel(d),MX+L+w*i/(n-1),y+h-8,F(500,13),SB,'center')});
   c.fillStyle='#64748B';c.fillRect(MX+L,y+h+10,26,3);tx('Expectativa acumulada',MX+L+34,y+h+16,F(500,14),SB);c.fillStyle='#0EA5E9';c.fillRect(MX+L+250,y+h+10,26,3);tx('HH reales acumuladas',MX+L+284,y+h+16,F(500,14),SB);y+=h+40};
  const recs=R.Rc,pillC={Alta:'#DC2626',Media:'#D97706',Baja:'#16A34A'};
+const prodViz=X=>{const P=X.P,meta=X.meta;ens(340);const y0=y;
+ const cx=MX+210,cy=y0+215,r=150;c.lineCap='round';c.lineWidth=34;c.strokeStyle='#E2E8F0';c.beginPath();c.arc(cx,cy,r,Math.PI,2*Math.PI);c.stroke();
+ const v=Math.max(0,Math.min(100,P.pct||0));c.strokeStyle=semP(P.pct,meta);if(v>0){c.beginPath();c.arc(cx,cy,r,Math.PI,Math.PI+Math.PI*v/100);c.stroke()}
+ const am=Math.PI+Math.PI*meta/100;c.lineCap='butt';c.lineWidth=5;c.strokeStyle='#0F172A';c.beginPath();c.moveTo(cx+(r-26)*Math.cos(am),cy+(r-26)*Math.sin(am));c.lineTo(cx+(r+26)*Math.cos(am),cy+(r+26)*Math.sin(am));c.stroke();
+ tx('meta '+nf(meta,0)+' %',cx+(r+40)*Math.cos(am),cy+(r+40)*Math.sin(am),F(700,15),'#0F172A','center');
+ tx(nf(P.pct,1)+' %',cx,cy-22,F(800,58),TX,'center');tx('productividad de la planta',cx,cy+16,F(600,17),SB,'center');
+ const dx=MX+640,dy=y0+150,dr=104,tot=P.tot||1;let a0=-Math.PI/2;c.lineWidth=44;c.lineCap='butt';
+ GRP.forEach(g=>{const vv=P.by[g[0]]||0;if(!vv)return;const a1=a0+2*Math.PI*vv/tot;c.strokeStyle=GRPC[g[0]];c.beginPath();c.arc(dx,dy,dr,a0,Math.max(a0,a1-0.012));c.stroke();a0=a1});
+ tx(nf(tot,0),dx,dy+6,F(800,32),TX,'center');tx('HH registradas',dx,dy+30,F(600,14),SB,'center');
+ let ly=y0+40;GRP.forEach(g=>{const vv=P.by[g[0]]||0;if(!vv)return;c.fillStyle=GRPC[g[0]];rr(MX+790,ly,16,16,4);c.fill();tx(fit(g[0],210,F(600,15)),MX+814,ly+14,F(600,15),TX);tx(nf(100*vv/tot,0)+' %',W-MX,ly+14,F(800,15),TX,'right');ly+=32});
+ y=y0+330;
+ if(X.weeks&&X.weeks.filter(w=>w.pct!=null).length){h3('Productividad por semana · eje de 0 a 100 %, la línea punteada es la meta',280);const h=200,n=X.weeks.length,gap=(CW-70)/n,bw=Math.min(90,gap*.6),by=y+h+18;
+  for(let i=0;i<=2;i++){const yy=by-h*i/2;c.fillStyle=LN;c.fillRect(MX+60,yy,CW-60,1);tx((50*i)+' %',MX+50,yy+5,F(500,13),SB,'right')}
+  X.weeks.forEach((w,i)=>{const x=MX+70+i*gap+(gap-bw)/2;if(w.pct==null)return;const bh=h*Math.min(100,w.pct)/100;c.fillStyle=semP(w.pct,meta);rr(x,by-bh,bw,Math.max(2,bh),6);c.fill();tx(nf(w.pct,0)+' %',x+bw/2,by-bh-8,F(800,15),TX,'center');tx('sem. '+w.w,x+bw/2,by+22,F(500,13),SB,'center')});
+  const my=by-h*meta/100;c.setLineDash([10,6]);c.strokeStyle='#0F172A';c.lineWidth=2;c.beginPath();c.moveTo(MX+60,my);c.lineTo(W-MX,my);c.stroke();c.setLineDash([]);tx('meta '+nf(meta,0)+' %',W-MX,my-8,F(700,13),'#0F172A','right');y=by+44}};
  /* ----- construcción ----- */
  np();
  tx(R.only==='prod'?'Análisis de productividad':R.only==='hist'?'Histórico anterior a la app':'Informe ejecutivo',MX,y+34,F(800,42),NV);y+=48;tx('Control de horas hombre · Latamks',MX,y+22,F(600,20),SB);y+=40;
  c.fillStyle=BG;rr(MX,y,CW,62,12);c.fill();tx(fit(R.only==='hist'?'Horas de antes de la app · marzo a octubre 2026':repResumen(R),CW-30,F(600,17)),MX+18,y+27,F(600,17),TX);tx(R.scope.n+' registros · generado el '+R.when.toLocaleDateString('es-CO')+' '+R.when.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})+' por '+(U.name||'—'),MX+18,y+50,F(500,14),SB);y+=84;
  const prodSec=()=>{if(!(R.PX&&R.PX.P.tot>0)){para('No hay horas registradas con los filtros actuales.');return}const X=R.PX,P=X.P,E=X.E,se=semE(E.hay?E.T.ieo:null),cs=!!(X.cost&&CALC.inc);h2('Productividad y eficiencia');
-  kpiG([['Productividad',nf(P.pct,0)+' %','meta '+nf(X.meta,0)+' %',semP(P.pct,X.meta)],['HH no productivas',hh(P.tot-P.prod)+' HH',nf(100-P.pct,0)+' % de '+hh(P.tot)+' HH','#F59E0B'],['Eficiencia de proyectos',E.hay?nf(E.T.ieo*100,0)+' %':'—',E.hay?se.t:'sin expectativa',se.col],['Impacto de llegar a la meta',hh(X.I.gap)+' HH',(cs&&X.I.money!=null?money(X.I.money):nf(X.I.tec,1)+' técnicos'),'#0EA5E9']]);
+  kpiG([['Productividad',nf(P.pct,0)+' %','meta '+nf(X.meta,0)+' %',semP(P.pct,X.meta)],['HH no productivas',hh(P.tot-P.prod)+' HH',nf(100-P.pct,0)+' % de '+hh(P.tot)+' HH','#F59E0B'],['Eficiencia de proyectos',E.hay?nf(E.T.ieo*100,0)+' %':'—',E.hay?se.t:'sin expectativa',se.col],['Impacto de llegar a la meta',hh(X.I.gap)+' HH',(cs&&X.I.money!=null?money(X.I.money):nf(X.I.tec,1)+' técnicos'),'#0EA5E9']],4);prodViz(X);
   bullets(prodTexts(X));
   h3('Qué le quita productividad');hbars(prodLoss(X).map(x=>({k:x.k,v:x.h,c:'#38BDF8'})),'#38BDF8');
   if(X.areas.length){h3('Productividad por área');table([{h:'Área',w:.4,f:r=>r.k,b:1},{h:'Productividad',w:.3,a:'r',f:r=>nf(r.pct,0)+' %'},{h:'HH no productivas',w:.3,a:'r',f:r=>nf(r.perd,0)}],X.areas)}
@@ -3022,20 +3055,20 @@ async function repPages(R){
  return pages}
 async function repPdf(R){const pgs=await repPages(R),jp=pgs.map(cv=>{const b=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u});return pdfMulti(jp,pgs[0].width,pgs[0].height)}
 const repName=()=>'informe_ejecutivo_latamks_'+today();
-function repOpen(){const R=repBuild();M={type:'rep'};
+function repOpen(){const R=repWith(repBuild);M={type:'rep'};
  const hi=R.Rc.slice(0,4);
- openModal(mh('Informe ejecutivo')+`<p class="mut" style="margin:-6px 0 14px">${esc(repResumen(R))}. Usa los filtros activos del panel (periodo, proyecto…).</p>
+ openModal(mh('Informe ejecutivo')+`<p class="mut" style="margin:-6px 0 14px">${esc(repResumen(R))}. El proyecto y los demás filtros salen del panel.</p>${repPerHtml()}
  <div class="fckg" style="margin-bottom:14px">${R.kp.slice(0,4).map(k=>`<div class="fck"><div class="fckl">${esc(k[0])}</div><div class="fckv" style="font-size:22px">${esc(k[1])}</div><div class="fcks">${esc(k[2])}</div></div>`).join('')}</div>
  ${kvLect(R.L.slice(0,5),'Lectura del periodo')}
  <div style="margin-top:16px">${kvKh('Decisiones sugeridas','Las más importantes; el informe trae todas')}${hi.map(x=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd)">${badge(x.p,x.p==='Alta'?'er':x.p==='Media'?'wa':'ok')}<div style="flex:1">${esc(x.t)}</div></div>`).join('')}</div>
  <p class="mut3" style="font-size:12.5px;margin-top:14px">El PDF tiene resumen, lectura, decisiones, proyectos, retrabajo, uso de horas y controles. El Excel trae cada tabla en una hoja y todos los registros.</p>
  <div class="mf">${btn(icon('down',16)+' Descargar PDF','repPdf')}${btn(icon('down',16)+' Descargar Excel','repXls','','ghost')}${btn('Ambos','repAmbos','','ghost')}${btn('Cerrar','mClose','','ghost')}</div>`,'xl')}
-async function repDo(pdf,xls){const R=repBuild();toast('Preparando el informe…','ok');
- try{if(xls)await dlBlob(repName()+'.xlsx',xlsxBlob(repXlsx(R)));if(pdf)await dlBlob(repName()+'.pdf',await repPdf(R));toast('Informe descargado','ok')}catch(e){toast('No se pudo crear el informe: '+(e.message||e),'er')}}
+async function repDo(pdf,xls){const keep=U.f;repApplyPer();const R=repBuild();toast('Preparando el informe…','ok');
+ try{if(xls)await dlBlob(repName()+'.xlsx',xlsxBlob(repXlsx(R)));if(pdf)await dlBlob(repName()+'.pdf',await repPdf(R));toast('Informe descargado','ok')}catch(e){toast('No se pudo crear el informe: '+(e.message||e),'er')}finally{U.f=keep}}
 
 const repBtn=()=>btn(icon('down',16)+' Informe ejecutivo','repOpen','','pri');
 function pDashboard(){
- const tabs=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div class="tabs" style="margin-bottom:16px"><button class="${U.dtab==='fuera'||U.dtab==='prodv'?'':'on'}" data-act="dtab" data-v="prod">Producción</button><button class="${U.dtab==='prodv'?'on':''}" data-act="dtab" data-v="prodv">Productividad</button><button class="${U.dtab==='fuera'?'on':''}" data-act="dtab" data-v="fuera">Horas fuera de proyectos</button></div>${repBtn()}</div>`;
+ const tabs=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div class="tabs" style="margin-bottom:16px"><button class="${U.dtab==='fuera'||U.dtab==='prodv'?'':'on'}" data-act="dtab" data-v="prod">Producción</button><button class="${U.dtab==='prodv'?'on':''}" data-act="dtab" data-v="prodv">Productividad</button><button class="${U.dtab==='fuera'?'on':''}" data-act="dtab" data-v="fuera">Horas fuera de proyectos</button></div><div style="display:flex;gap:8px;flex-wrap:wrap">${btn(icon('print',16)+' Informe de producción','rpmOpen','data-k="prod" data-tip="Colectivo o individual, con el periodo que elijas"','ghost')}${repBtn()}</div></div>`;
  if(U.dtab==='fuera')return tabs+pFuera();
  if(U.dtab==='prodv')return tabs+pProdv();
  return tabs+pDashboard0()}
@@ -5223,7 +5256,7 @@ function apProjSec(p,first){const k=apCalc(p),A=apAnalisis(p,k);const g=!k.H.len
  </div>`}
 function apInfAvance(P0,alc0){const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP());if(!P.length){toast('No hay proyectos en este filtro.','wa');return}
  const C=P.map(p=>({p,k:apCalc(p)}));
- const res=P.length>1?`<h2>Resumen de los proyectos</h2><table class="tb"><thead><tr><th>Proyecto</th><th>Tanque</th><th>Estado</th><th>Entrega</th><th class="r">Avance</th><th>Etapa actual</th><th class="r">Liberaciones</th><th class="r">Hallazgos abiertos</th><th class="r">Críticos</th><th class="r">Obs. cliente</th><th>Quality Gate</th></tr></thead><tbody>${C.map(({p,k})=>{const cur=k.rows.find(r=>r.st==='curso')||k.rows.find(r=>r.st==='pend');return `<tr><td><b>${esc(p.num)}</b></td><td>${nf(p.cap,0)} gal</td><td>${esc(p.estado)}</td><td>${apD(p.entrega)}${k.atraso?' <b style="color:#dc2626">(+'+k.atraso+' d)</b>':''}</td><td class="r">${k.av} %</td><td>${cur&&!k.fin?esc(cur.e):'—'}</td><td class="r">${k.lib}/${k.L.length}</td><td class="r">${k.hAbL.length}</td><td class="r">${k.critAb}</td><td class="r">${k.obs.length}</td><td>${!k.H.length?'—':k.gate?'Apto':'No apto'}</td></tr>`}).join('')}</tbody></table>`:'';
+ const res=P.length>1?apAvCover(C):'';
  apPrintHtml(apRepHead('Informe de avance de calidad','Avance, liberaciones, hallazgos y cliente por proyecto',[['Alcance',esc(alc0||(AP.v==='uno'?'Proyecto '+AP.p:(AP.vps.length?'Proyectos '+AP.vps.join(', '):AP_SCN[AP.sc])))],['Proyectos',P.length],['Generado',apD(today())+' · '+esc(U.name)]])+res+C.map(({p},i)=>apProjSec(p,i===0&&P.length===1)).join('')+apRepFirm(),'apr')}
 
 function apInfMetricas(P0,alc0){const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP());if(!P.length){toast('No hay proyectos en este filtro.','wa');return}
@@ -5250,8 +5283,7 @@ function apInfMetricas(P0,alc0){const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>
  const ms=[...new Set([...L.map(l=>(l.fecha||hDate(l.creado)).slice(0,7)),...H.map(h=>h.fecha.slice(0,7)),...R.map(r=>r.fecha.slice(0,7)),...V.map(v=>v.fecha.slice(0,7))])].filter(Boolean).sort();
  const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const ml=m=>MS[+m.slice(5,7)-1]+' '+m.slice(2,4);
  const T=ms.map(m=>{const ld=Ld.filter(l=>(l.fecha||hDate(l.creado)).startsWith(m)),rm=R.filter(r=>r.fecha.startsWith(m)),om=ob.filter(o=>o.v.fecha.startsWith(m)),hp=sum(rm.filter(isProd));return{m,hh:hp,lib:ld.length,apr:pc(ld.filter(l=>l.estado==='Liberada').length,ld.length),hal:H.filter(h=>h.fecha.startsWith(m)).length,ret:hp?Math.round(1000*sum(rm.filter(r=>r.clase==='retrabajo'))/hp)/10:null,obs:om.length,reg:pc(om.filter(isReg).length,om.length)}});
- const spark=(key,col,u)=>{const vals=T.map(t=>t[key]);const mx=Math.max(1,...vals.filter(v=>v!=null));const w=T.length?Math.min(70,560/T.length):70;
-  return `<svg viewBox="0 0 ${Math.max(1,T.length)*w} 90" width="100%" height="90" preserveAspectRatio="none">${T.map((t,i)=>{const v=t[key];if(v==null)return '';const h=70*v/mx;return `<rect x="${i*w+w*.18}" y="${76-h}" width="${w*.64}" height="${Math.max(1,h)}" rx="3" fill="${col}"/><text x="${i*w+w/2}" y="${Math.max(10,72-h)}" text-anchor="middle" font-size="10" fill="#111">${nf(v,v<10&&v%1?1:0)}</text><text x="${i*w+w/2}" y="88" text-anchor="middle" font-size="9" fill="#555">${ml(t.m)}</text>`}).join('')}</svg>`};
+ const spark=()=>'';
  const etapas=[...new Set(Ld.map(l=>l.etapa).concat(H.map(h=>h.etapa)).filter(Boolean))].sort((a,b)=>{const o=typeof ETAPAS!=='undefined'?ETAPAS:VV_ET;return o.indexOf(a)-o.indexOf(b)});
  const Lec=[];Lec.push(`Se cumplen <b>${ok.length} de ${cum.length}</b> indicadores con meta en el periodo.`);
  cum.filter(m=>!m[4](m[1])).forEach(m=>Lec.push(`<b>${m[0]}</b>: ${nf(m[1],1)}${m[2]==='%'?' %':' '+m[2]} frente a la meta ${m[3]}.`));
@@ -5261,7 +5293,7 @@ function apInfMetricas(P0,alc0){const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>
  +`<div class="kp k4"><div class="${cum.length&&ok.length/cum.length>=.8?'q2':'q3'}"><b>${ok.length}/${cum.length}</b><span>indicadores cumplen la meta</span></div><div><b>${P.length}</b><span>proyectos</span></div><div><b>${nf(hh,0)}</b><span>HH de producción</span></div><div class="q1"><b>${V.length}</b><span>visitas del cliente</span></div></div>
  <h2>1. Indicadores frente a la meta</h2><table class="tb mt"><thead><tr><th>Indicador</th><th class="r">Resultado</th><th>Meta</th><th>Estado</th><th>De dónde sale</th></tr></thead><tbody>${M.map(m=>{const s=sem(m);return `<tr><td><b>${m[0]}</b></td><td class="r big">${m[1]==null?'—':nf(m[1],m[1]%1?1:0)+(m[2]?(m[2]==='%'?' %':' '+m[2]):'')}</td><td>${m[3]}</td><td><b style="color:${s[1]}">${s[0]} ${s[2]}</b></td><td class="nt">${m[6]}</td></tr>`}).join('')}</tbody></table>
  <h2>2. Lectura</h2><ul class="lec">${Lec.map(x=>`<li>${x}</li>`).join('')}</ul>
- ${T.length?`<h2>3. Tendencia por mes</h2><div class="sp3"><div><h3>% liberaciones aprobadas</h3>${spark('apr','#16a34a')}</div><div><h3>Hallazgos internos abiertos</h3>${spark('hal','#f97316')}</div><div><h3>% retrabajo</h3>${spark('ret','#d97706')}</div><div><h3>Liberaciones decididas</h3>${spark('lib','#0ea5e9')}</div><div><h3>Obs. del cliente</h3>${spark('obs','#7c3aed')}</div><div><h3>% obs. ya registradas</h3>${spark('reg','#0284c7')}</div></div>
+ ${T.length?`<h2>3. Tendencia por mes</h2><div class="sp3"><div><h3>% liberaciones aprobadas</h3>${pCols(T.map(t=>({k:ml(t.m),v:t.apr})),{max:100,u:'%',meta:90,c:'#16a34a'})}</div><div><h3>% retrabajo sobre HH</h3>${pCols(T.map(t=>({k:ml(t.m),v:t.ret})),{max:Math.max(10,pNice(Math.max(0,...T.map(t=>t.ret||0)))),u:'%',meta:5,c:'#d97706'})}</div><div><h3>% obs. del cliente ya registradas</h3>${pCols(T.map(t=>({k:ml(t.m),v:t.reg})),{max:100,u:'%',meta:AP_META,c:'#0284c7'})}</div><div><h3>Liberaciones decididas (cantidad)</h3>${pCols(T.map(t=>({k:ml(t.m),v:t.lib})),{c:'#0ea5e9'})}</div><div><h3>Hallazgos internos abiertos (cantidad)</h3>${pCols(T.map(t=>({k:ml(t.m),v:t.hal})),{c:'#f97316'})}</div><div><h3>Observaciones del cliente (cantidad)</h3>${pCols(T.map(t=>({k:ml(t.m),v:t.obs})),{c:'#7c3aed'})}</div></div><p class="nt">Los porcentajes van siempre de 0 a 100 % (retrabajo de 0 a 10 %), así las barras se comparan entre sí. La línea punteada es la meta. Las cantidades usan su propia escala.</p>
  <table class="tb"><thead><tr><th>Mes</th><th class="r">HH producción</th><th class="r">Liberaciones</th><th class="r">% aprobadas</th><th class="r">Hallazgos</th><th class="r">% retrabajo</th><th class="r">Obs. cliente</th><th class="r">% ya registradas</th></tr></thead><tbody>${T.map(t=>`<tr><td>${ml(t.m)}</td><td class="r">${nf(t.hh,0)}</td><td class="r">${t.lib}</td><td class="r">${t.apr==null?'—':t.apr+' %'}</td><td class="r">${t.hal}</td><td class="r">${t.ret==null?'—':nf(t.ret,1)+' %'}</td><td class="r">${t.obs}</td><td class="r">${t.reg==null?'—':t.reg+' %'}</td></tr>`).join('')}</tbody></table>`:''}
  <h2>4. Por etapa</h2><table class="tb"><thead><tr><th>Etapa</th><th class="r">Liberaciones</th><th class="r">Rechazadas</th><th class="r">% aprobadas</th><th class="r">Tiempo de decisión</th><th class="r">Hallazgos</th>${AP_SEVK.map(s=>`<th class="r">${AP_SEV[s][0]}</th>`).join('')}<th class="r">HH retrabajo</th></tr></thead><tbody>${etapas.map(e=>{const le=Ld.filter(l=>l.etapa===e),de=le.filter(l=>l.decEn&&l.creado).map(l=>(new Date(l.decEn)-new Date(l.creado))/36e5),he=H.filter(h=>h.etapa===e);return `<tr><td><b>${esc(e)}</b></td><td class="r">${le.length}</td><td class="r">${le.filter(l=>l.estado==='Rechazada').length}</td><td class="r">${le.length?pc(le.filter(l=>l.estado==='Liberada').length,le.length)+' %':'—'}</td><td class="r">${de.length?nf(de.reduce((a,b)=>a+b,0)/de.length,1)+' h':'—'}</td><td class="r">${he.length}</td>${AP_SEVK.map(s=>`<td class="r">${he.filter(h=>h.crit===s).length||''}</td>`).join('')}<td class="r">${nf(sum(R.filter(r=>r.clase==='retrabajo'&&r.macro===e)),1)}</td></tr>`}).join('')||'<tr><td colspan="11">Sin liberaciones ni hallazgos en el periodo</td></tr>'}</tbody></table>
  ${P.length>1?`<h2>5. Por proyecto</h2><table class="tb"><thead><tr><th>Proyecto</th><th class="r">HH</th><th class="r">% retrabajo</th><th class="r">Liberaciones</th><th class="r">% aprobadas</th><th class="r">Hallazgos</th><th class="r">Críticos abiertos</th><th class="r">Obs. cliente</th><th class="r">% ya registradas</th></tr></thead><tbody>${P.map(p=>{const rp=R.filter(r=>r.proy===p.num),hp=sum(rp.filter(isProd)),lp=Ld.filter(l=>l.proy===p.num),hl=H.filter(h=>h.proy===p.num),op=ob.filter(o=>o.v.proyecto===p.num);return `<tr><td><b>${esc(p.num)}</b> · ${nf(p.cap,0)} gal</td><td class="r">${nf(hp,0)}</td><td class="r">${hp?nf(100*sum(rp.filter(r=>r.clase==='retrabajo'))/hp,1)+' %':'—'}</td><td class="r">${lp.length}</td><td class="r">${lp.length?pc(lp.filter(l=>l.estado==='Liberada').length,lp.length)+' %':'—'}</td><td class="r">${hl.length}</td><td class="r">${hl.filter(h=>hAb(h)&&h.crit==='C').length}</td><td class="r">${op.length}</td><td class="r">${op.length?pc(op.filter(isReg).length,op.length)+' %':'—'}</td></tr>`}).join('')}</tbody></table>`:''}
@@ -5272,6 +5304,178 @@ Object.assign(A,{apInfAv:()=>apInfAvance(),apInfMet:()=>apInfMetricas(),
  cqInf:t=>{const q=cqQ(),per=+(q.per||30)||0;const P=q.proy?S.proyectos.filter(p=>p.num===q.proy):S.proyectos.filter(p=>p.estado==='Activo').sort((a,b)=>a.num<b.num?-1:1);const alc=q.proy?'Proyecto '+q.proy:'Proyectos activos';
   if(t.dataset.k==='av'){apInfAvance(P,alc);return}
   const s1=AP.d1,s2=AP.d2;AP.d1=per?addDays(today(),-per+1):'';AP.d2='';try{apInfMetricas(q.proy?P:S.proyectos.slice().sort((a,b)=>a.num<b.num?-1:1),q.proy?alc:'Todos los proyectos')}finally{AP.d1=s1;AP.d2=s2}}});
+
+/* ===================== v5.8.0 · Informes de producción, supervisor y visuales de impresión ===================== */
+const PS_SEM=(v,m,inv)=>v==null?'#94a3b8':(inv?v<=m:v>=m)?'#16a34a':(inv?v<=m*1.6:v>=m-10)?'#d97706':'#dc2626';
+const pNice=m=>{m=Math.max(m,1);const p=Math.pow(10,Math.floor(Math.log10(m)));const s=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=m);return s||10*p};
+function pGauge(v,meta,lab,o={}){const col=o.col||PS_SEM(v,meta,o.inv),mx=o.max||100,R=78,cx=100,cy=96,a=x=>Math.PI*(1-Math.min(1,Math.max(0,x/mx)));const pt=(x,r)=>[cx+r*Math.cos(a(x)),cy-r*Math.sin(a(x))];
+ const arc=(x0,x1,r)=>{const [sx,sy]=pt(x0,r),[ex,ey]=pt(x1,r);return `M${sx.toFixed(1)},${sy.toFixed(1)} A${r},${r} 0 0 1 ${ex.toFixed(1)},${ey.toFixed(1)}`};
+ const [m1x,m1y]=pt(meta,R-16),[m2x,m2y]=pt(meta,R+16);
+ return `<div class="pgz"><svg viewBox="0 0 200 128" width="100%"><path d="${arc(0,mx,R)}" stroke="#e5e7eb" stroke-width="20" fill="none" stroke-linecap="round"/>${v!=null&&v>0?`<path d="${arc(0,Math.min(v,mx),R)}" stroke="${col}" stroke-width="20" fill="none" stroke-linecap="round"/>`:''}
+ ${meta!=null?`<line x1="${m1x.toFixed(1)}" y1="${m1y.toFixed(1)}" x2="${m2x.toFixed(1)}" y2="${m2y.toFixed(1)}" stroke="#111" stroke-width="3"/><text x="${m2x.toFixed(1)}" y="${(m2y-4).toFixed(1)}" font-size="9" text-anchor="middle" fill="#111">meta ${nf(meta,0)}${o.u??'%'}</text>`:''}
+ <text x="100" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="#0f172a">${v==null?'—':nf(v,v%1&&v<10?1:0)}<tspan font-size="14">${v==null?'':(o.u??'%')}</tspan></text><text x="100" y="120" text-anchor="middle" font-size="11" fill="#475569">${esc(lab)}</text></svg></div>`}
+function pDonut(segs,center,sub){const T=segs.reduce((a,s)=>a+s.v,0)||1,R=54,C=2*Math.PI*R;let off=0;
+ return `<div class="pdn"><svg viewBox="0 0 140 140" width="140" height="140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#e5e7eb" stroke-width="22"/>${segs.filter(s=>s.v>0).map(s=>{const l=C*s.v/T;const e=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${s.c}" stroke-width="22" stroke-dasharray="${Math.max(0,l-1.5).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`;off+=l;return e}).join('')}<text x="70" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${center}</text><text x="70" y="88" text-anchor="middle" font-size="10" fill="#475569">${esc(sub)}</text></svg>
+ <div class="pdl">${segs.map(s=>`<div><i style="background:${s.c}"></i><span>${esc(s.k)}</span><b>${s.f?s.f(s.v):nf(s.v,s.v%1?1:0)}</b><em>${Math.round(100*s.v/T)} %</em></div>`).join('')}</div></div>`}
+/* columnas proporcionales: eje fijo (o.max) o redondeado, línea de meta, valor encima */
+function pCols(items,o={}){const W=Math.max(1,items.length)*64,H=150,T=20,B=24,ph=H-T-B;const vals=items.map(i=>i.v).filter(v=>v!=null);const mx=o.max||pNice(Math.max(...vals,o.meta||0,0.0001));
+ const Y=v=>T+ph*(1-Math.min(v,mx)/mx);const u=o.u||'';
+ const grid=[0,.5,1].map(f=>`<line x1="0" x2="${W}" y1="${Y(mx*f).toFixed(1)}" y2="${Y(mx*f).toFixed(1)}" stroke="#e5e7eb"/><text x="${W-2}" y="${(Y(mx*f)-2).toFixed(1)}" font-size="8" text-anchor="end" fill="#94a3b8">${nf(mx*f,mx*f%1?1:0)}${u}</text>`).join('');
+ const mt=o.meta!=null?`<line x1="0" x2="${W}" y1="${Y(o.meta).toFixed(1)}" y2="${Y(o.meta).toFixed(1)}" stroke="#111" stroke-dasharray="4 3" stroke-width="1.2"/><text x="2" y="${(Y(o.meta)-3).toFixed(1)}" font-size="8.5" fill="#111">meta ${nf(o.meta,0)}${u}</text>`:'';
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="xMidYMid meet">${grid}${items.map((it,i)=>{const x=i*64+14,w=36;if(it.v==null)return `<text x="${x+w/2}" y="${H-B+14}" font-size="9" text-anchor="middle" fill="#475569">${esc(it.k)}</text><text x="${x+w/2}" y="${T+ph-4}" font-size="10" text-anchor="middle" fill="#94a3b8">—</text>`;const y=Y(it.v),h=T+ph-y,col=it.c||o.c||'#0ea5e9';
+  return `<rect x="${x}" y="${y.toFixed(1)}" width="${w}" height="${Math.max(1,h).toFixed(1)}" rx="4" fill="${col}"/><text x="${x+w/2}" y="${(y-4).toFixed(1)}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">${nf(it.v,it.v%1&&it.v<100?1:0)}${u}</text><text x="${x+w/2}" y="${H-B+14}" font-size="9" text-anchor="middle" fill="#475569">${esc(it.k)}</text>`}).join('')}${mt}</svg>`}
+/* barras horizontales con eje fijo y marca de meta */
+function pHb(items,o={}){if(!items.length)return '<p class="nt">Sin datos.</p>';const mx=o.max||pNice(Math.max(...items.map(i=>i.v||0),o.meta||0,0.0001)),u=o.u||'';
+ return `<div class="phb">${items.map(it=>`<div class="r"><span class="k">${esc(it.k)}</span><span class="b"><i style="width:${Math.max(0,Math.min(100,100*(it.v||0)/mx))}%;background:${it.c||o.c||'#0ea5e9'}"></i>${(it.m??o.meta)!=null?`<u style="left:${Math.min(100,100*(it.m??o.meta)/mx)}%"></u>`:''}</span><b>${it.v==null?'—':nf(it.v,it.v%1&&it.v<100?1:0)+u}</b>${it.t?`<em>${it.t}</em>`:''}</div>`).join('')}</div>`}
+function pStack(rows,keys){const mx=Math.max(1,...rows.map(r=>keys.reduce((a,k)=>a+(r[k.k]||0),0)));
+ return `<div class="phb">${rows.map(r=>{const t=keys.reduce((a,k)=>a+(r[k.k]||0),0);return `<div class="r"><span class="k">${esc(r.n)}</span><span class="b st">${keys.map(k=>r[k.k]?`<i style="width:${100*r[k.k]/mx}%;background:${k.c}">${r[k.k]}</i>`:'').join('')}</span><b>${t}</b></div>`}).join('')}</div><div class="lg">${keys.map(k=>`<span><i style="background:${k.c}"></i>${k.n}</span>`).join('')}</div>`}
+const pKpis=items=>`<div class="kp" style="grid-template-columns:repeat(${items.length},1fr)">${items.map(k=>`<div class="${k.c||''}"><b>${k.v}</b><span>${k.l}</span></div>`).join('')}</div>`;
+
+/* ---------- periodo ---------- */
+function apPerRange(v,d1,d2){const t=today();if(v==='mes')return[t.slice(0,8)+'01',t];if(v==='mesant'){const d=new Date(t.slice(0,8)+'01T12:00:00');d.setDate(0);const e=d.toISOString().slice(0,10);return[e.slice(0,8)+'01',e]}
+ if(v==='cust')return[d1||addDays(t,-29),d2||t];if(v==='todo')return['2000-01-01',t];return[addDays(t,-(+v||30)+1),t]}
+const AP_PERS=[['mes','Este mes'],['mesant','Mes anterior'],['7','Últimos 7 días'],['30','Últimos 30 días'],['90','Últimos 90 días'],['todo','Todo el historial'],['cust','Elegir fechas']];
+const apPerLab=(d0,d1)=>d0<'2001'?'Todo el historial':apD(d0)+' – '+apD(d1);
+const RPM={k:'',v:'mes',d1:'',d2:'',who:'',tipo:'col'};
+function apPerHtml(st){return `<div class="ap-fg">${fld('Periodo',`<select class="sel" id="rpmV">${AP_PERS.map(([v,l])=>`<option value="${v}" ${st.v===v?'selected':''}>${l}</option>`).join('')}</select>`)}${st.v==='cust'?fld('Desde',`<input type="date" class="inp" id="rpmD1" value="${esc(st.d1)}">`)+fld('Hasta',`<input type="date" class="inp" id="rpmD2" value="${esc(st.d2)}">`):''}</div>`}
+function apRpmRead(){const g=id=>{const e=$('#'+id);return e?e.value:null};['V','D1','D2'].forEach(k=>{const v=g('rpm'+k);if(v!=null)RPM[k==='V'?'v':k.toLowerCase()]=v});const w=g('rpmWho');if(w!=null)RPM.who=w;const t=$$('[name=rpmTipo]').find(x=>x.checked);if(t)RPM.tipo=t.value}
+function apRpmOpen(k){if(k)RPM.k=k;const K=RPM.k;const tecs=S.tecnicos.filter(t=>t.registra&&vig(t)&&dsPk(t)==='Técnico').sort((a,b)=>a.nombre<b.nombre?-1:1),sups=S.tecnicos.filter(t=>t.registra&&vig(t)&&dsPk(t)==='Supervisor');
+ const T=K==='sup'?['Informe del supervisor','Mide la gestión de cada supervisor y de su equipo en el periodo elegido.']:['Informe de producción','Colectivo: toda la planta y el ranking del personal. Individual: una persona en detalle.'];
+ let who='';if(K==='sup')who=fld('Supervisor',`<select class="sel" id="rpmWho"><option value="">Todos los supervisores (${sups.length})</option>${sups.map(t=>`<option value="${esc(t.codigo)}" ${RPM.who===t.codigo?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select>`);
+ else who=`<div class="ap-tp">${[['col','Colectivo'],['ind','Individual']].map(([v,l])=>`<label class="ap-pj ${RPM.tipo===v?'on':''}"><input type="radio" name="rpmTipo" value="${v}" ${RPM.tipo===v?'checked':''}> ${l}</label>`).join('')}</div>${RPM.tipo==='ind'?fld('Persona',`<select class="sel" id="rpmWho">${tecs.map(t=>`<option value="${esc(t.codigo)}" ${RPM.who===t.codigo?'selected':''}>${esc(t.nombre)} · ${esc(t.area||'')}</option>`).join('')}</select>`):''}`;
+ openModal(mh(T[0])+`<p class="mut" style="margin:-6px 0 14px">${T[1]}</p>${who}${apPerHtml(RPM)}<div class="mf">${btn('Cerrar','mClose','','ghost')}${btn(icon('print',16)+' Generar informe (PDF)','rpmGo')}</div>`)}
+function apRpmGo(){apRpmRead();const [d0,d1]=apPerRange(RPM.v,RPM.d1,RPM.d2);closeModal();
+ if(RPM.k==='sup')apRepSup(RPM.who,d0,d1);else if(RPM.tipo==='ind'){const c=RPM.who||(S.tecnicos.find(t=>t.registra&&vig(t)&&dsPk(t)==='Técnico')||{}).codigo;apRepProdInd(c,d0,d1)}else apRepProdCol(d0,d1)}
+Object.assign(A,{rpmOpen:t=>apRpmOpen(t.dataset.k),rpmGo:()=>apRpmGo()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='rpmV'||t.name==='rpmTipo'){apRpmRead();apRpmOpen()}});
+
+/* ---------- datos de producción ---------- */
+function apProdData(d0,d1){const cx=dsCtx(),cf=dsCfg();const rs=live().filter(r=>r.fecha>=d0&&r.fecha<=d1);const P=prodCalc(rs);
+ const tecs=S.tecnicos.filter(t=>t.registra&&vig(t)&&dsPk(t)==='Técnico').map(t=>dsIndex(dsMetrics(t,d0,d1,cx),cf)).filter(m=>m.P>0||m.G>0);
+ const wk={};rs.filter(r=>r.clase!=='aus').forEach(r=>{const w=r.fecha.slice(0,10);const k=wkKey(w);const o=wk[k]=wk[k]||{t:0,p:0};o.t+=+r.horas||0;if(esProdH(r))o.p+=+r.horas||0});
+ const weeks=Object.keys(wk).sort().slice(-10).map(k=>({k:apD(k),v:wk[k].t?wk[k].p/wk[k].t*100:null}));
+ return{cx,cf,rs,P,tecs,weeks,meta:metaProd()}}
+const wkKey=d=>{const x=new Date(d+'T12:00:00');const dw=(x.getDay()+6)%7;x.setDate(x.getDate()-dw);return x.toISOString().slice(0,10)};
+const GRPC={'Fabricación normal':'#0ea5e9','Cambios de alcance':'#22d3ee','Montaje de línea':'#6366f1','Retrabajo':'#f97316','Esperas / improductivo':'#dc2626','No planificado':'#eab308','Apoyo, mantenimiento y otros':'#94a3b8'};
+const apAvg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((p,q)=>p+q,0)/a.length:null};
+
+function apRepProdCol(d0,d1){const D=apProdData(d0,d1),P=D.P;if(!(P.tot>0)){toast('No hay horas registradas en ese periodo.','wa');return}
+ const ret=P.by['Retrabajo']||0,T=D.tecs.slice().sort((a,b)=>(b.idx??-1)-(a.idx??-1));const progH=D.tecs.reduce((a,m)=>a+(m.P||0),0),regH=D.tecs.reduce((a,m)=>a+(m.G||0),0);
+ const cump=progH?Math.min(100,regH/progH*100):null,efi=apAvg(D.tecs.map(m=>m.d.efi)),areas=prodAreas(P);
+ const loss=GRP.filter(x=>!['Fabricación normal','Cambios de alcance','Montaje de línea'].includes(x[0])).map(x=>({k:x[0],v:P.by[x[0]]||0,c:GRPC[x[0]]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ const pj={};D.rs.filter(r=>r.proy&&isProd(r)).forEach(r=>{pj[r.proy]=(pj[r.proy]||0)+(+r.horas||0)});const PJ=Object.entries(pj).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const gap=Math.max(0,P.tot*D.meta/100-P.prod);
+ const L=[`La planta registró <b>${nf(P.tot,0)} HH</b> de ${P.pers} personas. <b>${nf(P.prod,0)} HH</b> fueron productivas: productividad de <b>${nf(P.pct,1)} %</b> frente a la meta de ${nf(D.meta,0)} %.`,
+  gap>0?`Para llegar a la meta faltaron <b>${nf(gap,0)} HH</b> productivas, el equivalente a <b>${nf(P.pers?gap/(P.tot/P.pers):0,1)}</b> personas del periodo.`:'Se cumple la meta de productividad.',
+  loss[0]?`Lo que más le quita productividad es <b>${esc(loss[0].k)}</b> (${nf(loss[0].v,0)} HH, ${nf(100*loss[0].v/P.tot,1)} %).`:'',
+  cump!=null?`Cumplimiento de jornada del personal: <b>${nf(cump,0)} %</b> de las horas programadas quedaron registradas.`:'',
+  areas.length?`El área con menor productividad es <b>${esc(areas[0].k)}</b> (${nf(areas[0].pct,0)} %).`:'',
+  T[0]&&T[0].idx!=null?`Mejor desempeño: <b>${esc(T[0].t.nombre)}</b> (índice ${nf(T[0].idx,0)}).`:''].filter(Boolean);
+ const html=apRepHead('Informe de producción · colectivo','Productividad, eficiencia y desempeño de todo el personal técnico',[['Alcance','Toda la planta'],['Periodo',apPerLab(d0,d1)],['Generado',apD(today())+' · '+esc(U.name)]])
+ +pKpis([{v:nf(P.tot,0),l:'HH registradas'},{v:nf(P.pct,1)+' %',l:'productividad (meta '+nf(D.meta,0)+' %)',c:P.pct>=D.meta?'q2':'q3'},{v:cump==null?'—':nf(cump,0)+' %',l:'cumplimiento de jornada',c:'q1'},{v:efi==null?'—':nf(efi,0)+' %',l:'eficiencia promedio',c:'q4'},{v:nf(ret,0),l:'HH de retrabajo ('+nf(100*ret/P.tot,1)+' %)',c:ret/P.tot>.05?'q3':''},{v:P.pers,l:'personas'}])
+ +`<div class="g3"><div><h3>Productividad de la planta</h3>${pGauge(P.pct,D.meta,'HH productivas ÷ HH registradas')}</div><div><h3>En qué se fueron las horas</h3>${pDonut(GRP.map(x=>({k:x[0],v:P.by[x[0]]||0,c:GRPC[x[0]],f:v=>nf(v,0)+' HH'})).filter(s=>s.v>0),nf(P.tot,0),'HH')}</div></div>
+ <h2>1. Productividad por semana</h2>${pCols(D.weeks,{max:100,u:'%',meta:D.meta,c:'#0ea5e9'})}
+ <h2>2. Lectura</h2><ul class="lec">${L.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="g2"><div><h2>3. Qué le quita productividad</h2>${pHb(loss.map(x=>({...x,v:Math.round(x.v*10)/10,t:nf(100*x.v/P.tot,1)+' %'})),{u:' HH'})}</div><div><h2>4. Productividad por área</h2>${pHb(areas.map(a=>({k:a.k,v:Math.round(a.pct),c:PS_SEM(a.pct,D.meta),t:nf(a.t,0)+' HH'})),{max:100,u:' %',meta:D.meta})}</div></div>
+ <h2 class="pb">5. Desempeño de cada persona</h2><table class="tb"><thead><tr><th>#</th><th>Persona</th><th>Área</th><th class="r">HH</th><th style="width:16%">Productividad</th><th style="width:16%">Cumplimiento</th><th class="r">Eficiencia</th><th class="r">Retrabajo HH</th><th style="width:13%">Índice</th></tr></thead><tbody>${T.map((m,i)=>`<tr><td>${i+1}</td><td><b>${esc(m.t.nombre)}</b></td><td>${esc(m.t.area||'')}</td><td class="r">${nf(m.G,0)}</td><td>${pMini(m.d.prod,D.meta)}</td><td>${pMini(m.d.cump,95)}</td><td class="r">${m.d.efi==null?'—':nf(m.d.efi,0)+' %'}</td><td class="r">${nf(m.n.retH||0,1)}</td><td>${pMini(m.idx,80,'')}</td></tr>`).join('')}</tbody></table>
+ <p class="nt">Productividad = HH de fabricación, cambios de alcance y montaje ÷ HH registradas. Cumplimiento = horas registradas ÷ programadas. Eficiencia = HH ganadas en etapas cerradas ÷ HH reales. Índice = desempeño ponderado de la pestaña Desempeño. La raya negra es la meta.</p>
+ <h2>6. Horas de producción por proyecto</h2>${pHb(PJ.map(([k,v])=>({k,v:Math.round(v),c:'#6366f1'})),{u:' HH'})}`+apRepFirm();
+ apPrintHtml(html,'apr')}
+const pMini=(v,m,u=' %')=>v==null?'—':`<div class="pmn"><span><i style="width:${Math.min(100,v)}%;background:${PS_SEM(v,m)}"></i><u style="left:${Math.min(100,m)}%"></u></span><b>${nf(v,0)}${u}</b></div>`;
+
+function apRepProdInd(code,d0,d1){const D=apProdData(d0,d1),m=D.tecs.find(x=>x.t.codigo===code);const t=S.tecnicos.find(x=>x.codigo===code);
+ if(!t){toast('Elige una persona.','wa');return}if(!m||!(m.G>0)){toast('Esa persona no tiene horas en el periodo.','wa');return}
+ const rs=D.rs.filter(r=>r.tec===code),P=prodCalc(rs),rank=D.tecs.filter(x=>x.idx!=null).sort((a,b)=>b.idx-a.idx),pos=rank.findIndex(x=>x.t.codigo===code)+1;
+ const gP=D.P.pct,gC=apAvg(D.tecs.map(x=>x.d.cump)),gE=apAvg(D.tecs.map(x=>x.d.efi)),gI=apAvg(D.tecs.map(x=>x.idx));
+ const day={};rs.forEach(r=>{day[r.fecha]=day[r.fecha]||{t:0,p:0};day[r.fecha].t+=+r.horas||0;if(esProdH(r))day[r.fecha].p+=+r.horas||0});
+ const days=Object.keys(day).sort().slice(-14).map(d=>({k:apD(d),v:Math.round(day[d].t*10)/10,c:day[d].t&&day[d].p/day[d].t>=D.meta/100?'#0ea5e9':'#f59e0b'}));
+ const pj={};rs.filter(r=>r.proy&&isProd(r)).forEach(r=>{const k=r.proy+' · '+(r.macro||'');pj[k]=(pj[k]||0)+(+r.horas||0)});const PJ=Object.entries(pj).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const rets=rs.filter(r=>r.clase==='retrabajo');const rc=apGrp(rets,r=>r.causa||'Sin causa').map(x=>({k:x.k,v:Math.round(sum(rets.filter(r=>(r.causa||'Sin causa')===x.k))*10)/10,c:'#f97316'}));
+ const dims=m.dm.map((k,j)=>({k:k[1],v:m.d[k[0]]==null?null:Math.round(m.d[k[0]]),m:m.metas[j],c:PS_SEM(m.d[k[0]],m.metas[j])}));
+ const fort=dims.filter(x=>x.v!=null).sort((a,b)=>(b.v-b.m)-(a.v-a.m)),opo=fort.slice().reverse();
+ const L=[`<b>${esc(t.nombre)}</b> registró <b>${nf(m.G,1)} HH</b> de ${nf(m.P,1)} programadas (cumplimiento ${nf(m.d.cump??0,0)} %).`,
+  `Su productividad fue <b>${nf(P.pct??0,1)} %</b> frente a ${nf(gP??0,1)} % del grupo y la meta de ${nf(D.meta,0)} %.`,
+  m.idx!=null?`Índice de desempeño <b>${nf(m.idx,0)}</b>${pos?` (puesto ${pos} de ${rank.length})`:''}; promedio del grupo ${nf(gI??0,0)}.`:'',
+  fort[0]?`Fortaleza: <b>${esc(fort[0].k)}</b> (${fort[0].v} frente a meta ${fort[0].m}).`:'',opo[0]&&opo[0].v<opo[0].m?`Oportunidad de mejora: <b>${esc(opo[0].k)}</b> (${opo[0].v} frente a meta ${opo[0].m}).`:'',
+  rets.length?`Retrabajo registrado: ${nf(sum(rets),1)} HH; causa principal «${esc(rc[0].k)}».`:'No registró horas de retrabajo.'].filter(Boolean);
+ const html=apRepHead('Informe de producción · individual','Productividad y desempeño de la persona en el periodo',[['Persona',esc(t.nombre)],['Periodo',apPerLab(d0,d1)],['Generado',apD(today())+' · '+esc(U.name)]])
+ +`<div class="pid"><div><span>Persona</span><b>${esc(t.nombre)}</b></div><div><span>Área</span><b>${esc(t.area||'—')}</b></div><div><span>Especialidad</span><b>${esc(t.especialidad||t.esp||'—')}</b></div><div><span>Puesto en el ranking</span><b>${pos?pos+' de '+rank.length:'—'}</b></div></div>`
+ +pKpis([{v:nf(m.G,1),l:'HH registradas'},{v:nf(P.pct??0,1)+' %',l:'productividad',c:(P.pct??0)>=D.meta?'q2':'q3'},{v:nf(m.d.cump??0,0)+' %',l:'cumplimiento de jornada',c:'q1'},{v:m.d.efi==null?'—':nf(m.d.efi,0)+' %',l:'eficiencia'},{v:nf(sum(rets),1),l:'HH de retrabajo',c:rets.length?'q3':''},{v:m.idx==null?'—':nf(m.idx,0),l:'índice de desempeño',c:'q4'}])
+ +`<div class="g3"><div><h3>Productividad</h3>${pGauge(P.pct,D.meta,'grupo: '+nf(gP??0,0)+' %')}</div><div><h3>Índice de desempeño</h3>${pGauge(m.idx,gI==null?80:Math.round(gI),'raya = promedio del grupo',{u:''})}</div><div><h3>En qué se fueron sus horas</h3>${pDonut(GRP.map(x=>({k:x[0],v:P.by[x[0]]||0,c:GRPC[x[0]],f:v=>nf(v,1)})).filter(s=>s.v>0),nf(P.tot,0),'HH')}</div></div>
+ <h2>1. Lectura</h2><ul class="lec">${L.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h2>2. Dimensiones frente a la meta</h2>${pHb(dims,{max:100})}<p class="nt">La raya negra es la meta. «Productividad» aquí es la dimensión del índice de Desempeño (no cuenta el montaje de línea); la de arriba es la productividad general de la planta.</p>
+ <div class="g2"><div><h2>3. Horas por día</h2>${pCols(days,{u:''})}<p class="nt">Azul: día con productividad en meta · ámbar: por debajo.</p></div><div><h2>4. Dónde trabajó</h2>${pHb(PJ.map(([k,v])=>({k,v:Math.round(v*10)/10,c:'#6366f1'})),{u:' HH'})}</div></div>
+ <h2>5. Comparación con el grupo</h2><table class="tb"><thead><tr><th>Indicador</th><th class="r">${esc(t.nombre.split(' ')[0])}</th><th class="r">Grupo</th><th class="r">Diferencia</th></tr></thead><tbody>${[['Productividad',P.pct,gP],['Cumplimiento de jornada',m.d.cump,gC],['Eficiencia',m.d.efi,gE],['Índice de desempeño',m.idx,gI]].map(([k,a,b])=>`<tr><td>${k}</td><td class="r">${a==null?'—':nf(a,0)}</td><td class="r">${b==null?'—':nf(b,0)}</td><td class="r" style="color:${a!=null&&b!=null?(a>=b?'#16a34a':'#dc2626'):'#111'}">${a!=null&&b!=null?(a>=b?'+':'')+nf(a-b,0):'—'}</td></tr>`).join('')}</tbody></table>
+ ${rc.length?`<h2>6. Retrabajo por causa</h2>${pHb(rc,{u:' HH'})}`:''}
+ <h2>Compromisos para el próximo periodo</h2>${opo.filter(x=>x.v<x.m).slice(0,3).map((x,i)=>`<p>${i+1}. Llevar <b>${esc(x.k.toLowerCase())}</b> de ${x.v} a ${x.m}. Apoyo acordado: ______________________________</p>`).join('')||'<p>Mantener el desempeño actual.</p>'}
+ <table class="fm"><tr><td>Persona evaluada</td><td>Supervisor</td><td>Gerencia</td></tr></table>`;
+ apPrintHtml(html,'apr')}
+
+/* ---------- Informe del supervisor ---------- */
+function apRepSup(code,d0,d1){const cx=dsCtx(),cf=dsCfg();const sups=S.tecnicos.filter(t=>t.registra&&vig(t)&&dsPk(t)==='Supervisor'&&(!code||t.codigo===code));
+ if(!sups.length){toast('No hay supervisores registrados en Técnicos.','wa');return}
+ const M=sups.map(t=>dsIndex(dsMetrics(t,d0,d1,cx),cf));const sec=M.map((m,i)=>apSupSec(m,d0,d1,cx,cf,i)).join('');
+ apPrintHtml(apRepHead('Informe de gestión del supervisor','Indicadores de su gestión y del desempeño de su equipo',[['Alcance',code?esc(sups[0].nombre):'Todos los supervisores ('+sups.length+')'],['Periodo',apPerLab(d0,d1)],['Generado',apD(today())+' · '+esc(U.name)]])+sec,'apr')}
+function apSupSec(m,d0,d1,cx,cf,i){const t=m.t,codes=m.n.codes||[],team=codes.map(c=>S.tecnicos.find(x=>x.codigo===c)).filter(Boolean).map(x=>dsIndex(dsMetrics(x,d0,d1,cx),cf));
+ const rs=live().filter(r=>r.fecha>=d0&&r.fecha<=d1&&codes.includes(r.tec)),P=prodCalc(rs),meta=metaProd();
+ const dims=m.dm.map((k,j)=>({k:k[1],v:m.d[k[0]]==null?null:Math.round(m.d[k[0]]),m:m.metas[j],c:PS_SEM(m.d[k[0]],m.metas[j]),d:esc(k[2])}));
+ const val=rs.filter(r=>r.ts),pend=rs.filter(r=>r.pend).length,late=val.filter(r=>r.valTs&&(new Date(r.valTs)-new Date(r.ts))>864e5).length;
+ const wk={};rs.forEach(r=>{const k=wkKey(r.fecha);wk[k]=(wk[k]||0)+(+r.horas||0)});const wkP={};for(let d=d0<'2001'?(rs.map(r=>r.fecha).sort()[0]||today()):d0;d<=d1;d=addDays(d,1)){codes.forEach(c=>{const x=S.tecnicos.find(y=>y.codigo===c);if(x){const p=prog(x,d);if(p>0){const k=wkKey(d);wkP[k]=(wkP[k]||0)+p}}})}
+ const wks=[...new Set([...Object.keys(wk),...Object.keys(wkP)])].sort().slice(-10);
+ const cov=wks.map(k=>({k:apD(k),v:wkP[k]?Math.min(100,Math.round(100*(wk[k]||0)/wkP[k])):null,c:'#8b5cf6'}));
+ const rets=rs.filter(r=>r.clase==='retrabajo'),rc=apGrp(rets,r=>r.causa||'Sin causa').map(x=>({k:x.k,v:Math.round(sum(rets.filter(r=>(r.causa||'Sin causa')===x.k))*10)/10,c:'#f97316'}));
+ const libs=(S.lib||[]).filter(l=>l.solCod===t.codigo&&(l.fecha||'')>=d0&&(l.fecha||'')<=d1&&l.estado!=='Anulada');
+ const hs=S.hallazgos.filter(h=>codes.includes(h.asigCod)&&h.fecha>=d0&&h.fecha<=d1&&h.estado!=='Anulado');const hab=hs.filter(hAb);
+ const fort=dims.filter(x=>x.v!=null).sort((a,b)=>(b.v-b.m)-(a.v-a.m)),opo=fort.slice().reverse().filter(x=>x.v<x.m);
+ const L=[`Índice de gestión <b>${m.idx==null?'—':nf(m.idx,0)}</b> sobre 100, con un equipo de <b>${codes.length}</b> personas y ${nf(P.tot,0)} HH registradas.`,
+  m.d.cob!=null?`Su equipo registró el <b>${nf(m.d.cob,0)} %</b> de las horas programadas (meta ${m.metas[1]} %).`:'',
+  m.d.val!=null?`Validó a tiempo (menos de 24 h) el <b>${nf(m.d.val,0)} %</b> de los registros; ${pend} siguen por validar y ${late} se validaron tarde.`:'',
+  libs.length?`Pidió <b>${libs.length}</b> liberaciones: ${libs.filter(l=>l.estado==='Liberada').length} aprobadas, ${libs.filter(l=>l.estado==='Rechazada').length} rechazadas${m.d.lib!=null?' ('+nf(m.d.lib,0)+' % a la primera)':''}.`:'No pidió liberaciones en el periodo.',
+  `Productividad del equipo <b>${nf(P.pct??0,1)} %</b> (meta ${nf(meta,0)} %); retrabajo ${nf(P.by['Retrabajo']||0,1)} HH.`,
+  hs.length?`Al equipo se le asignaron <b>${hs.length}</b> hallazgos; ${hab.length} siguen abiertos.`:'Al equipo no se le asignaron hallazgos.',
+  opo[0]?`Prioridad de mejora: <b>${esc(opo[0].k)}</b> (${opo[0].v} frente a meta ${opo[0].m}).`:'Cumple todas las metas de gestión.'].filter(Boolean);
+ return `<div class="pj ${i?'pb':''}"><div class="pid"><div><span>Supervisor</span><b class="pn">${esc(t.nombre)}</b></div><div><span>Área</span><b>${esc(t.area||'—')}</b></div><div><span>Equipo</span><b>${codes.length} personas</b></div><div><span>HH del equipo</span><b>${nf(P.tot,0)}</b></div></div>
+ ${pKpis([{v:m.idx==null?'—':nf(m.idx,0),l:'índice de gestión',c:'q4'},{v:m.d.cob==null?'—':nf(m.d.cob,0)+' %',l:'cobertura de registro del equipo',c:'q1'},{v:m.d.val==null?'—':nf(m.d.val,0)+' %',l:'validación en menos de 24 h',c:(m.d.val??0)>=m.metas[2]?'q2':'q3'},{v:m.d.lib==null?'—':nf(m.d.lib,0)+' %',l:'liberaciones a la primera'},{v:nf(P.pct??0,0)+' %',l:'productividad del equipo',c:(P.pct??0)>=meta?'q2':'q3'},{v:hab.length,l:'hallazgos del equipo abiertos',c:hab.length?'q3':'q2'}])}
+ <div class="g3"><div><h3>Índice de gestión</h3>${pGauge(m.idx,80,'promedio ponderado de 7 indicadores',{u:''})}</div><div style="grid-column:span 2"><h3>Indicadores de gestión frente a la meta</h3>${pHb(dims,{max:100})}</div></div>
+ <h2>Lectura</h2><ul class="lec">${L.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="g2"><div><h2>Cobertura de registro por semana</h2>${pCols(cov,{max:100,u:'%',meta:m.metas[1]})}</div><div><h2>En qué se fueron las horas del equipo</h2>${pDonut(GRP.map(x=>({k:x[0],v:P.by[x[0]]||0,c:GRPC[x[0]],f:v=>nf(v,0)})).filter(s=>s.v>0),nf(P.tot,0),'HH')}</div></div>
+ <h2>Su equipo</h2><table class="tb"><thead><tr><th>Persona</th><th>Área</th><th class="r">HH</th><th style="width:17%">Cumplimiento</th><th style="width:17%">Productividad</th><th class="r">Retrabajo HH</th><th class="r">Hallazgos</th><th style="width:14%">Índice</th></tr></thead><tbody>${team.sort((a,b)=>(b.idx??-1)-(a.idx??-1)).map(x=>`<tr><td><b>${esc(x.t.nombre)}</b></td><td>${esc(x.t.area||'')}</td><td class="r">${nf(x.G,0)}</td><td>${pMini(x.d.cump,95)}</td><td>${pMini(x.d.prod,meta)}</td><td class="r">${nf(x.n.retH||0,1)}</td><td class="r">${x.n.hall||0}</td><td>${pMini(x.idx,80,'')}</td></tr>`).join('')||'<tr><td colspan="8">Sin equipo con horas programadas en el periodo.</td></tr>'}</tbody></table>
+ <div class="g2"><div><h2>Retrabajo del equipo por causa</h2>${rc.length?pHb(rc,{u:' HH'}):'<p class="nt">Sin retrabajo en el periodo.</p>'}</div><div><h2>Liberaciones que pidió</h2>${libs.length?pDonut([{k:'Aprobadas',v:libs.filter(l=>l.estado==='Liberada').length,c:'#16a34a'},{k:'Rechazadas',v:libs.filter(l=>l.estado==='Rechazada').length,c:'#dc2626'},{k:'Pendientes',v:libs.filter(l=>!['Liberada','Rechazada'].includes(l.estado)).length,c:'#94a3b8'}],libs.length,'liberaciones'):'<p class="nt">No pidió liberaciones en el periodo.</p>'}</div></div>
+ ${hab.length?`<h2>Hallazgos del equipo abiertos</h2><table class="tb"><thead><tr><th>Código</th><th>Fecha</th><th>Asignado a</th><th>Etapa</th><th>Descripción</th><th>Estado</th><th class="r">Días</th></tr></thead><tbody>${hab.map(h=>`<tr><td>${esc(h.codigo)}</td><td>${apD(h.fecha)}</td><td>${esc(h.asigNom||h.asigIni||'')}</td><td>${esc(h.etapa||'')}</td><td>${esc(h.desc)}</td><td>${esc(h.estado)}</td><td class="r">${apDD(h.fecha,today())}</td></tr>`).join('')}</tbody></table>`:''}
+ <h2>Compromisos para el próximo periodo</h2>${opo.slice(0,3).map((x,j)=>`<p>${j+1}. Llevar <b>${esc(x.k.toLowerCase())}</b> de ${x.v} a ${x.m}. Acción: ______________________________</p>`).join('')||'<p>Mantener la gestión actual.</p>'}
+ <p class="nt">Cómo se mide: ${dims.map(d=>'<b>'+esc(d.k)+'</b>: '+d.d).join(' · ')}. Son los mismos indicadores de la pestaña Desempeño.</p>
+ <table class="fm"><tr><td>Supervisor</td><td>Gerencia de planta</td></tr></table></div>`}
+/* ---------- periodo del informe ejecutivo ---------- */
+const REPP={v:'panel',d1:'',d2:''};
+function repApplyPer(){if(REPP.v==='panel')return;if(REPP.v==='todo'){U.f={...U.f,per:'0',desde:'',hasta:'',sem:'',mes:''};return}const [d,h]=apPerRange(REPP.v,REPP.d1,REPP.d2);U.f={...U.f,per:'0',desde:d<'2001'?'':d,hasta:h,sem:'',mes:''}}
+function repWith(fn){const keep=U.f;repApplyPer();try{return fn()}finally{U.f=keep}}
+function repPerHtml(){return `<div class="ap-fg" style="margin-bottom:12px">${fld('Periodo del informe',`<select class="sel" id="repPerV"><option value="panel" ${REPP.v==='panel'?'selected':''}>Como están los filtros del panel</option>${AP_PERS.map(([v,l])=>`<option value="${v}" ${REPP.v===v?'selected':''}>${l}</option>`).join('')}</select>`)}${REPP.v==='cust'?fld('Desde',`<input type="date" class="inp" id="repPerD1" value="${esc(REPP.d1)}">`)+fld('Hasta',`<input type="date" class="inp" id="repPerD2" value="${esc(REPP.d2)}">`):''}</div>`}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='repPerV'||t.id==='repPerD1'||t.id==='repPerD2'){REPP[t.id==='repPerV'?'v':t.id==='repPerD1'?'d1':'d2']=t.value;repOpen()}});
+
+function apTp(p){if(!p.inicio||!p.entrega)return null;const tt=apDD(p.inicio,p.entrega);if(tt<=0)return 100;return Math.max(0,Math.min(100,Math.round(100*apDD(p.inicio,today())/tt)))}
+function apRitmo(k,t){if(k.fin)return['Finalizado','#16a34a'];if(t==null)return['Sin fechas','#94a3b8'];if(k.av>=t-5)return['En ritmo','#16a34a'];if(k.av>=t-20)return['Algo atrasado','#d97706'];return['Atrasado','#dc2626']}
+function apAvCover(C){const n=C.length,avg=apAvg(C.map(x=>x.k.av)),venc=C.filter(x=>x.k.atraso);const L=C.flatMap(x=>x.k.L),ld=L.filter(l=>['Liberada','Rechazada'].includes(l.estado)),la=ld.filter(l=>l.estado==='Liberada').length;
+ const hab=C.reduce((a,x)=>a+x.k.hAbL.length,0),crit=C.reduce((a,x)=>a+x.k.critAb,0),obsAb=C.reduce((a,x)=>a+x.k.cliAb.length,0),conf=C.reduce((a,x)=>a+x.k.conf.length,0);
+ const G={apto:C.filter(x=>x.k.H.length&&x.k.gate).length,no:C.filter(x=>x.k.H.length&&!x.k.gate).length,sin:C.filter(x=>!x.k.H.length).length};
+ const R=C.map(x=>{const t=apTp(x.p),r=apRitmo(x.k,t);return{...x,t,r}});
+ const behind=R.filter(x=>x.t!=null&&!x.k.fin).sort((a,b)=>(b.t-b.k.av)-(a.t-a.k.av))[0];
+ const Lc=[`Hay <b>${n}</b> proyecto${n>1?'s':''} en este informe, con un avance promedio de <b>${nf(avg??0,0)} %</b>.`,
+  `${R.filter(x=>x.r[0]==='En ritmo').length} van en ritmo, ${R.filter(x=>x.r[0]==='Algo atrasado').length} algo atrasados y ${R.filter(x=>x.r[0]==='Atrasado').length} atrasados (avance comparado con el tiempo transcurrido entre inicio y entrega).`,
+  venc.length?`<b>${venc.length}</b> tienen la entrega vencida: ${venc.map(x=>x.p.num+' (+'+x.k.atraso+' d)').join(', ')}.`:'Ninguna entrega está vencida.',
+  behind&&behind.t-behind.k.av>5?`El más atrasado frente a su tiempo es <b>${esc(behind.p.num)}</b>: ${behind.k.av} % de avance con ${behind.t} % del tiempo consumido.`:'',
+  `Calidad aprobó <b>${la} de ${ld.length}</b> liberaciones (${ld.length?Math.round(100*la/ld.length):0} %).`,
+  crit?`<b>${crit}</b> hallazgo${crit>1?'s':''} crítico${crit>1?'s':''} abierto${crit>1?'s':''}: ${C.filter(x=>x.k.critAb).map(x=>x.p.num).join(', ')} no deben pedir visita final.`:'No hay hallazgos críticos abiertos.',
+  obsAb?`Quedan <b>${obsAb}</b> observaciones del cliente sin cerrar.`:''].filter(Boolean);
+ const hRows=C.filter(x=>x.k.H.length||x.k.obs.length).map(x=>{const o={n:x.p.num};AP_SEVK.forEach(s=>o[s]=x.k.H.filter(h=>h.crit===s).length+x.k.obs.filter(q=>q.criticidad===s).length);return o});
+ const lRows=C.filter(x=>x.k.L.length).map(x=>({n:x.p.num,a:x.k.lib,r:x.k.rech,p:x.k.L.length-x.k.lib-x.k.rech}));
+ return pKpis([{v:n,l:'proyectos'},{v:nf(avg??0,0)+' %',l:'avance promedio',c:'q1'},{v:venc.length,l:'entregas vencidas',c:venc.length?'q3':'q2'},{v:(ld.length?Math.round(100*la/ld.length):0)+' %',l:'liberaciones aprobadas ('+la+'/'+ld.length+')',c:'q2'},{v:hab,l:'hallazgos abiertos ('+crit+' críticos)',c:crit?'q3':''},{v:obsAb,l:'obs. del cliente sin cerrar',c:obsAb?'q3':'q2'},{v:conf,l:'conformidades del cliente',c:'q4'}])
+ +`<h2>1. Avance frente al tiempo</h2><div class="g31"><div>${pHb(R.map(x=>({k:x.p.num+' · '+nf(x.p.cap,0)+' gal',v:x.k.av,m:x.t,c:x.r[1],t:`<span style="color:${x.r[1]}">${x.r[0]}</span>${x.t!=null&&!x.k.fin?' · tiempo '+x.t+' %':''}`})),{max:100,u:' %'})}<div class="lg"><span><i style="background:#16a34a"></i>En ritmo</span><span><i style="background:#d97706"></i>Algo atrasado</span><span><i style="background:#dc2626"></i>Atrasado</span><span>Barra = avance real · raya negra = tiempo transcurrido entre inicio y entrega</span></div></div>
+ <div><h3>Quality Gate</h3>${pDonut([{k:'Apto para visita final',v:G.apto,c:'#16a34a'},{k:'No apto',v:G.no,c:'#dc2626'},{k:'Sin hallazgos',v:G.sin,c:'#cbd5e1'}],n,'proyectos')}</div></div>
+ <h2>2. Lectura</h2><ul class="lec">${Lc.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="g2"><div><h2>3. Liberaciones por proyecto</h2>${lRows.length?pStack(lRows,[{k:'a',n:'Aprobadas',c:'#16a34a'},{k:'r',n:'Rechazadas',c:'#dc2626'},{k:'p',n:'Pendientes',c:'#94a3b8'}]):'<p class="nt">Sin liberaciones.</p>'}</div>
+ <div><h2>4. Hallazgos por criticidad</h2>${hRows.length?pStack(hRows,AP_SEVK.map(s=>({k:s,n:AP_SEV[s][0],c:AP_SEV[s][1]}))):'<p class="nt">Sin hallazgos ni observaciones.</p>'}<p class="nt">Internos y del cliente juntos.</p></div></div>
+ <h2>5. Resumen por proyecto</h2><table class="tb"><thead><tr><th>Proyecto</th><th>Tanque</th><th>Entrega</th><th style="width:19%">Avance (raya = tiempo)</th><th>Ritmo</th><th>Etapa actual</th><th class="r">Liberaciones</th><th class="r">Hallazgos abiertos</th><th class="r">Obs. cliente</th><th>Quality Gate</th></tr></thead><tbody>${R.map(({p,k,t,r})=>{const cur=k.rows.find(x=>x.st==='curso')||k.rows.find(x=>x.st==='pend');return `<tr><td><b>${esc(p.num)}</b></td><td>${nf(p.cap,0)} gal</td><td>${apD(p.entrega)}${k.atraso?' <b style="color:#dc2626">+'+k.atraso+' d</b>':''}</td><td><div class="pmn"><span><i style="width:${k.av}%;background:${r[1]}"></i>${t!=null?`<u style="left:${t}%"></u>`:''}</span><b>${k.av} %</b></div></td><td style="color:${r[1]};font-weight:700">${r[0]}</td><td>${cur&&!k.fin?esc(cur.e):'—'}</td><td class="r">${k.lib}/${k.L.length}</td><td class="r">${k.hAbL.length}${k.critAb?' <b style="color:#dc2626">('+k.critAb+' C)</b>':''}</td><td class="r">${k.obs.length}</td><td style="font-weight:700;color:${!k.H.length?'#64748b':k.gate?'#16a34a':'#dc2626'}">${!k.H.length?'—':k.gate?'Apto':'No apto'}</td></tr>`}).join('')}</tbody></table>
+ <p class="nt">En las páginas siguientes va el detalle de cada proyecto: etapas, línea de tiempo, hallazgos y visitas del cliente.</p>`}
 
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
