@@ -566,6 +566,21 @@ a.btn{text-decoration:none}
 .ap-dnl{display:grid;gap:6px;flex:1;min-width:180px}.ap-dnl div{display:grid;grid-template-columns:12px 1fr auto 44px;gap:8px;align-items:center;font-size:13px}.ap-dnl i{width:12px;height:12px;border-radius:3px}.ap-dnl em{font-style:normal;color:var(--tx3);text-align:right}
 @media(max-width:820px){.ap-kg{grid-template-columns:1fr}}
 .ap-kg>div>.hb{margin-bottom:16px}
+
+#printSheet.apr .kp.k6{grid-template-columns:repeat(6,1fr)}#printSheet.apr .kp.k4{grid-template-columns:repeat(4,1fr)}
+#printSheet.apr .ph{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr 1fr 1fr 1.2fr;border:1.2px solid #222;margin:10px 0 0}
+#printSheet.apr .ph>div{padding:5px 7px;border-right:1px solid #cbd5e1}#printSheet.apr .ph>div:last-child{border-right:0}
+#printSheet.apr .ph span{display:block;font-size:9px;color:#555;text-transform:uppercase}#printSheet.apr .ph b{font-size:12px}#printSheet.apr .ph .pn{font-size:18px;color:#0b4f7a}
+#printSheet.apr .ph .avc i{display:block;height:6px;background:#e5e7eb;border-radius:3px;margin-top:3px;overflow:hidden}#printSheet.apr .ph .avc u{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#8b5cf6)}
+#printSheet.apr .ph .ok{background:#dcfce7}#printSheet.apr .ph .no{background:#fee2e2}
+#printSheet.apr .st{font-weight:700;font-size:10px;padding:1px 6px;border-radius:4px}#printSheet.apr .st.term{background:#dcfce7;color:#166534}#printSheet.apr .st.curso{background:#fef3c7;color:#92400e}#printSheet.apr .st.pend{background:#e5e7eb;color:#374151}
+#printSheet.apr .tlsvg svg{width:100%;height:auto;display:block}
+#printSheet.apr .ev td i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#printSheet.apr .mt .big{font-size:14px;font-weight:700}
+#printSheet.apr .sp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-bottom:8px}#printSheet.apr .sp3 h3{font-size:10.5px;margin:0 0 2px;color:#333}
+#printSheet.apr .pj.pb{break-before:page;page-break-before:always}
+#printSheet.apr tr{break-inside:avoid}
+#printSheet.apr .tlsvg{break-inside:avoid;page-break-inside:avoid}#printSheet.apr p.nt,#printSheet.apr td.nt{font-size:10px!important;line-height:1.4}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -1478,7 +1493,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.7.0';
+const APP_VER='5.7.1';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -4737,7 +4752,7 @@ const AP_RES=['Conforme','Con observaciones','No conforme'];
 const AP_META=90;
 const AP={clas:[],vis:[],obs:[],t:0,busy:false,err:'',v:'uno',p:'',et:null,vp:'',vps:[],msOpen:false,sc:'act',d1:'',d2:''};
 const apVisOk=v=>(!AP.d1||v.fecha>=AP.d1)&&(!AP.d2||v.fecha<=AP.d2);
-const apFechas=()=>`<div class="ap-dt" role="group" aria-label="Fechas de las visitas"><span>Visitas desde</span><input type="date" class="inp" id="apD1" value="${esc(AP.d1)}"><span>hasta</span><input type="date" class="inp" id="apD2" value="${esc(AP.d2)}">${AP.d1||AP.d2?btn(icon('x',14),'apDx','aria-label="Quitar fechas" data-tip="Quitar fechas"','sm ghost'):''}</div>`;
+const apFechas=(lb)=>`<div class="ap-dt" role="group" aria-label="Fechas"><span>${lb||'Visitas desde'}</span><input type="date" class="inp" id="apD1" value="${esc(AP.d1)}"><span>hasta</span><input type="date" class="inp" id="apD2" value="${esc(AP.d2)}">${AP.d1||AP.d2?btn(icon('x',14),'apDx','aria-label="Quitar fechas" data-tip="Quitar fechas"','sm ghost'):''}</div>`;
 const apSh=e=>({'Soldador automático':'Sold. aut.','Corrección de hallazgos':'Correcc.','Limpieza mecánica':'Limpieza','Lavado jabonoso y químico':'Lavado','Corte láser':'Corte'}[e]||e);
 const apD=s=>{if(!s)return '—';const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const d=String(s).slice(0,10);return (+d.slice(8,10))+' '+m[+d.slice(5,7)-1]+(d.slice(0,4)!==today().slice(0,4)?' '+d.slice(2,4):'')};
 const apDD=(a,b)=>Math.round((new Date(String(b).slice(0,10))-new Date(String(a).slice(0,10)))/864e5);
@@ -4848,18 +4863,18 @@ function apEtDet(p,k){const e=AP.et;if(!e)return '';const r=k.rows.find(x=>x.e==
 
 const AP_NS='http://www.w3.org/2000/svg';
 function apSvgEl(svg){return (t,a,par)=>{const e=document.createElementNS(AP_NS,t);for(const x in a)e.setAttribute(x,a[x]);(par||svg).appendChild(e);return e}}
-function apTimeline(p){const svg=$('#apTl');if(!svg)return;const k=apCalc(p);const W=Math.max(360,svg.parentElement.clientWidth),Lx=118,R=18;
- const lanes=[['HH por día',58],['Liberaciones',34],['Hallazgos internos',38],['Cliente',34]];const H=26+lanes.reduce((a,l)=>a+l[1]+10,0)+22;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.innerHTML='';const el=apSvgEl(svg);
+function apTimeline(p,svg0,W0){const svg=svg0||$('#apTl');if(!svg)return;const k=apCalc(p);const W=W0||Math.max(360,svg.parentElement.clientWidth),Lx=118,R=18;
+ const lanes=[['HH por día',58],['Liberaciones',34],['Hallazgos internos',38],['Cliente',34]];const H=26+lanes.reduce((a,l)=>a+l[1]+10,0)+22;svg.setAttribute('height',H);svg.setAttribute('width',W);svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';const el=apSvgEl(svg);
  const ds=[p.inicio,p.entrega,today(),...Object.keys(k.dia),...k.L.map(l=>l.fecha||hDate(l.creado)),...k.H.map(h=>h.fecha),...k.V.map(v=>v.fecha)].filter(Boolean).map(x=>String(x).slice(0,10)).sort();
  if(!ds.length)return;const t0=new Date(ds[0]);t0.setDate(t0.getDate()-2);const t1=new Date(ds[ds.length-1]);t1.setDate(t1.getDate()+3);const X=d=>Lx+(W-Lx-R)*(new Date(String(d).slice(0,10))-t0)/(t1-t0);
- const df=el('defs',{});const lg=el('linearGradient',{id:'apgb',x1:0,y1:0,x2:0,y2:1},df);el('stop',{offset:0,'stop-color':'#22D3EE'},lg);el('stop',{offset:1,'stop-color':'#8B5CF6','stop-opacity':.65},lg);
+ const gid='apgb'+(svg0?'p'+p.num:'');const df=el('defs',{});const lg=el('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1},df);el('stop',{offset:0,'stop-color':'#22D3EE'},lg);el('stop',{offset:1,'stop-color':'#8B5CF6','stop-opacity':.65},lg);
  let y=22;const ly={};lanes.forEach(([n,h])=>{ly[n]=[y,h];el('rect',{x:Lx,y,width:W-Lx-R,height:h,rx:8,fill:'var(--hov)',opacity:.6});const t=el('text',{x:0,y:y+h/2+4,fill:'var(--tx2)','font-size':12,'font-weight':600});t.textContent=n;y+=h+10});
  const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
  for(let d=new Date(t0);d<=t1;d.setDate(d.getDate()+1)){if(d.getDate()===1){const s=d.toISOString().slice(0,10);el('line',{x1:X(s),x2:X(s),y1:14,y2:H-16,stroke:'var(--bd2)'});const t=el('text',{x:X(s)+3,y:12,fill:'var(--tx3)','font-size':11});t.textContent=MS[d.getMonth()]}}
  const mark=(d,lab,col,top)=>{if(!d)return;const x=X(d);el('line',{x1:x,x2:x,y1:16,y2:H-16,stroke:col,'stroke-dasharray':'4 4','stroke-width':1.5,opacity:.85});const right=x>W-150;const t=el('text',{x:right?x-4:x+4,y:top?12:H-3,'text-anchor':right?'end':'start',fill:col,'font-size':11,'font-weight':700});t.textContent=lab+' '+apD(d)};
  mark(p.inicio,'Inicio','#38BDF8');mark(p.entrega,'Entrega','#f59e0b');mark(today(),'Hoy','#8B5CF6',1);
  const [hy,hh]=ly['HH por día'];const mx=Math.max(1,...Object.values(k.dia));const bw=Math.max(2,Math.min(14,(W-Lx-R)/((t1-t0)/864e5)*.7));
- Object.entries(k.dia).forEach(([d,v])=>{const bh=(hh-8)*v/mx;const r=el('rect',{x:X(d)-bw/2,y:hy+hh-4-bh,width:bw,height:Math.max(1,bh),rx:2,fill:'url(#apgb)'});r.setAttribute('data-apt',`<b>${apD(d)}</b><br>${nf(v,1)} HH`)});
+ Object.entries(k.dia).forEach(([d,v])=>{const bh=(hh-8)*v/mx;const r=el('rect',{x:X(d)-bw/2,y:hy+hh-4-bh,width:bw,height:Math.max(1,bh),rx:2,fill:'url(#'+gid+')'});r.setAttribute('data-apt',`<b>${apD(d)}</b><br>${nf(v,1)} HH`)});
  const [l2,h2]=ly['Liberaciones'];const cnt={};k.L.forEach(l=>{const d=l.fecha||hDate(l.creado);if(!d)return;cnt[d]=(cnt[d]||0)+1;const off=((cnt[d]-1)%3-1)*8,x=X(d),yc=l2+h2/2+off,s=6;const col=l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#94a3b8';const e=el('path',{d:`M${x},${yc-s} L${x+s},${yc} L${x},${yc+s} L${x-s},${yc}Z`,fill:col,stroke:'var(--card)','stroke-width':1.5});e.setAttribute('data-apt',`<b>${esc(l.codigo)} · ${apD(d)}</b><br>${esc(l.etapa)}: ${esc(l.desc)}<br><b>${esc(l.estado)}</b>${l.obs?' · '+esc(l.obs):''}`)});
  const [l3,h3]=ly['Hallazgos internos'];k.H.forEach((h,i)=>{const yc=l3+8+(i%3)*11;const col=h.crit?AP_SEV[h.crit][1]:'#64748b';const fin=h.cerr||today();el('line',{x1:X(h.fecha),x2:X(fin),y1:yc,y2:yc,stroke:col,'stroke-width':3,opacity:h.cerr?.9:.5,'stroke-dasharray':h.cerr?'':'4 3'});const c=el('circle',{cx:X(h.fecha),cy:yc,r:6,fill:col,stroke:'var(--card)','stroke-width':1.5});c.setAttribute('data-apt',`<b>${esc(h.codigo)} · ${h.crit?AP_SEV[h.crit][0]:'Sin clasificar'}</b><br>${esc(h.desc)}<br>${apD(h.fecha)} → ${h.cerr?'cerrado '+apD(h.cerr):'abierto ('+apDD(h.fecha,today())+' días)'}`);if(h.cerr){const q=el('circle',{cx:X(h.cerr),cy:yc,r:4,fill:'#22c55e'});q.setAttribute('data-apt','Cerrado '+apD(h.cerr))}});
  const [l4,h4]=ly['Cliente'];k.V.forEach(v=>{const os=k.O.filter(o=>o.visita_id===v.id);const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');const x=X(v.fecha),yc=l4+h4/2;
@@ -4914,7 +4929,7 @@ function pAnalisis(){
  const p=P.find(x=>x.num===AP.p);
  const bar=`<div class="fbar ap-bar">${apSeg()}<div class="seg" role="group" aria-label="Vista"><button class="${AP.v==='uno'?'on':''}" data-act="apV" data-v="uno">Un proyecto</button><button class="${AP.v==='todos'?'on':''}" data-act="apV" data-v="todos">Resumen de todos</button></div>
  ${AP.v==='uno'?`<select class="sel" id="apSel" aria-label="Proyecto">${P.map(x=>`<option value="${esc(x.num)}" ${x.num===AP.p?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal · ${esc(x.estado)}</option>`).join('')}</select>`:apMs(apScopeP().slice().reverse())}
- ${apFechas()}<div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' Pantalla en PDF','audPrint','','ghost')}${btn(icon('print',16)+' Informe del cliente','apInf')}</div>`;
+ ${apFechas('Periodo desde')}<div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' Informe de avance','apInfAv','data-tip="Avance, etapas, liberaciones, hallazgos, cliente y línea de tiempo de cada proyecto"')}${btn(icon('print',16)+' Informe de métricas','apInfMet','data-tip="Indicadores frente a la meta, tendencia por mes, por etapa y por proyecto, en el periodo elegido"')}${btn(icon('print',16)+' Informe del cliente','apInf','','ghost')}</div>`;
  return `<div class="ap">${bar}${apBanner()}${AP.v==='uno'?(p?apUno(p):empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».')):apTodos()}</div>`}
 function apMount(){if(!$('.ap'))return;if(AP.v==='uno'){const p=S.proyectos.find(x=>x.num===AP.p);if(p)apTimeline(p)}else apGantt()}
 
@@ -5176,6 +5191,83 @@ KV.apAbi=function(){const D=apKD(),head=mh('Observaciones del cliente sin cerrar
  KVX.apReg=()=>{const D=apKD();return[{name:'No registradas',cols:oc,rows:D.ob.filter(o=>!D.isReg(o)).map(orow)},{name:'Todas',cols:oc,rows:D.ob.map(orow)}]};
  KVX.apAbi=()=>[{name:'Sin cerrar',cols:[...oc,{h:'Días desde la visita',w:12,t:'n'}],rows:apKD().ab.map(o=>[...orow(o),apDD(o.v.fecha,today())])}];
  Object.assign(KVT,{apVis:'visitas_cliente',apObs:'observaciones_cliente',apReg:'comparacion_con_registro',apAbi:'observaciones_sin_cerrar'})}
+
+/* ---------- Informe de avance de calidad y Informe de métricas ---------- */
+const apInP=d=>{d=String(d||'').slice(0,10);return !!d&&(!AP.d1||d>=AP.d1)&&(!AP.d2||d<=AP.d2)};
+const apPer=()=>AP.d1||AP.d2?(AP.d1?apD(AP.d1):'inicio')+' – '+(AP.d2?apD(AP.d2):'hoy'):'Todo el historial';
+function apRepHead(tit,sub,extra){return `<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>${tit}</b><i>${sub}</i></td><td class="cv">${extra.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</td></tr></table>`}
+const apRepFirm=()=>`<table class="fm"><tr><td>Elaboró · Control de Calidad</td><td>Revisó · Gerencia</td></tr></table>`;
+const apLecTxt=A=>`<ul class="lec">${A.map(a=>`<li><b style="color:${{er:'#dc2626',wa:'#d97706',ok:'#16a34a',in:'#0284c7'}[a.n]}">●</b> <b>${a.t}.</b> ${a.s}</li>`).join('')}</ul>`;
+function apEvents(p,k){const E=[];const add=(f,t,c,x)=>{if(f)E.push({f:String(f).slice(0,10),t,c,x:x||''})};
+ add(p.inicio,'Inicio del proyecto','#0284c7');
+ const first={};live().filter(r=>r.proy===p.num&&isProd(r)&&r.macro).forEach(r=>{if(!first[r.macro]||r.fecha<first[r.macro])first[r.macro]=r.fecha});
+ Object.entries(first).forEach(([e,f])=>add(f,'Comienza '+e,'#64748b','Primer registro de horas'));
+ k.L.forEach(l=>add(l.fecha||hDate(l.creado),'Liberación · '+l.etapa,l.estado==='Liberada'?'#16a34a':l.estado==='Rechazada'?'#dc2626':'#64748b',esc(l.desc)+' — <b>'+esc(l.estado)+'</b>'+(l.decPor?' por '+esc(l.decPor):'')+(l.obs?' · '+esc(l.obs):'')));
+ k.H.forEach(h=>{add(h.fecha,'Hallazgo '+h.codigo+' abierto',h.crit?AP_SEV[h.crit][1]:'#64748b',(h.crit?'<b>'+AP_SEV[h.crit][0]+'</b> · ':'')+esc(h.etapa||'')+' · '+esc(h.desc));if(h.cerr)add(h.cerr,'Hallazgo '+h.codigo+' cerrado','#16a34a',apDD(h.fecha,h.cerr)+' días abierto')});
+ k.V.forEach(v=>{const os=k.O.filter(o=>o.visita_id===v.id),ob=os.filter(o=>o.tipo!=='Conformidad');add(v.fecha,'Visita del cliente · '+(v.tipo||''),'#7c3aed',(v.inspector?esc(v.inspector)+' · ':'')+(ob.length?ob.length+' observaciones ('+AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).filter(x=>!x.startsWith('0')).join(', ')+')':'sin observaciones')+(v.avance_pct!=null?' · tanque al '+v.avance_pct+' %':''));
+  os.filter(o=>o.tipo==='Conformidad').forEach(o=>add(v.fecha,'★ Cliente conforme','#16a34a',esc(o.texto)))});
+ add(p.entrega,(k.fin?'Entrega':'Entrega planeada'),'#d97706');
+ return E.sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0)}
+function apTlSvg(p,W){const s=document.createElementNS(AP_NS,'svg');const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;width:'+W+'px';box.appendChild(s);document.body.appendChild(box);apTimeline(p,s,W);const h=s.outerHTML;box.remove();return h}
+function apProjSec(p,first){const k=apCalc(p),A=apAnalisis(p,k);const g=!k.H.length?'Sin hallazgos':k.gate?'Apto para visita final':'No apto';
+ const ev=apEvents(p,k);
+ return `<div class="pj ${first?'':'pb'}">
+ <div class="ph"><div><span>Proyecto</span><b class="pn">${esc(p.num)}</b></div><div><span>Tanque</span><b>${nf(p.cap,0)} gal${p.comp?' · '+esc(p.comp)+'C':''}</b></div><div><span>Cliente</span><b>${esc(p.cliente||'')}</b></div><div><span>Inicio / entrega</span><b>${apD(p.inicio)} → ${apD(p.entrega)}</b></div><div><span>Estado</span><b>${esc(p.estado)}${k.atraso?' · vencida '+k.atraso+' d':''}</b></div><div class="avc"><span>Avance</span><b>${k.av} %</b><i><u style="width:${k.av}%"></u></i></div><div class="${k.gate&&k.H.length?'ok':!k.H.length?'':'no'}"><span>Quality Gate</span><b>${g}</b></div></div>
+ <div class="kp k6"><div><b>${nf(k.hh,0)}</b><span>HH registradas</span></div><div class="q2"><b>${k.lib}/${k.L.length}</b><span>liberaciones aprobadas</span></div><div class="${k.rech?'q3':''}"><b>${k.rech}</b><span>rechazadas</span></div><div class="${k.critAb?'q3':''}"><b>${k.hAbL.length}</b><span>hallazgos abiertos (${k.critAb} críticos)</span></div><div class="q1"><b>${k.obs.length}</b><span>obs. del cliente · ${k.obs.length?Math.round(100*k.reg/k.obs.length):0} % ya registradas</span></div><div class="q4"><b>${k.conf.length}</b><span>conformidades del cliente</span></div></div>
+ <h2>Análisis</h2>${apLecTxt(A)}
+ <h2>Ruta de etapas</h2><table class="tb"><thead><tr><th>#</th><th>Etapa</th><th>Estado</th><th class="r">Avance</th><th class="r">HH reales</th><th class="r">HH esperadas</th><th>Liberaciones</th><th>Última liberación</th><th class="r">Hallazgos (abiertos)</th></tr></thead><tbody>${k.rows.map((r,i)=>{const la=r.L.filter(l=>l.estado==='Liberada').sort((a,b)=>(a.decEn||'')<(b.decEn||'')?1:-1)[0];return `<tr><td>${i+1}</td><td><b>${esc(r.e)}</b></td><td><span class="st ${r.st}">${{term:'Terminada',curso:'En curso',pend:'Pendiente'}[r.st]}</span></td><td class="r">${Math.round((r.st==='term'?1:r.pct||0)*100)} %</td><td class="r">${nf(r.real,0)}</td><td class="r">${r.exp?nf(r.exp,0):'—'}</td><td>${r.L.length?r.L.filter(l=>l.estado==='Liberada').length+' aprobadas'+(r.L.some(l=>l.estado==='Rechazada')?' · '+r.L.filter(l=>l.estado==='Rechazada').length+' rechazadas':''):'—'}</td><td>${la?apD(la.fecha||hDate(la.creado))+(la.decPor?' · '+esc(la.decPor):''):'—'}</td><td class="r">${r.H.length?r.H.length+' ('+r.H.filter(hAb).length+')':'—'}</td></tr>`}).join('')}</tbody></table>
+ <div class="tlsvg"><h2>Línea de tiempo</h2>${apTlSvg(p,980)}</div>
+ <table class="tb ev"><thead><tr><th style="width:62px">Fecha</th><th style="width:34%">Evento</th><th>Detalle</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${apD(e.f)}</td><td><i style="background:${e.c}"></i>${esc(e.t)}</td><td>${e.x}</td></tr>`).join('')}</tbody></table>
+ ${k.H.length?`<h2>Hallazgos internos</h2><table class="tb"><thead><tr><th>Código</th><th>Fecha</th><th>Etapa</th><th>Zona</th><th>Criticidad</th><th>Descripción</th><th>Estado</th><th class="r">Días</th></tr></thead><tbody>${k.H.map(h=>`<tr><td>${esc(h.codigo)}</td><td>${apD(h.fecha)}</td><td>${esc(h.etapa||'')}</td><td>${esc(h.zona||'')}</td><td><b style="color:${h.crit?AP_SEV[h.crit][1]:'#64748b'}">${h.crit?AP_SEV[h.crit][0]:'Sin clasificar'}</b></td><td>${esc(h.desc)}</td><td>${esc(h.estado)}</td><td class="r">${apDD(h.fecha,h.cerr||today())}</td></tr>`).join('')}</tbody></table>`:''}
+ ${k.V.length?`<h2>Visitas del cliente</h2><table class="tb"><thead><tr><th>Fecha</th><th>Tipo</th><th class="r">Obs.</th><th class="r">Críticas</th><th class="r">Ya registradas</th><th class="r">Abiertas</th><th>Resultado</th></tr></thead><tbody>${k.V.map(v=>{const ob=k.obs.filter(o=>o.visita_id===v.id);return `<tr><td>${apD(v.fecha)}</td><td>${esc(v.tipo||'')}${v.avance_pct!=null?' · tanque al '+v.avance_pct+' %':''}</td><td class="r">${ob.length}</td><td class="r">${ob.filter(o=>o.criticidad==='C').length}</td><td class="r">${ob.length?Math.round(100*ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length/ob.length)+' %':'—'}</td><td class="r">${ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida').length}</td><td>${esc(v.resultado||'')}</td></tr>`}).join('')}</tbody></table>`:''}
+ </div>`}
+function apInfAvance(){const P=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP();if(!P.length){toast('No hay proyectos en este filtro.','wa');return}
+ const C=P.map(p=>({p,k:apCalc(p)}));
+ const res=P.length>1?`<h2>Resumen de los proyectos</h2><table class="tb"><thead><tr><th>Proyecto</th><th>Tanque</th><th>Estado</th><th>Entrega</th><th class="r">Avance</th><th>Etapa actual</th><th class="r">Liberaciones</th><th class="r">Hallazgos abiertos</th><th class="r">Críticos</th><th class="r">Obs. cliente</th><th>Quality Gate</th></tr></thead><tbody>${C.map(({p,k})=>{const cur=k.rows.find(r=>r.st==='curso')||k.rows.find(r=>r.st==='pend');return `<tr><td><b>${esc(p.num)}</b></td><td>${nf(p.cap,0)} gal</td><td>${esc(p.estado)}</td><td>${apD(p.entrega)}${k.atraso?' <b style="color:#dc2626">(+'+k.atraso+' d)</b>':''}</td><td class="r">${k.av} %</td><td>${cur&&!k.fin?esc(cur.e):'—'}</td><td class="r">${k.lib}/${k.L.length}</td><td class="r">${k.hAbL.length}</td><td class="r">${k.critAb}</td><td class="r">${k.obs.length}</td><td>${!k.H.length?'—':k.gate?'Apto':'No apto'}</td></tr>`}).join('')}</tbody></table>`:'';
+ apPrintHtml(apRepHead('Informe de avance de calidad','Avance, liberaciones, hallazgos y cliente por proyecto',[['Alcance',esc(AP.v==='uno'?'Proyecto '+AP.p:(AP.vps.length?'Proyectos '+AP.vps.join(', '):AP_SCN[AP.sc]))],['Proyectos',P.length],['Generado',apD(today())+' · '+esc(U.name)]])+res+C.map(({p},i)=>apProjSec(p,i===0&&P.length===1)).join('')+apRepFirm(),'apr')}
+
+function apInfMetricas(){const P=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP();if(!P.length){toast('No hay proyectos en este filtro.','wa');return}
+ const nums=new Set(P.map(p=>p.num));
+ const L=(S.lib||[]).filter(l=>nums.has(l.proy)&&l.estado!=='Anulada'&&apInP(l.fecha||hDate(l.creado)));const Ld=L.filter(l=>l.estado==='Liberada'||l.estado==='Rechazada');const La=Ld.filter(l=>l.estado==='Liberada');
+ const dec=Ld.filter(l=>l.decEn&&l.creado).map(l=>(new Date(l.decEn)-new Date(l.creado))/36e5).filter(x=>x>=0);const decP=dec.length?dec.reduce((a,b)=>a+b,0)/dec.length:null;
+ const H=P.flatMap(p=>apHall(p)).filter(h=>apInP(h.fecha));const Hc=H.filter(h=>h.cerr);const tc=Hc.map(h=>apDD(h.fecha,h.cerr));const tcP=tc.length?tc.reduce((a,b)=>a+b,0)/tc.length:null;
+ const R=live().filter(r=>nums.has(r.proy)&&apInP(r.fecha));const hh=sum(R.filter(isProd)),ret=sum(R.filter(r=>r.clase==='retrabajo'));
+ const V=AP.vis.filter(v=>nums.has(v.proyecto)&&apInP(v.fecha)),vid=new Set(V.map(v=>v.id));const ob=AP.obs.filter(o=>vid.has(o.visita_id)&&o.tipo!=='Conformidad').map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}));
+ const isReg=o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL',isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ const pc=(a,b)=>b?Math.round(100*a/b):null;const critAb=H.filter(h=>hAb(h)&&h.crit==='C').length;
+ const M=[
+  ['Liberaciones aprobadas a la primera',pc(La.length,Ld.length),'%','≥ 90 %',v=>v>=90,v=>v>=75,`${La.length} de ${Ld.length} decididas`],
+  ['Tiempo de decisión de Calidad',decP==null?null:Math.round(decP*10)/10,'h','≤ 24 h',v=>v<=24,v=>v<=48,`promedio de ${dec.length} liberaciones`],
+  ['Hallazgos internos por cada 1.000 HH',hh?Math.round(1000*H.length/hh*10)/10:null,'','referencia',()=>true,()=>true,`${H.length} hallazgos en ${nf(hh,0)} HH`],
+  ['Tiempo promedio de cierre de hallazgos',tcP==null?null:Math.round(tcP*10)/10,'días','≤ 7 días',v=>v<=7,v=>v<=15,`${Hc.length} cerrados`],
+  ['Hallazgos críticos abiertos',critAb,'','0',v=>v===0,v=>v<=1,`${H.filter(hAb).length} abiertos en total`],
+  ['Retrabajo sobre horas de producción',hh?Math.round(1000*ret/hh)/10:null,'%','≤ 5 %',v=>v<=5,v=>v<=8,`${nf(ret,1)} HH de retrabajo`],
+  ['Obs. del cliente ya registradas antes de la visita',pc(ob.filter(isReg).length,ob.length),'%','≥ '+AP_META+' %',v=>v>=AP_META,v=>v>=50,`${ob.filter(isReg).length} de ${ob.length}`],
+  ['Obs. del cliente cerradas o corregidas',pc(ob.filter(isCer).length,ob.length),'%','100 %',v=>v>=100,v=>v>=85,`${ob.filter(isCer).length} de ${ob.length}`]];
+ const sem=m=>m[1]==null?['—','#94a3b8','Sin datos']:m[3]==='referencia'?['○','#64748b','Referencia']:m[4](m[1])?['●','#16a34a','Cumple']:m[5](m[1])?['●','#d97706','Atención']:['●','#dc2626','No cumple'];
+ const cum=M.filter(m=>m[1]!=null&&m[3]!=='referencia'),ok=cum.filter(m=>m[4](m[1]));
+ // tendencia mensual
+ const ms=[...new Set([...L.map(l=>(l.fecha||hDate(l.creado)).slice(0,7)),...H.map(h=>h.fecha.slice(0,7)),...R.map(r=>r.fecha.slice(0,7)),...V.map(v=>v.fecha.slice(0,7))])].filter(Boolean).sort();
+ const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const ml=m=>MS[+m.slice(5,7)-1]+' '+m.slice(2,4);
+ const T=ms.map(m=>{const ld=Ld.filter(l=>(l.fecha||hDate(l.creado)).startsWith(m)),rm=R.filter(r=>r.fecha.startsWith(m)),om=ob.filter(o=>o.v.fecha.startsWith(m)),hp=sum(rm.filter(isProd));return{m,hh:hp,lib:ld.length,apr:pc(ld.filter(l=>l.estado==='Liberada').length,ld.length),hal:H.filter(h=>h.fecha.startsWith(m)).length,ret:hp?Math.round(1000*sum(rm.filter(r=>r.clase==='retrabajo'))/hp)/10:null,obs:om.length,reg:pc(om.filter(isReg).length,om.length)}});
+ const spark=(key,col,u)=>{const vals=T.map(t=>t[key]);const mx=Math.max(1,...vals.filter(v=>v!=null));const w=T.length?Math.min(70,560/T.length):70;
+  return `<svg viewBox="0 0 ${Math.max(1,T.length)*w} 90" width="100%" height="90" preserveAspectRatio="none">${T.map((t,i)=>{const v=t[key];if(v==null)return '';const h=70*v/mx;return `<rect x="${i*w+w*.18}" y="${76-h}" width="${w*.64}" height="${Math.max(1,h)}" rx="3" fill="${col}"/><text x="${i*w+w/2}" y="${Math.max(10,72-h)}" text-anchor="middle" font-size="10" fill="#111">${nf(v,v<10&&v%1?1:0)}</text><text x="${i*w+w/2}" y="88" text-anchor="middle" font-size="9" fill="#555">${ml(t.m)}</text>`}).join('')}</svg>`};
+ const etapas=[...new Set(Ld.map(l=>l.etapa).concat(H.map(h=>h.etapa)).filter(Boolean))].sort((a,b)=>{const o=typeof ETAPAS!=='undefined'?ETAPAS:VV_ET;return o.indexOf(a)-o.indexOf(b)});
+ const Lec=[];Lec.push(`Se cumplen <b>${ok.length} de ${cum.length}</b> indicadores con meta en el periodo.`);
+ cum.filter(m=>!m[4](m[1])).forEach(m=>Lec.push(`<b>${m[0]}</b>: ${nf(m[1],1)}${m[2]==='%'?' %':' '+m[2]} frente a la meta ${m[3]}.`));
+ const wE=etapas.map(e=>({e,r:Ld.filter(l=>l.etapa===e&&l.estado==='Rechazada').length,h:H.filter(h=>h.etapa===e).length})).sort((a,b)=>(b.r+b.h)-(a.r+a.h))[0];if(wE&&(wE.r+wE.h))Lec.push(`La etapa con más rechazos y hallazgos es <b>${esc(wE.e)}</b> (${wE.r} rechazos, ${wE.h} hallazgos).`);
+ if(T.length>=2){const a=T[T.length-2],b=T[T.length-1];if(a.apr!=null&&b.apr!=null)Lec.push(`Liberaciones aprobadas: ${a.apr} % en ${ml(a.m)} → ${b.apr} % en ${ml(b.m)}.`)}
+ const html=apRepHead('Informe de métricas de calidad','Indicadores del periodo frente a sus metas',[['Alcance',esc(AP.v==='uno'?'Proyecto '+AP.p:(AP.vps.length?'Proyectos '+AP.vps.join(', '):AP_SCN[AP.sc]))],['Periodo',apPer()],['Generado',apD(today())+' · '+esc(U.name)]])
+ +`<div class="kp k4"><div class="${cum.length&&ok.length/cum.length>=.8?'q2':'q3'}"><b>${ok.length}/${cum.length}</b><span>indicadores cumplen la meta</span></div><div><b>${P.length}</b><span>proyectos</span></div><div><b>${nf(hh,0)}</b><span>HH de producción</span></div><div class="q1"><b>${V.length}</b><span>visitas del cliente</span></div></div>
+ <h2>1. Indicadores frente a la meta</h2><table class="tb mt"><thead><tr><th>Indicador</th><th class="r">Resultado</th><th>Meta</th><th>Estado</th><th>De dónde sale</th></tr></thead><tbody>${M.map(m=>{const s=sem(m);return `<tr><td><b>${m[0]}</b></td><td class="r big">${m[1]==null?'—':nf(m[1],m[1]%1?1:0)+(m[2]?(m[2]==='%'?' %':' '+m[2]):'')}</td><td>${m[3]}</td><td><b style="color:${s[1]}">${s[0]} ${s[2]}</b></td><td class="nt">${m[6]}</td></tr>`}).join('')}</tbody></table>
+ <h2>2. Lectura</h2><ul class="lec">${Lec.map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${T.length?`<h2>3. Tendencia por mes</h2><div class="sp3"><div><h3>% liberaciones aprobadas</h3>${spark('apr','#16a34a')}</div><div><h3>Hallazgos internos abiertos</h3>${spark('hal','#f97316')}</div><div><h3>% retrabajo</h3>${spark('ret','#d97706')}</div><div><h3>Liberaciones decididas</h3>${spark('lib','#0ea5e9')}</div><div><h3>Obs. del cliente</h3>${spark('obs','#7c3aed')}</div><div><h3>% obs. ya registradas</h3>${spark('reg','#0284c7')}</div></div>
+ <table class="tb"><thead><tr><th>Mes</th><th class="r">HH producción</th><th class="r">Liberaciones</th><th class="r">% aprobadas</th><th class="r">Hallazgos</th><th class="r">% retrabajo</th><th class="r">Obs. cliente</th><th class="r">% ya registradas</th></tr></thead><tbody>${T.map(t=>`<tr><td>${ml(t.m)}</td><td class="r">${nf(t.hh,0)}</td><td class="r">${t.lib}</td><td class="r">${t.apr==null?'—':t.apr+' %'}</td><td class="r">${t.hal}</td><td class="r">${t.ret==null?'—':nf(t.ret,1)+' %'}</td><td class="r">${t.obs}</td><td class="r">${t.reg==null?'—':t.reg+' %'}</td></tr>`).join('')}</tbody></table>`:''}
+ <h2>4. Por etapa</h2><table class="tb"><thead><tr><th>Etapa</th><th class="r">Liberaciones</th><th class="r">Rechazadas</th><th class="r">% aprobadas</th><th class="r">Tiempo de decisión</th><th class="r">Hallazgos</th>${AP_SEVK.map(s=>`<th class="r">${AP_SEV[s][0]}</th>`).join('')}<th class="r">HH retrabajo</th></tr></thead><tbody>${etapas.map(e=>{const le=Ld.filter(l=>l.etapa===e),de=le.filter(l=>l.decEn&&l.creado).map(l=>(new Date(l.decEn)-new Date(l.creado))/36e5),he=H.filter(h=>h.etapa===e);return `<tr><td><b>${esc(e)}</b></td><td class="r">${le.length}</td><td class="r">${le.filter(l=>l.estado==='Rechazada').length}</td><td class="r">${le.length?pc(le.filter(l=>l.estado==='Liberada').length,le.length)+' %':'—'}</td><td class="r">${de.length?nf(de.reduce((a,b)=>a+b,0)/de.length,1)+' h':'—'}</td><td class="r">${he.length}</td>${AP_SEVK.map(s=>`<td class="r">${he.filter(h=>h.crit===s).length||''}</td>`).join('')}<td class="r">${nf(sum(R.filter(r=>r.clase==='retrabajo'&&r.macro===e)),1)}</td></tr>`}).join('')||'<tr><td colspan="11">Sin liberaciones ni hallazgos en el periodo</td></tr>'}</tbody></table>
+ ${P.length>1?`<h2>5. Por proyecto</h2><table class="tb"><thead><tr><th>Proyecto</th><th class="r">HH</th><th class="r">% retrabajo</th><th class="r">Liberaciones</th><th class="r">% aprobadas</th><th class="r">Hallazgos</th><th class="r">Críticos abiertos</th><th class="r">Obs. cliente</th><th class="r">% ya registradas</th></tr></thead><tbody>${P.map(p=>{const rp=R.filter(r=>r.proy===p.num),hp=sum(rp.filter(isProd)),lp=Ld.filter(l=>l.proy===p.num),hl=H.filter(h=>h.proy===p.num),op=ob.filter(o=>o.v.proyecto===p.num);return `<tr><td><b>${esc(p.num)}</b> · ${nf(p.cap,0)} gal</td><td class="r">${nf(hp,0)}</td><td class="r">${hp?nf(100*sum(rp.filter(r=>r.clase==='retrabajo'))/hp,1)+' %':'—'}</td><td class="r">${lp.length}</td><td class="r">${lp.length?pc(lp.filter(l=>l.estado==='Liberada').length,lp.length)+' %':'—'}</td><td class="r">${hl.length}</td><td class="r">${hl.filter(h=>hAb(h)&&h.crit==='C').length}</td><td class="r">${op.length}</td><td class="r">${op.length?pc(op.filter(isReg).length,op.length)+' %':'—'}</td></tr>`}).join('')}</tbody></table>`:''}
+ <p class="nt" style="margin-top:10px">Cómo se calcula: aprobadas a la primera = liberaciones aprobadas ÷ liberaciones decididas · tiempo de decisión = de la solicitud de Producción a la decisión de Calidad · retrabajo = HH de retrabajo ÷ HH de producción · ya registradas = observaciones del cliente marcadas «ya registrada (igual o mismo tipo)» ÷ observaciones. Las metas son propuestas y se pueden ajustar.</p>`+apRepFirm();
+ apPrintHtml(html,'apr')}
+Object.assign(A,{apInfAv:()=>apInfAvance(),apInfMet:()=>apInfMetricas()});
 
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
