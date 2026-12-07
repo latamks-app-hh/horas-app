@@ -497,6 +497,10 @@ a.btn{text-decoration:none}
 .ap-st .h{font-size:11px;color:var(--tx2)}
 .ap-st .bdg{display:flex;justify-content:center;gap:3px;margin-top:4px;flex-wrap:wrap}.ap-st .bdg i{width:8px;height:8px;border-radius:50%}.ap-st .bdg i.q{border-radius:2px}
 .ap-det{margin-top:12px;background:var(--card2);border:1px solid var(--bd2);border-radius:12px;padding:12px 14px}
+.ap-r4{display:flex;align-items:center;gap:16px}.ap-r4 .rl{display:flex;flex-direction:column;gap:9px;max-width:230px}.ap-r4 .ri{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--tx2)}.ap-r4 .ri i{width:11px;height:11px;border-radius:4px;margin-top:3px;flex:none}.ap-r4 .ri b{font-size:15px;color:var(--tx)}.ap-r4 .ri small{display:block;color:var(--tx3);font-size:11px;line-height:1.3}
+.ap-cg{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--bd);border-radius:12px;margin-bottom:6px;background:var(--card2);border-left:3px solid var(--c,#64748b);font-size:13.5px}.ap-cg[data-act]{cursor:pointer}.ap-cg[data-act]:hover{border-color:var(--c)}.ap-cg .pl{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--c);border:1px solid var(--c);margin-top:1px;white-space:nowrap}
+.ap-cv .ttl{font-size:12.5px;color:var(--tx2);margin:2px 0 4px}.ap-cv .ttl b{color:var(--tx)}
+@media(max-width:820px){.ap-r4{flex-wrap:wrap}}
 .ap-fig{width:100%;overflow:hidden}.ap-fig svg{display:block}
 .ap-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--tx3);margin-top:8px}.ap-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.ap-leg i.dm{transform:rotate(45deg);border-radius:1px}
 .ap-hm{display:grid;gap:4px}
@@ -1518,7 +1522,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.9.0';
+const APP_VER='5.10.0';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -4873,24 +4877,25 @@ function apUno(p){const k=apCalc(p);const A=apAnalisis(p,k);
  const ent=k.fin?apChip(esc(p.estado),'ok'):k.atraso?apChip('Entrega vencida hace '+k.atraso+' d','er'):k.restan!=null?apChip('Faltan '+k.restan+' d para la entrega',k.restan<=7?'wa':'ok'):'';
  const gate=!k.H.length?apChip('Sin hallazgos internos','nn'):(k.critAb||k.mayAb)?apChip('✕ Quality Gate: '+(k.critAb+k.mayAb)+' crítico/mayor abierto','er'):k.sinCAb?apChip('Quality Gate: '+k.sinCAb+' abierto'+(k.sinCAb>1?'s':'')+' sin clasificar','wa'):k.gate?apChip('✓ Quality Gate: apto para visita final','ok'):apChip('✕ Quality Gate: '+(k.critAb+k.mayAb)+' crítico/mayor abierto','er');
  const pctReg=k.obs.length?Math.round(100*k.reg/k.obs.length):null;
- const hero=`<section class="card ap-hero"><div><div class="mut3" style="font-size:12px">Proyecto</div><div class="ap-num">${esc(p.num)}</div></div><div><div style="font-size:17px;font-weight:700">${esc(p.ref||('Tanque '+nf(p.cap,0)+' gal'))}</div><div class="ap-meta"><span>Cliente <b>${esc(p.cliente||'—')}</b></span><span>Capacidad <b>${nf(p.cap,0)} gal${p.comp?' · '+esc(p.comp)+'C':''}</b></span><span>Inicio <b>${apD(p.inicio)}</b></span><span>Entrega <b>${apD(p.entrega)}</b></span><span>Técnicos <b>${k.tecs}</b></span></div><div class="ap-chips">${ent}${gate}</div></div><div>${apRing(k.av)}</div></section>`;
+ const hero=`<section class="card ap-hero"><div><div class="mut3" style="font-size:12px">Proyecto</div><div class="ap-num">${esc(p.num)}</div></div><div><div style="font-size:17px;font-weight:700">${esc(p.ref||('Tanque '+nf(p.cap,0)+' gal'))}</div><div class="ap-meta"><span>Cliente <b>${esc(p.cliente||'—')}</b></span><span>Capacidad <b>${nf(p.cap,0)} gal${p.comp?' · '+esc(p.comp)+'C':''}</b></span><span>Inicio <b>${apD(p.inicio)}</b></span><span>Entrega <b>${apD(p.entrega)}</b></span><span>Técnicos <b>${k.tecs}</b></span></div><div class="ap-chips">${ent}${gate}</div></div><div class="ap-r4">${apRing4(k,p)}</div></section>`;
  const tiles=`<div class="ap-tiles"><div class="ap-t t1"><div class="l">Horas hombre</div><div class="v">${nf(k.hh,0)}<em>HH</em></div><p>${k.tecs} técnicos registraron horas</p></div>
  <div class="ap-t t2"><div class="l">Liberaciones</div><div class="v">${k.lib}<em>/ ${k.L.length}</em></div><p>${k.rech?k.rech+' rechazada'+(k.rech>1?'s':''):'Ninguna rechazada'}</p></div>
  <div class="ap-t t3"><div class="l">Hallazgos internos</div><div class="v">${k.hAbL.length}<em>abiertos</em></div><p>${k.H.length-k.hAbL.length} cerrados · ${k.critAb} crítico${k.critAb===1?'':'s'} abierto${k.critAb===1?'':'s'}</p></div>
  <div class="ap-t t4"><div class="l">Observaciones cliente</div><div class="v">${k.obs.length}</div><p>${pctReg==null?'Sin visitas registradas':pctReg+' % ya estaban registradas'}</p></div>
  <div class="ap-t t5"><div class="l">Retrabajo</div><div class="v">${nf(k.ret,1)}<em>HH</em></div><p>${k.hh?nf(100*k.ret/k.hh,1)+' % de las horas':'—'}</p></div></div>`;
  const route=`<div class="ap-route" style="--n:${k.rows.length}"><div class="ap-line" style="--p:${100*k.rows.filter(r=>r.st==='term').length/k.rows.length}%"></div>${k.rows.map((r,i)=>`<div class="ap-st ${r.st} ${AP.et===r.e?'sel':''}" data-act="apEt" data-e="${esc(r.e)}" style="--c:${AP_STC[r.st]}" data-apt="<b>${esc(r.e)}</b><br>Avance ${Math.round((r.st==='term'?1:r.pct||0)*100)} % · ${nf(r.real,1)} HH${r.exp?' de '+nf(r.exp,0)+' esperadas':''}<br>${r.L.length} liberaciones · ${r.H.length} hallazgos"><div class="dot">${i+1}</div><div class="n">${esc(apSh(r.e))}</div><div class="h">${nf(r.real,0)} HH</div><div class="bdg">${r.L.map(l=>`<i class="q" style="background:${l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#94a3b8'}"></i>`).join('')}${r.H.map(h=>`<i style="background:${h.crit?AP_SEV[h.crit][1]:'#64748b'}"></i>`).join('')}</div></div>`).join('')}</div><div id="apEtDet">${apEtDet(p,k)}</div>`;
- const tl=`<div class="ap-fig"><svg id="apTl"></svg></div><div class="ap-leg"><span><i class="dm" style="background:#22c55e"></i>Liberada</span><span><i class="dm" style="background:#ef4444"></i>Rechazada</span><span><i style="background:#94a3b8;border-radius:50%"></i>Hallazgo interno (color = criticidad; la línea llega a su cierre)</span><span>▲ Visita del cliente</span><span style="color:#22c55e">★ Conformidad del cliente (por ejemplo, prueba neumática)</span></div>`;
+ const tl=`<div class="ap-cv" id="apCv"></div><div class="ap-leg"><span><i style="background:#22d3ee"></i>Horas acumuladas</span><span><i style="background:#94a3b8"></i>Plan</span><span><i class="dm" style="background:#22c55e"></i>Liberación aprobada</span><span><i class="dm" style="background:#ef4444"></i>Rechazada</span><span>▲ Visita del cliente</span><span><i style="background:#94a3b8;border-radius:50%"></i>Hallazgo</span><span style="color:#22d3ee">★ Prueba</span></div>`;
  const heatI=[...k.H.map(h=>({et:h.etapa,sev:h.crit})),...k.obs.map(o=>({et:AP_ZE[o.zona]||'Soldadura',sev:o.criticidad}))];
  const W=apCanW();
  const hTab=k.H.length?`<div class="tw"><table class="t"><thead><tr><th>Hallazgo</th><th>Etapa</th><th>Criticidad</th><th>Zona del tanque</th><th>Estado</th><th class="r">Días</th></tr></thead><tbody>${k.H.map(h=>`<tr><td><b>${esc(h.codigo)}</b><div class="mut" style="font-size:12.5px">${esc(h.desc)}</div></td><td>${esc(h.etapa||'—')}</td>
  <td>${W?`<select class="sel sm" data-apc="${esc(h.codigo)}" data-k="criticidad"><option value="">Sin clasificar</option>${AP_SEVK.map(s=>`<option value="${s}" ${h.crit===s?'selected':''}>${AP_SEV[s][0]}</option>`).join('')}</select>`:(h.crit?apChip(AP_SEV[h.crit][0],'k'+h.crit):apChip('Sin clasificar','nn'))}</td>
  <td>${W?`<select class="sel sm" data-apc="${esc(h.codigo)}" data-k="zona"><option value="">—</option>${AP_ZONAS.map(z=>`<option ${h.zona===z?'selected':''}>${esc(z)}</option>`).join('')}</select>`:esc(h.zona||'—')}</td>
  <td>${badge(esc(h.estado),hAb(h)?'wa':'ok')}</td><td class="r">${apDD(h.fecha,h.cerr||today())}</td></tr>`).join('')}</tbody></table></div>`:empty('Este proyecto no tiene hallazgos internos.');
- return `${hero}${tiles}
+ const cgc=card('¿Cuadra todo?','Revisión automática entre avance, liberaciones y calidad. Toca un aviso para ver la etapa.',apCongHtml(p,k));
+ return `${hero}${tiles}<div class="g12"><div class="c12">${cgc}</div></div>
  <div class="g12"><div class="c5">${card('Análisis inteligente','Lo que la app ve en este proyecto, de lo más urgente a lo bueno',apLec(A))}</div>
  <div class="c7">${card('Ruta de etapas','Verde: terminada o liberada · ámbar: en curso · gris: pendiente. Toca una etapa para ver su detalle.',route)}</div></div>
- <div class="g12"><div class="c12">${card('Línea de tiempo del proyecto','Horas por día, liberaciones, hallazgos internos y visitas del cliente. Pasa el cursor sobre cada marca.',tl)}</div></div>
+ <div class="g12"><div class="c12">${card('Línea de vida del proyecto','Curva de horas contra el plan y carriles por etapa. Pasa el cursor sobre cada día o marca.',tl)}</div></div>
  <div class="g12"><div class="c6">${card('Hallazgos por etapa y criticidad','Internos y del cliente juntos. Las observaciones del cliente se ubican en la etapa según su zona.',apHeat(heatI))}</div>
  <div class="c6">${card('Lo que vio el cliente frente a nuestro registro','Cada cuadro es una observación del cliente',apCliBlock(k),{acts:btn('Visitas','go','data-p="visitas"','sm ghost')})}</div></div>
  <div class="g12"><div class="c12">${card('Hallazgos del proyecto',W?'Asigna criticidad y zona: se guarda al cambiarla':'Criticidad y zona según la matriz',hTab)}</div></div>`}
@@ -4899,6 +4904,91 @@ function apEtDet(p,k){const e=AP.et;if(!e)return '';const r=k.rows.find(x=>x.e==
  return `<div class="ap-det"><b>${esc(e)}</b> <span class="mut3">· ${nf(r.real,1)} HH reales${r.exp?' de '+nf(r.exp,0)+' esperadas':''}</span>
  ${L.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Liberación</th><th>Resultado</th><th>Inspector</th></tr></thead><tbody>${L.map(l=>`<tr class="clk" data-act="ldet" data-c="${esc(l.codigo)}"><td>${apD(l.fecha||l.creado)}</td><td>${esc(l.desc)}${l.obs?`<div class="mut3" style="font-size:12px">${esc(l.obs)}</div>`:''}</td><td>${badge(esc(l.estado),l.estado==='Liberada'?'ok':l.estado==='Rechazada'?'er':'n')}</td><td>${esc(l.decPor||l.asigNom||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut3" style="margin:8px 0 0">Sin liberaciones en esta etapa.</p>'}
  ${r.H.length?`<div class="tw"><table class="t"><thead><tr><th>Hallazgo</th><th>Criticidad</th><th>Estado</th></tr></thead><tbody>${r.H.map(h=>`<tr class="clk" data-act="hdet" data-c="${esc(h.codigo)}"><td><b>${esc(h.codigo)}</b> ${esc(h.desc)}</td><td>${h.crit?apChip(AP_SEV[h.crit][0],'k'+h.crit):apChip('Sin clasificar','nn')}</td><td>${esc(h.estado)}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`}
+
+
+/* ===== v5.10.0 · Expediente: 4 aros, congruencia y curva ===== */
+const AP_R4=[['#22d3ee','#818cf8',104],['#4ade80','#22c55e',84],['#fbbf24','#f97316',64],['#c4b5fd','#8b5cf6',44]];
+function apObsEt(k,e){return k.obs.filter(o=>(AP_ZE[o.zona]||'Soldadura')===e&&o.estado!=='Cerrada'&&o.estado!=='Corregida')}
+function apCong(p,k){const I=[],rows=k.rows.filter(r=>VV_ET.includes(r.e)),expT=rows.reduce((s,r)=>s+r.exp,0);
+ const lib=r=>r.ok||r.cerr||k.fin;
+ if(!k.fin&&!expT)I.push({s:'in',e:null,t:'Este proyecto no tiene horas esperadas cargadas: no se puede medir el avance contra el plan.'});
+ rows.forEach((r,i)=>{const sig=rows.slice(i+1).some(x=>x.real>0);const tr=r.chk&&r.chk.tot||0,dn=r.chk&&r.chk.done||0;
+  if(!k.fin&&!lib(r)&&r.real>0&&sig)I.push({s:'wa',e:r.e,t:`«${r.e}» ya avanzó (${nf(r.real,0)} HH) y la etapa siguiente ya tiene horas, pero no está liberada.`});
+  if(!k.fin&&!lib(r)&&tr>0&&dn>=tr&&r.real>0)I.push({s:'wa',e:r.e,t:`«${r.e}» tiene todas sus actividades cerradas (${dn} de ${tr}) pero no está liberada.`});
+  if(!k.fin&&lib(r)&&tr>0&&dn<tr)I.push({s:'wa',e:r.e,t:`«${r.e}» está liberada pero tiene ${tr-dn} de ${tr} actividades sin cerrar.`});
+  const oa=apObsEt(k,r.e).length,ha=r.H.filter(hAb).length;
+  if(lib(r)&&!k.fin&&oa)I.push({s:'er',e:r.e,t:`«${r.e}» está liberada pero tiene ${oa} observación${oa>1?'es':''} del cliente abierta${oa>1?'s':''}.`});
+  if(lib(r)&&!k.fin&&ha)I.push({s:'er',e:r.e,t:`«${r.e}» está liberada pero tiene ${ha} hallazgo${ha>1?'s':''} abierto${ha>1?'s':''}.`});
+  if(r.exp&&r.real>1.15*r.exp)I.push({s:'wa',e:r.e,t:`«${r.e}» lleva ${Math.round(r.real/r.exp*100)}% de las horas esperadas (${nf(r.real,0)} de ${nf(r.exp,0)}).`});
+  if(r.ok&&r.exp&&r.real<.6*r.exp)I.push({s:'in',e:r.e,t:`«${r.e}» está liberada con solo ${Math.round(r.real/r.exp*100)}% de las horas esperadas (${nf(r.real,0)} de ${nf(r.exp,0)}). Confirma que el alcance fue menor.`})});
+ k.L.filter(l=>l.estado==='Rechazada').forEach(l=>I.push({s:'in',e:l.etapa,t:`${l.codigo} (${l.etapa}) se rechazó${l.obs?': '+String(l.obs).slice(0,80):''}. Confirma que quedó corregido.`}));
+ const o={er:0,wa:1,in:2};I.sort((x,y)=>o[x.s]-o[y.s]);return I}
+function apRing4(k,p){const rows=k.rows.filter(r=>VV_ET.includes(r.e));const nE=rows.length,nEL=rows.filter(r=>r.ok||r.cerr||k.fin).length;
+ const ac=rows.reduce((s,r)=>s+(r.chk&&r.chk.tot||0),0),ad=rows.reduce((s,r)=>s+(r.chk&&r.chk.done||0),0);
+ const CG=apCong(p,k),bad=CG.filter(x=>x.s!=='in').length;
+ const V=[{n:'Avance',v:Math.min(k.fin?1:.99,k.av/100),t:'Actividades cerradas, ponderadas por horas esperadas'+(ac?' · '+ad+' de '+ac+' actividades':'')},
+  {n:'Liberación de etapas',v:nEL/nE,t:nEL+' de '+nE+' etapas liberadas'},
+  {n:'Liberación de actividades',v:k.L.length?k.lib/k.L.length:null,t:k.L.length?k.lib+' aprobadas de '+k.L.length+' solicitadas'+(k.rech?' · '+k.rech+' rechazada'+(k.rech>1?'s':''):''):'Sin liberaciones solicitadas'},
+  {n:'Evidencia',v:null,t:'Formatos firmados: aún no existen en la app'}];
+ let s='<svg width="240" height="240" viewBox="0 0 250 250" class="ap-ring">';
+ AP_R4.forEach((c,i)=>{const r=c[2],ci=2*Math.PI*r,v=V[i].v==null?0:V[i].v;
+  s+=`<defs><linearGradient id="ar4${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><circle cx="125" cy="125" r="${r}" fill="none" stroke="var(--bd2)" stroke-width="15"/>${v>0?`<circle cx="125" cy="125" r="${r}" fill="none" stroke="url(#ar4${i})" stroke-width="15" stroke-linecap="round" stroke-dasharray="${(ci*v).toFixed(1)} ${ci.toFixed(1)}" transform="rotate(-90 125 125)" data-apt="<b>${esc(V[i].n)}</b><br>${esc(V[i].t)}" style="filter:drop-shadow(0 0 5px ${c[0]}66)"/>`:''}`});
+ s+=`<text x="125" y="123" text-anchor="middle" fill="${bad?'#fbbf24':'#4ade80'}" font-size="34" font-weight="800">${bad||'✓'}</text><text x="125" y="142" text-anchor="middle" fill="var(--tx2)" font-size="11">${bad?(bad===1?'no cuadra':'no cuadran'):'todo cuadra'}</text></svg>`;
+ return s+`<div class="rl">${V.map((x,i)=>`<div class="ri"><i style="background:linear-gradient(135deg,${AP_R4[i][0]},${AP_R4[i][1]})"></i><div><b>${x.v==null?'—':Math.round(x.v*100)+'%'}</b> ${x.n}<small>${esc(x.t)}</small></div></div>`).join('')}</div>`}
+function apCongHtml(p,k){const I=apCong(p,k);const col={er:'#ef4444',wa:'#f59e0b',in:'#64748b'},lb={er:'No cuadra',wa:'Revisar',in:'Nota'};
+ const f=i=>`<div class="ap-cg" style="--c:${col[i.s]}" ${i.e?`data-act="apEt" data-e="${esc(i.e)}"`:''}><span class="pl">${lb[i.s]}</span><div>${esc(i.t)}</div></div>`;
+ const m=I.filter(i=>i.s!=='in'),n=I.filter(i=>i.s==='in');
+ if(!I.length)return `<div class="ap-note" style="color:var(--ok)">✓ Todo cuadra: avance, liberaciones y calidad van de la mano.</div>`;
+ return (m.length?m.map(f).join(''):`<div class="ap-note" style="color:var(--ok)">✓ Nada que no cuadre entre avance, liberaciones y calidad.</div>`)+(n.length?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--tx2);font-size:13px">${n.length} nota${n.length>1?'s':''} informativa${n.length>1?'s':''} (no cuentan como error)</summary><div style="margin-top:8px">${n.map(f).join('')}</div></details>`:'')}
+
+const AP_ETC={'Corte láser':'#22d3ee','Soldador automático':'#a78bfa','Plegado':'#f472b6','Rolado':'#fb923c','Armado':'#34d399','Soldadura':'#facc15','Pruebas':'#38bdf8','Limpieza mecánica':'#94a3b8','Lavado jabonoso y químico':'#60a5fa'};
+function apCurva(p){const box=$('#apCv');if(!box)return;const k=apCalc(p);const W=Math.max(640,box.clientWidth||1000),L=150,Rr=56;
+ const R=live().filter(r=>r.proy===p.num&&isProd(r));const dayE={};R.forEach(r=>{const o=dayE[r.fecha]||(dayE[r.fecha]={});o[r.macro]=(o[r.macro]||0)+(+r.horas||0)});
+ const evF=l=>String(l.fecha||hDate(l.creado)||'').slice(0,10);
+ const ds=[p.inicio,...Object.keys(dayE),...k.L.map(evF),...k.V.map(v=>v.fecha),...k.H.map(h=>h.fecha)].filter(Boolean).map(x=>String(x).slice(0,10)).sort();
+ if(!ds.length){box.innerHTML='<div class="ap-note">Aún no hay horas ni eventos para dibujar.</div>';return}
+ const dd=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);let d0=ds[0],d1=ds[ds.length-1];const ent=p.entrega?String(p.entrega).slice(0,10):'';const ini=p.inicio?String(p.inicio).slice(0,10):'';
+ if(ent&&ent>d1)d1=ent;if(!k.fin&&today()>d1)d1=today();
+ const n=dd(d0,d1)+1,bw=(W-L-Rr)/n,X=d=>L+dd(d0,d)*bw+bw/2;
+ const days=[];for(let i=0;i<n;i++)days.push(new Date(new Date(d0+'T12:00:00').getTime()+i*864e5).toISOString().slice(0,10));
+ let acc=0;const cum=days.map(d=>{const h=Object.values(dayE[d]||{}).reduce((a,b)=>a+b,0);acc+=h;return{d,h,c:acc}});
+ const ex=p.exp||{total:0,et:{}};const expT=k.rows.reduce((s,r)=>s+r.exp,0)||ex.total||0;
+ const H1=250,T1=26,B1=34,ch=H1-T1-B1,ymax=Math.max(acc,expT)*1.08||10,Y=v=>T1+ch-ch*v/ymax;const lim=k.fin?d1:(today()<d1?today():d1);
+ let s=`<svg width="100%" viewBox="0 0 ${W} ${H1}" id="apCvS"><defs><linearGradient id="apar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient><linearGradient id="apln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>`;
+ for(let q=0;q<=4;q++){const v=ymax*q/4,y=Y(v);s+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${L-8}" y="${y+4}" text-anchor="end" fill="var(--tx3)" font-size="10">${nf(v,0)} HH</text>`}
+ for(let i=0;i<n;i+=Math.max(1,Math.round(n/9)))s+=`<text x="${X(days[i])}" y="${H1-12}" text-anchor="middle" fill="var(--tx3)" font-size="10">${apD(days[i])}</text>`;
+ if(expT&&ini&&ent){s+=`<line x1="${X(ini)}" y1="${Y(0)}" x2="${X(ent)}" y2="${Y(expT)}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${X(ent)+6}" y="${Y(expT)+4}" fill="#94a3b8" font-size="11">Plan ${nf(expT,0)} HH</text>`}
+ const up=cum.filter(x=>x.d<=lim);if(!up.length){box.innerHTML='';return}
+ let path='M'+X(up[0].d)+' '+Y(0);up.forEach(x=>path+=' L'+X(x.d)+' '+Y(x.c));const last=up[up.length-1];
+ s+=`<path d="${path} L${X(last.d)} ${Y(0)}Z" fill="url(#apar)"/><path d="${path}" fill="none" stroke="url(#apln)" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(last.d)}" cy="${Y(last.c)}" r="5" fill="#fff" stroke="#22d3ee" stroke-width="3"/><text x="${X(last.d)+10}" y="${Y(last.c)-8}" fill="var(--tx)" font-size="12" font-weight="700">${nf(last.c,0)} HH</text>`;
+ if(ent){const x=X(ent);s+=`<line x1="${x}" x2="${x}" y1="${T1}" y2="${T1+ch}" stroke="#ef4444" stroke-dasharray="4 4"/><text x="${x}" y="${T1-8}" text-anchor="middle" fill="#fca5a5" font-size="10">Entrega ${apD(ent)}</text>`}
+ if(!k.fin){const x=X(today());s+=`<line x1="${x}" x2="${x}" y1="${T1}" y2="${T1+ch}" stroke="#38bdf8" stroke-dasharray="2 4"/><text x="${x+5}" y="${T1+4}" fill="#7dd3fc" font-size="10">Hoy</text>`}
+ const cy=d=>{const c=cum.find(x=>x.d===d);return Y(c?c.c:0)};
+ k.L.forEach(l=>{const f=evF(l);if(!f||f<d0||f>d1)return;const c=l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#f59e0b';s+=`<rect x="${X(f)-5}" y="${cy(f)-5}" width="10" height="10" transform="rotate(45 ${X(f)} ${cy(f)})" fill="${c}" stroke="var(--card)" stroke-width="1.5" data-apt="<b>${esc(l.codigo)}</b> · ${esc(l.etapa)}<br>${esc(l.estado)} · ${apD(f)}${l.estado==='Rechazada'&&l.obs?'<br>'+esc(l.obs):''}"/>`});
+ k.V.forEach(v=>{const f=String(v.fecha).slice(0,10),x=X(f),y=T1+ch-6,no=k.O.filter(o=>o.visita_id===v.id&&o.tipo!=='Conformidad').length;s+=`<path d="M${x} ${y-9} L${x+8} ${y+5} L${x-8} ${y+5}Z" fill="${no?'#f59e0b':'#22c55e'}" stroke="var(--card)" stroke-width="1.5" data-apt="<b>Visita del cliente</b> · ${apD(f)}<br>${esc(v.resultado||'')} · ${no} observaciones"/>`});
+ k.H.forEach(h=>{const f=String(h.fecha).slice(0,10);if(f<d0||f>d1)return;s+=`<circle cx="${X(f)}" cy="${cy(f)-14}" r="6" fill="${h.crit?AP_SEV[h.crit][1]:'#94a3b8'}" stroke="var(--card)" stroke-width="1.5" data-apt="<b>${esc(h.codigo)}</b> · ${esc(h.etapa||'')}<br>${esc(h.desc||'')}"/>`});
+ R.filter(r=>r.macro==='Pruebas').forEach(r=>{s+=`<text x="${X(r.fecha)}" y="${cy(r.fecha)-12}" text-anchor="middle" fill="#22d3ee" font-size="15" data-apt="<b>Prueba</b> · ${esc(r.actividad||r.act||'')}<br>${apD(r.fecha)} · ${esc(r.tec||'')} · ${nf(+r.horas||0,1)} HH">★</text>`});
+ s+=`<line id="apXh" x1="0" x2="0" y1="${T1}" y2="${T1+ch}" stroke="var(--tx)" stroke-opacity=".35" style="display:none"/><rect id="apXo" x="${L}" y="${T1}" width="${W-L-Rr}" height="${ch}" fill="transparent"/></svg>`;
+ const rows=k.rows.filter(r=>VV_ET.includes(r.e)),lh=26,H2=rows.length*lh+22;let g=`<svg width="100%" viewBox="0 0 ${W} ${H2}">`;
+ rows.forEach((r,i)=>{const y=i*lh+4,col=AP_ETC[r.e]||'#94a3b8',lb=r.ok||r.cerr||k.fin;
+  const ds2=Object.keys(dayE).filter(d=>dayE[d][r.e]).sort();
+  g+=`<text x="${L-10}" y="${y+16}" text-anchor="end" fill="var(--tx2)" font-size="11.5">${esc(r.e.length>24?r.e.slice(0,23)+'…':r.e)}</text><rect x="${L}" y="${y+3}" width="${W-L-Rr}" height="${lh-8}" rx="6" fill="var(--hov)"/>`;
+  if(ds2.length){const a1=ds2[0],a2=ds2[ds2.length-1],mx=Math.max(...Object.values(dayE).map(o=>o[r.e]||0),1);
+   g+=`<rect x="${X(a1)-bw/2}" y="${y+3}" width="${(dd(a1,a2)+1)*bw}" height="${lh-8}" rx="6" fill="${col}" opacity=".12"/>`;
+   ds2.forEach(d=>{const h=dayE[d][r.e];g+=`<rect x="${X(d)-bw/2+.5}" y="${y+3}" width="${Math.max(2,bw-1)}" height="${lh-8}" rx="3" fill="${col}" opacity="${(.3+.7*Math.min(1,h/mx)).toFixed(2)}" data-apt="<b>${esc(r.e)}</b> · ${apD(d)}<br>${nf(h,1)} HH"/>`});
+   {const rt=X(a2)+bw/2+7>W-Rr-72;g+=`<text x="${rt?X(a1)-bw/2-7:X(a2)+bw/2+7}" ${rt?'text-anchor="end"':''} y="${y+16}" fill="${lb?'#4ade80':'var(--tx3)'}" font-size="12" font-weight="700">${lb?'✓ liberada':'sin liberar'}</text>`}}
+  else g+=`<text x="${L+8}" y="${y+16}" fill="var(--tx3)" font-size="11">sin horas</text>`;
+  r.L.forEach(l=>{const f=evF(l);if(!f)return;const c=l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#f59e0b';g+=`<rect x="${X(f)-4.5}" y="${y+8}" width="9" height="9" transform="rotate(45 ${X(f)} ${y+12.5})" fill="${c}" stroke="var(--card)" stroke-width="1.5" data-apt="<b>${esc(l.codigo)}</b><br>${esc(l.desc||'')}<br>${esc(l.estado)} · ${apD(f)}"/>`})});
+ if(!k.fin){const x=X(today());g+=`<line x1="${x}" x2="${x}" y1="0" y2="${H2-18}" stroke="#38bdf8" stroke-dasharray="2 4"/>`}
+ if(ent){const x=X(ent);g+=`<line x1="${x}" x2="${x}" y1="0" y2="${H2-18}" stroke="#ef4444" stroke-dasharray="4 4"/>`}
+ g+='</svg>';
+ box.innerHTML=`<div class="ttl"><b>Curva de avance:</b> horas acumuladas contra el plan. Pasa el cursor sobre cualquier día.</div>${s}<div class="ttl" style="margin-top:14px"><b>Carriles por etapa:</b> cuándo se trabajó en cada una, qué tan fuerte y si quedó liberada</div>${g}`;
+ const svg=$('#apCvS'),xo=$('#apXo'),xh=$('#apXh');
+ xo.addEventListener('mousemove',ev=>{const r=svg.getBoundingClientRect(),sc=W/r.width,x=(ev.clientX-r.left)*sc;const i=Math.max(0,Math.min(n-1,Math.round((x-L-bw/2)/bw)));const c=cum[i];xh.style.display='block';xh.setAttribute('x1',X(c.d));xh.setAttribute('x2',X(c.d));
+  const e1=[...k.L.filter(l=>evF(l)===c.d).map(l=>'◆ '+l.codigo+' · '+l.estado),...k.V.filter(v=>String(v.fecha).slice(0,10)===c.d).map(v=>'▲ Visita: '+(v.resultado||'')),...k.H.filter(h=>String(h.fecha).slice(0,10)===c.d).map(h=>'● '+h.codigo)];
+  const pl=expT&&ini&&ent?' · plan '+nf(Math.max(0,Math.min(expT,expT*dd(ini,c.d)/Math.max(1,dd(ini,ent)))),0)+' HH':'';
+  xo.setAttribute('data-apt',`<b>${apD(c.d)}</b><br>Acumulado: <b>${nf(c.c,0)} HH</b>${pl}<br>Ese día: ${nf(c.h,1)} HH${Object.entries(dayE[c.d]||{}).map(q=>`<br><span style="color:${AP_ETC[q[0]]||'#94a3b8'}">■</span> ${esc(q[0])}: ${nf(q[1],1)}`).join('')}${e1.length?'<br>'+e1.map(esc).join('<br>'):''}`)});
+ xo.addEventListener('mouseleave',()=>{xh.style.display='none';xo.removeAttribute('data-apt')})}
 
 const AP_NS='http://www.w3.org/2000/svg';
 function apSvgEl(svg){return (t,a,par)=>{const e=document.createElementNS(AP_NS,t);for(const x in a)e.setAttribute(x,a[x]);(par||svg).appendChild(e);return e}}
@@ -4970,7 +5060,7 @@ function pAnalisis(){
  ${AP.v==='uno'?`<select class="sel" id="apSel" aria-label="Proyecto">${P.map(x=>`<option value="${esc(x.num)}" ${x.num===AP.p?'selected':''}>${esc(x.num)} · ${nf(x.cap,0)} gal · ${esc(x.estado)}</option>`).join('')}</select>`:apMs(apScopeP().slice().reverse())}
  ${apFechas('Periodo desde')}<div class="sp" style="flex:1"></div>${btn(icon('down',16)+' Excel','apXls','','ghost')}${btn(icon('print',16)+' Informe de avance','apInfAv','data-tip="Avance, etapas, liberaciones, hallazgos, cliente y línea de tiempo de cada proyecto"')}${btn(icon('print',16)+' Informe de métricas','apInfMet','data-tip="Indicadores frente a la meta, tendencia por mes, por etapa y por proyecto, en el periodo elegido"')}${btn(icon('print',16)+' Informe del cliente','apInf','','ghost')}</div>`;
  return `<div class="ap">${bar}${apBanner()}${AP.v==='uno'?(p?apUno(p):empty('No hay proyectos en «'+AP_SCN[AP.sc]+'».')):apTodos()}</div>`}
-function apMount(){if(!$('.ap'))return;if(AP.v==='uno'){const p=S.proyectos.find(x=>x.num===AP.p);if(p)apTimeline(p)}else apGantt()}
+function apMount(){if(!$('.ap'))return;if(AP.v==='uno'){const p=S.proyectos.find(x=>x.num===AP.p);if(p)apCurva(p)}else apGantt()}
 
 /* ---------- Excel ---------- */
 function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP();
