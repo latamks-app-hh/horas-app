@@ -703,9 +703,9 @@ const actName=id=>(ACT.find(a=>a[0]==id)||[0,'—'])[1];
 const TIPOS=['Fabricación normal','Retrabajo','Cambio de alcance solicitado por cliente','Actividad no planificada','Espera / tiempo improductivo','Inspección / liberación'];
 const TIPO_CL={'Fabricación normal':'normal','Retrabajo':'retrabajo','Cambio de alcance solicitado por cliente':'alcance','Actividad no planificada':'noplan','Espera / tiempo improductivo':'improd','Inspección / liberación':'insp','Apoyo a producción':'apoyo'};
 const APOYO_OA='Apoyo a otra área';
-const OTROS=[['Orden y aseo','apoyo'],['Charla / Capacitación','capac'],['Espera en almacén por material / equipo / herramienta / EPP','improd'],['Espera por liberación de calidad','improd'],['Daño de equipo o herramienta / Falla mecánica','improd'],['Falla eléctrica','improd'],['Espera por instrucción del supervisor','improd'],['Soporte a mantenimiento','mant'],['Horas de mantenimiento','mant'],['Incidente laboral','improd'],['Montaje de línea','montaje']];
+const OTROS=[['Taller','apoyo'],['Charla / Capacitación','capac'],['Espera en almacén por material / equipo / herramienta / EPP','improd'],['Espera por liberación de calidad','improd'],['Daño de equipo o herramienta / Falla mecánica','improd'],['Falla eléctrica','improd'],['Espera por instrucción del supervisor','improd'],['Soporte a mantenimiento','mant'],['Horas de mantenimiento','mant'],['Incidente laboral','improd'],['Montaje de línea','montaje']];
 /* Nombres antiguos: ya no se ofrecen, pero los registros históricos que los usan se siguen clasificando bien */
-const OTROS_OLD=[['Apoyo a otra área','apoyo'],['Apoyo a producción','apoyo'],['Actividad adicional','apoyo'],['Capacitación','capac'],['Charla','capac'],['Seminario','capac'],['Espera por material','improd'],['Espera por instrucción','improd'],['Espera por herramienta/equipo','improd'],['Clima','improd'],['Falla mecánica','improd'],['Accidente laboral','improd'],['Mantenimiento','mant'],['Otra','capac']];
+const OTROS_OLD=[['Orden y aseo','apoyo'],['Apoyo a otra área','apoyo'],['Apoyo a producción','apoyo'],['Actividad adicional','apoyo'],['Capacitación','capac'],['Charla','capac'],['Seminario','capac'],['Espera por material','improd'],['Espera por instrucción','improd'],['Espera por herramienta/equipo','improd'],['Clima','improd'],['Falla mecánica','improd'],['Accidente laboral','improd'],['Mantenimiento','mant'],['Otra','capac']];
 const OTROS_LEG=[...OTROS,...OTROS_OLD];
 /* v4.9: las listas de «Otro tiempo» y de líneas en montaje viven en la nube y las edita Gerencia/Auditoría (Ajustes → Otro tiempo y líneas en montaje) */
 const OTROS_CAT=OTROS.map((o,i)=>({nombre:o[0],clase:o[1],orden:i+1,activa:true}));
@@ -890,12 +890,12 @@ function genDemo(){
   const extra=(p,o)=>{if(!opt.calm&&rng()<p&&rem>3){R.push(o);rem-=o.horas}};
   extra(.06,{kind:'otro',cat:'Charla / Capacitación',horas:1});
   extra(.12,{kind:'otro',cat:'Espera en almacén por material / equipo / herramienta / EPP',horas:pick([.5,1,1.5])});
-  extra(.05,{kind:'otro',cat:'Orden y aseo',horas:1});
+  extra(.05,{kind:'otro',cat:'Taller',horas:1});
   extra(.05,{kind:'otro',cat:'Daño de equipo o herramienta / Falla mecánica',horas:1});
   extra(.03,{kind:'aus',cat:'Permiso laboral',horas:2});
   const pools=(POOL[tec.codigo]||[]).filter(p=>off>=p[3]&&off<=p[4]);
   if(rem>0){
-   if(!pools.length)R.push({kind:'otro',cat:'Orden y aseo',horas:rem});
+   if(!pools.length)R.push({kind:'otro',cat:'Taller',horas:rem});
    else{
     const picks=pools.length>2?[...pools].sort(()=>rng()-.5).slice(0,2):pools;const ws=picks.reduce((a,p)=>a+p[5],0);let left=rem;
     picks.forEach((p,i)=>{const h=i===picks.length-1?left:Math.min(left,Math.round(rem*p[5]/ws*2)/2);left=r2(left-h);if(h>0)R.push({kind:'proy',proy:p[0],macro:p[1],actId:pick(p[2]),horas:h,tipo:TIPOS[0]})});
@@ -1522,7 +1522,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.10.0';
+const APP_VER='5.10.1';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
