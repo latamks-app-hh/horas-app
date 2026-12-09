@@ -703,6 +703,8 @@ const actName=id=>(ACT.find(a=>a[0]==id)||[0,'—'])[1];
 const TIPOS=['Fabricación normal','Retrabajo','Cambio de alcance solicitado por cliente','Actividad no planificada','Espera / tiempo improductivo','Inspección / liberación'];
 const TIPO_CL={'Fabricación normal':'normal','Retrabajo':'retrabajo','Cambio de alcance solicitado por cliente':'alcance','Actividad no planificada':'noplan','Espera / tiempo improductivo':'improd','Inspección / liberación':'insp','Apoyo a producción':'apoyo'};
 const APOYO_OA='Apoyo a otra área';
+/* v5.10.3: categorías de «Otro tiempo» que ya no se ofrecen se muestran como históricas en los informes */
+const catH=(c,k)=>(k==='otro'&&c&&!OTROS.some(o=>o[0]===c))?c+' (histórico, ya no se usa)':c;
 const OTROS=[['Taller','apoyo'],['Charla / Capacitación','capac'],['Espera en almacén por material / equipo / herramienta / EPP','improd'],['Espera por liberación de calidad','improd'],['Daño de equipo o herramienta / Falla mecánica','improd'],['Falla eléctrica','improd'],['Espera por instrucción del supervisor','improd'],['Soporte a mantenimiento','mant'],['Horas de mantenimiento','mant'],['Incidente laboral','improd'],['Montaje de línea','montaje']];
 /* Nombres antiguos: ya no se ofrecen, pero los registros históricos que los usan se siguen clasificando bien */
 const OTROS_OLD=[['Orden y aseo','apoyo'],['Apoyo a otra área','apoyo'],['Apoyo a producción','apoyo'],['Actividad adicional','apoyo'],['Capacitación','capac'],['Charla','capac'],['Seminario','capac'],['Espera por material','improd'],['Espera por instrucción','improd'],['Espera por herramienta/equipo','improd'],['Clima','improd'],['Falla mecánica','improd'],['Accidente laboral','improd'],['Mantenimiento','mant'],['Otra','capac']];
@@ -1522,7 +1524,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.10.1';
+const APP_VER='5.10.3';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -1949,13 +1951,13 @@ function fcReg(k){
  if(KV[k])return true;const p=k.split(':'),tp=p[1],v=p.slice(2).join(':');let c;
  if(tp==='pp')c={pick:r=>r.kind==='proy'&&r.proy===v,title:'Proyecto '+v,tipo:r=>r.macro||'Sin etapa',tipoT:'Por etapa'};
  else if(tp==='all')c={pick:r=>true,title:'Horas registradas (todas)',tipo:r=>r.kind==='proy'?'En proyectos':r.kind==='otro'?'Otro tiempo':'Ausencia',tipoT:'Por tipo de registro'};
- else if(tp==='fu')c={pick:r=>r.kind!=='proy',title:'HH fuera de proyectos',tipo:r=>(r.kind==='aus'?'Ausencia · ':'Otro tiempo · ')+(r.cat||r.causa||'Sin categoría'),tipoT:'Por categoría'};
+ else if(tp==='fu')c={pick:r=>r.kind!=='proy',title:'HH fuera de proyectos',tipo:r=>(r.kind==='aus'?'Ausencia · ':'Otro tiempo · ')+(catH(r.cat,r.kind)||r.causa||'Sin categoría'),tipoT:'Por categoría'};
  else if(tp==='mant')c={pick:r=>r.kind==='otro'&&r.clase==='mant',title:'Mantenimiento',tipo:r=>r.cat||'Mantenimiento',tipoT:'Por categoría'};
  else if(tp==='gen')c={pick:r=>r.kind!=='proy'&&['Otra','Otro','Ausencia'].includes(r.cat),title:'Registros con motivo genérico',tipo:r=>r.cat,tipoT:'Por categoría'};
- else if(tp==='per')c={pick:r=>r.kind!=='proy'&&r.nombre===v,title:'Fuera de proyectos · '+v,tipo:r=>r.cat||'Sin categoría',tipoT:'Por categoría'};
+ else if(tp==='per')c={pick:r=>r.kind!=='proy'&&r.nombre===v,title:'Fuera de proyectos · '+v,tipo:r=>catH(r.cat,r.kind)||'Sin categoría',tipoT:'Por categoría'};
  else if(tp==='proy')c={pick:r=>r.kind==='proy',title:'HH en proyectos',tipo:r=>r.macro||'Sin etapa',tipoT:'Por etapa'};
- else if(tp==='cl')c={pick:r=>r.kind==='otro'&&r.clase===v,title:(CL[v]||{n:v}).n,tipo:r=>r.cat||'Sin categoría',tipoT:'Por categoría'};
- else if(tp==='otro')c=v==='*'?{pick:r=>r.kind==='otro',title:'HH de otro tiempo',tipo:r=>r.cat||'Sin categoría',tipoT:'Por categoría'}:{pick:r=>r.kind==='otro'&&r.cat===v,title:v,tipo:r=>r.cat||'Sin categoría',tipoT:'Categoría'};
+ else if(tp==='cl')c={pick:r=>r.kind==='otro'&&r.clase===v,title:(CL[v]||{n:v}).n,tipo:r=>catH(r.cat,r.kind)||'Sin categoría',tipoT:'Por categoría'};
+ else if(tp==='otro')c=v==='*'?{pick:r=>r.kind==='otro',title:'HH de otro tiempo',tipo:r=>catH(r.cat,r.kind)||'Sin categoría',tipoT:'Por categoría'}:{pick:r=>r.kind==='otro'&&r.cat===v,title:v,tipo:r=>r.cat||'Sin categoría',tipoT:'Categoría'};
  else if(tp==='aus')c=v==='*'?{pick:r=>r.kind==='aus',title:'HH de ausencia',tipo:r=>r.cat||r.causa||'Sin motivo',tipoT:'Por motivo'}:{pick:r=>r.kind==='aus'&&(r.cat||r.causa)===v,title:'Ausencia · '+v,tipo:r=>r.cat||r.causa||'Sin motivo',tipoT:'Motivo'};
  else return false;
  KVC[k]={key:k,col:FC_COL[tp==='cl'?'otro':tp]||(tp==='all'?'#38BDF8':'#14B8A6'),noPct:true,extra:[['Por área','',r=>r.area||'Sin área']],cols:fcCols,ctl:(tp==='proy'||tp==='all')?null:fcCtl(tp==='aus'?'aus':'otro'),...c};
@@ -4923,7 +4925,7 @@ function apCong(p,k){const I=[],rows=k.rows.filter(r=>VV_ET.includes(r.e)),expT=
   if(r.ok&&r.exp&&r.real<.6*r.exp)I.push({s:'in',e:r.e,t:`«${r.e}» está liberada con solo ${Math.round(r.real/r.exp*100)}% de las horas esperadas (${nf(r.real,0)} de ${nf(r.exp,0)}). Confirma que el alcance fue menor.`})});
  k.L.filter(l=>l.estado==='Rechazada').forEach(l=>I.push({s:'in',e:l.etapa,t:`${l.codigo} (${l.etapa}) se rechazó${l.obs?': '+String(l.obs).slice(0,80):''}. Confirma que quedó corregido.`}));
  const o={er:0,wa:1,in:2};I.sort((x,y)=>o[x.s]-o[y.s]);return I}
-function apRing4(k,p){const rows=k.rows.filter(r=>VV_ET.includes(r.e));const nE=rows.length,nEL=rows.filter(r=>r.ok||r.cerr||k.fin).length;
+function apRing4(k,p,pr){const rows=k.rows.filter(r=>VV_ET.includes(r.e));const nE=rows.length,nEL=rows.filter(r=>r.ok||r.cerr||k.fin).length;
  const ac=rows.reduce((s,r)=>s+(r.chk&&r.chk.tot||0),0),ad=rows.reduce((s,r)=>s+(r.chk&&r.chk.done||0),0);
  const CG=apCong(p,k),bad=CG.filter(x=>x.s!=='in').length;
  const V=[{n:'Avance',v:Math.min(k.fin?1:.99,k.av/100),t:'Actividades cerradas, ponderadas por horas esperadas'+(ac?' · '+ad+' de '+ac+' actividades':'')},
@@ -4932,8 +4934,10 @@ function apRing4(k,p){const rows=k.rows.filter(r=>VV_ET.includes(r.e));const nE=
   {n:'Evidencia',v:null,t:'Formatos firmados: aún no existen en la app'}];
  let s='<svg width="240" height="240" viewBox="0 0 250 250" class="ap-ring">';
  AP_R4.forEach((c,i)=>{const r=c[2],ci=2*Math.PI*r,v=V[i].v==null?0:V[i].v;
-  s+=`<defs><linearGradient id="ar4${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><circle cx="125" cy="125" r="${r}" fill="none" stroke="var(--bd2)" stroke-width="15"/>${v>0?`<circle cx="125" cy="125" r="${r}" fill="none" stroke="url(#ar4${i})" stroke-width="15" stroke-linecap="round" stroke-dasharray="${(ci*v).toFixed(1)} ${ci.toFixed(1)}" transform="rotate(-90 125 125)" data-apt="<b>${esc(V[i].n)}</b><br>${esc(V[i].t)}" style="filter:drop-shadow(0 0 5px ${c[0]}66)"/>`:''}`});
- s+=`<text x="125" y="123" text-anchor="middle" fill="${bad?'#fbbf24':'#4ade80'}" font-size="34" font-weight="800">${bad||'✓'}</text><text x="125" y="142" text-anchor="middle" fill="var(--tx2)" font-size="11">${bad?(bad===1?'no cuadra':'no cuadran'):'todo cuadra'}</text></svg>`;
+  s+=`<defs><linearGradient id="ar4${pr?'p':''}${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><circle cx="125" cy="125" r="${r}" fill="none" stroke="${pr?'#e2e8f0':'var(--bd2)'}" stroke-width="15"/>${v>0?`<circle cx="125" cy="125" r="${r}" fill="none" stroke="url(#ar4${pr?'p':''}${i})" stroke-width="15" stroke-linecap="round" stroke-dasharray="${(ci*v).toFixed(1)} ${ci.toFixed(1)}" transform="rotate(-90 125 125)" data-apt="<b>${esc(V[i].n)}</b><br>${esc(V[i].t)}" style="filter:drop-shadow(0 0 5px ${c[0]}66)"/>`:''}`});
+ s+=`<text x="125" y="123" text-anchor="middle" fill="${bad?(pr?'#d97706':'#fbbf24'):(pr?'#16a34a':'#4ade80')}" font-size="34" font-weight="800">${bad||'✓'}</text><text x="125" y="142" text-anchor="middle" fill="${pr?'#475569':'var(--tx2)'}" font-size="11">${bad?(bad===1?'no cuadra':'no cuadran'):'todo cuadra'}</text></svg>`;
+
+ if(pr)return{svg:s,V,bad};
  return s+`<div class="rl">${V.map((x,i)=>`<div class="ri"><i style="background:linear-gradient(135deg,${AP_R4[i][0]},${AP_R4[i][1]})"></i><div><b>${x.v==null?'—':Math.round(x.v*100)+'%'}</b> ${x.n}<small>${esc(x.t)}</small></div></div>`).join('')}</div>`}
 function apCongHtml(p,k){const I=apCong(p,k);const col={er:'#ef4444',wa:'#f59e0b',in:'#64748b'},lb={er:'No cuadra',wa:'Revisar',in:'Nota'};
  const f=i=>`<div class="ap-cg" style="--c:${col[i.s]}" ${i.e?`data-act="apEt" data-e="${esc(i.e)}"`:''}><span class="pl">${lb[i.s]}</span><div>${esc(i.t)}</div></div>`;
@@ -5338,11 +5342,19 @@ function apEvents(p,k){const E=[];const add=(f,t,c,x)=>{if(f)E.push({f:String(f)
  add(p.entrega,(k.fin?'Entrega':'Entrega planeada'),'#d97706');
  return E.sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0)}
 function apTlSvg(p,W){const s=document.createElementNS(AP_NS,'svg');const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;width:'+W+'px';box.appendChild(s);document.body.appendChild(box);apTimeline(p,s,W);const h=s.outerHTML;box.remove();return h}
+
+function apExpPrint(p,k){const o=apRing4(k,p,true),I=apCong(p,k),col={er:'#dc2626',wa:'#d97706',in:'#64748b'},lb={er:'No cuadra',wa:'Revisar',in:'Nota'};
+ const m=I.filter(i=>i.s!=='in'),n=I.filter(i=>i.s==='in');
+ return `<h2>Expediente del tanque · ¿cuadra todo?</h2><div style="display:flex;gap:18px;align-items:center;margin:6px 0 10px;break-inside:avoid"><div style="flex:none;width:190px">${o.svg.replace('width="240" height="240"','width="190" height="190"')}</div>
+ <div style="flex:1"><table class="tb"><tbody>${o.V.map((x,i)=>`<tr><td style="width:14px"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${AP_R4[i][0]}"></i></td><td><b>${esc(x.n)}</b></td><td class="r"><b>${x.v==null?'—':Math.round(x.v*100)+' %'}</b></td><td>${esc(x.t)}</td></tr>`).join('')}</tbody></table></div></div>
+ ${m.length?m.map(i=>`<div style="border-left:3px solid ${col[i.s]};padding:4px 9px;margin:3px 0;font-size:12px;break-inside:avoid"><b style="color:${col[i.s]}">${lb[i.s]}</b> · ${esc(i.t)}</div>`).join(''):`<div style="font-size:12px;color:#16a34a;margin:4px 0"><b>✓ Avance, liberaciones y calidad cuadran.</b></div>`}
+ ${n.length?`<div style="font-size:11.5px;color:#64748b;margin-top:4px">Notas informativas: ${n.map(i=>esc(i.t)).join(' · ')}</div>`:''}`}
 function apProjSec(p,first){const k=apCalc(p),A=apAnalisis(p,k);const g=!k.H.length?'Sin hallazgos':k.gate?'Apto para visita final':'No apto';
  const ev=apEvents(p,k);
  return `<div class="pj ${first?'':'pb'}">
  <div class="ph"><div><span>Proyecto</span><b class="pn">${esc(p.num)}</b></div><div><span>Tanque</span><b>${nf(p.cap,0)} gal${p.comp?' · '+esc(p.comp)+'C':''}</b></div><div><span>Cliente</span><b>${esc(p.cliente||'')}</b></div><div><span>Inicio / entrega</span><b>${apD(p.inicio)} → ${apD(p.entrega)}</b></div><div><span>Estado</span><b>${esc(p.estado)}${k.atraso?' · vencida '+k.atraso+' d':''}</b></div><div class="avc"><span>Avance</span><b>${k.av} %</b><i><u style="width:${k.av}%"></u></i></div><div class="${k.gate&&k.H.length?'ok':!k.H.length?'':'no'}"><span>Quality Gate</span><b>${g}</b></div></div>
  <div class="kp k6"><div><b>${nf(k.hh,0)}</b><span>HH registradas</span></div><div class="q2"><b>${k.lib}/${k.L.length}</b><span>liberaciones aprobadas</span></div><div class="${k.rech?'q3':''}"><b>${k.rech}</b><span>rechazadas</span></div><div class="${k.critAb?'q3':''}"><b>${k.hAbL.length}</b><span>hallazgos abiertos (${k.critAb} críticos)</span></div><div class="q1"><b>${k.obs.length}</b><span>obs. del cliente · ${k.obs.length?Math.round(100*k.reg/k.obs.length):0} % ya registradas</span></div><div class="q4"><b>${k.conf.length}</b><span>conformidades del cliente</span></div></div>
+ ${apExpPrint(p,k)}
  <h2>Análisis</h2>${apLecTxt(A)}
  <h2>Ruta de etapas</h2><table class="tb"><thead><tr><th>#</th><th>Etapa</th><th>Estado</th><th class="r">Avance</th><th class="r">HH reales</th><th class="r">HH esperadas</th><th>Liberaciones</th><th>Última liberación</th><th class="r">Hallazgos (abiertos)</th></tr></thead><tbody>${k.rows.map((r,i)=>{const la=r.L.filter(l=>l.estado==='Liberada').sort((a,b)=>(a.decEn||'')<(b.decEn||'')?1:-1)[0];return `<tr><td>${i+1}</td><td><b>${esc(r.e)}</b></td><td><span class="st ${r.st}">${{term:'Terminada',curso:'En curso',pend:'Pendiente'}[r.st]}</span></td><td class="r">${Math.round((r.st==='term'?1:r.pct||0)*100)} %</td><td class="r">${nf(r.real,0)}</td><td class="r">${r.exp?nf(r.exp,0):'—'}</td><td>${r.L.length?r.L.filter(l=>l.estado==='Liberada').length+' aprobadas'+(r.L.some(l=>l.estado==='Rechazada')?' · '+r.L.filter(l=>l.estado==='Rechazada').length+' rechazadas':''):'—'}</td><td>${la?apD(la.fecha||hDate(la.creado))+(la.decPor?' · '+esc(la.decPor):''):'—'}</td><td class="r">${r.H.length?r.H.length+' ('+r.H.filter(hAb).length+')':'—'}</td></tr>`}).join('')}</tbody></table>
  <div class="tlsvg"><h2>Línea de tiempo</h2>${apTlSvg(p,980)}</div>
