@@ -603,6 +603,25 @@ a.btn{text-decoration:none}
 
 #printSheet.apr .pdn{flex-wrap:wrap;justify-content:center}#printSheet.apr .pdl{min-width:175px}
 #printSheet.apr p{font-size:11px;margin:4px 0}#printSheet.apr .sp3>div,#printSheet.apr .g2>div{break-inside:avoid}
+/* v5.11.0 · visita en 3D */
+.v3g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:14px}
+.v3st{position:relative;height:min(58vh,520px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--bd);background:radial-gradient(120% 90% at 50% 15%,#1a2633 0%,#0d1218 60%,#090c10 100%);cursor:grab}
+.v3st canvas{position:absolute;inset:0;width:100%;height:100%}.v3n{position:absolute;inset:40% 10% auto;text-align:center;color:#a5b0bc}
+.v3p{border:1px solid var(--bd);border-radius:16px;padding:14px;background:var(--card2);height:min(58vh,520px);min-height:380px;overflow:auto}
+.v3k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v3k div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 11px}.v3k b{display:block;font-size:22px;line-height:1.1}.v3k span{font-size:12px;color:var(--tx2)}
+.v3z{display:grid;grid-template-columns:12px 1fr auto;gap:4px 9px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd);cursor:pointer;border-radius:8px;font-size:13.5px}.v3z:hover{background:var(--hov)}.v3z i{width:11px;height:11px;border-radius:50%}.v3z em{grid-column:2/4;font-style:normal;font-size:12px}
+.v3c2{margin-top:10px;font-size:12.5px;color:#4ade80}
+.v3cmp{display:grid;gap:10px;margin-top:10px}.v3cmp>div{border:1px solid var(--bd);border-radius:12px;padding:10px}.v3cmp>div>span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.v3i{font-size:13px;padding:6px 0;border-top:1px solid var(--bd)}.v3i:first-of-type{border-top:0}
+.v3hud{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px;font-size:13px}.v3hud input{vertical-align:middle;accent-color:var(--pri)}.v3hud .on{background:var(--pri);color:#04121a}
+@media(max-width:900px){.v3g{grid-template-columns:1fr}.v3p{height:auto}}
+#printSheet.apr .v3f{break-inside:avoid}#printSheet.apr .v3f img{width:100%;border-radius:8px;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet.apr .v3l{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10px;margin-top:5px}#printSheet.apr .v3l i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}#printSheet.apr .v3l i.rg{border:2px dashed #0891b2;background:none;width:8px;height:8px}
+#printSheet.apr img.v3s{width:100%;border-radius:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet.apr .pid.p6{grid-template-columns:repeat(6,1fr)}#printSheet.apr .sv{display:flex;gap:3px}#printSheet.apr .sv span{min-width:18px;text-align:center;border-radius:4px;color:#fff;font-weight:800;font-size:10px;padding:1px 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet.apr .tb.et td{padding:2px 5px}#printSheet.apr div.pb{height:0}
+
+#printSheet.apr .apmp{font-family:Arial,Helvetica,sans-serif;text-align:left!important;padding:0!important;color:#000;font-size:11px}#printSheet.apr .apmp table{border-collapse:collapse;width:100%;margin-bottom:8px}#printSheet.apr .apmp td,#printSheet.apr .apmp th{border:1px solid #444;padding:4px 6px;vertical-align:top}#printSheet.apr .apmp .hd .lg{width:32mm;text-align:center}#printSheet.apr .apmp .hd .lg img{max-width:28mm;max-height:16mm}#printSheet.apr .apmp .hd .ti{text-align:center}#printSheet.apr .apmp .hd .ti small{display:block;font-size:10px;letter-spacing:.1em}#printSheet.apr .apmp .hd .ti b{font-size:15px}#printSheet.apr .apmp .hd .cv{width:45mm}#printSheet.apr .apmp .hd .cv div{display:flex;justify-content:space-between;gap:6px}#printSheet.apr .apmp span{display:block;font-size:9px;text-transform:uppercase;color:#555}#printSheet.apr .apmp .ob th{background:#0B6FA4;color:#fff;font-size:10px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printSheet.apr .apmp .rs td{text-align:center}#printSheet.apr .apmp .rs b{font-size:15px}#printSheet.apr .apmp .fm td{height:22mm;vertical-align:bottom;text-align:center;font-size:10px;width:33%}#printSheet.apr .apmp .cf{margin:4px 0 8px;font-size:11px}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -1524,7 +1543,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.10.3';
+const APP_VER='5.11.0';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -4816,7 +4835,7 @@ async function apLoad(force){
 
 /* ---------- datos por proyecto ---------- */
 function apClas(code){return AP.clas.find(x=>x.codigo===code)||null}
-function apHall(p){return S.hallazgos.filter(h=>h.proy===p.num&&h.estado!=='Anulado').map(h=>{const c=apClas(h.codigo);return{...h,crit:c&&c.criticidad||'',zona:c&&c.zona||'',cerr:h.estado==='Cerrado'?(hDate(h.cierEn)||h.fecha):''}})}
+function apHall(p){return S.hallazgos.filter(h=>h.proy===p.num&&h.estado!=='Anulado').map(h=>{const c=apClas(h.codigo);return{...h,crit:c&&c.criticidad||'',zona:c&&c.zona||apZonaTxt((h.ubic||'')+' '+(h.desc||'')),zInf:!(c&&c.zona),cerr:h.estado==='Cerrado'?(hDate(h.cierEn)||h.fecha):''}})}
 function apCli(p){const V=AP.vis.filter(v=>v.proyecto===p.num&&apVisOk(v));return{V,O:AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}))}}
 function apStages(p){const c=vvCalc(p);const fin=p.estado&&p.estado!=='Activo';const H=apHall(p);
  const ets=VV_ET.slice();H.forEach(h=>{if(h.etapa&&!ets.includes(h.etapa))ets.push(h.etapa)});
@@ -4834,7 +4853,7 @@ function apCalc(p){
  const hAbL=H.filter(hAb);const critAb=hAbL.filter(h=>h.crit==='C').length,mayAb=hAbL.filter(h=>h.crit==='M').length,sinC=H.filter(h=>!h.crit).length;
  const obs=O.filter(o=>(o.tipo||'Observación')!=='Conformidad'),conf=O.filter(o=>o.tipo==='Conformidad');
  const cliAb=obs.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
- const reg=obs.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
+ const reg=obs.filter(o=>apIsReg(o)).length;
  const fin=p.estado&&p.estado!=='Activo';const atraso=!fin&&p.entrega&&p.entrega<today()?apDD(p.entrega,today()):0;const restan=!fin&&p.entrega&&p.entrega>=today()?apDD(today(),p.entrega):null;
  return{...S0,av:Math.round(S0.c.total*100),H,V,O,obs,conf,cliAb,reg,hh,ret,tecs,dia,L,lib,rech,dec:dec.length?dec.reduce((a,b)=>a+b,0)/dec.length:null,hAbL,critAb,mayAb,sinC,atraso,restan,fin,sinCAb:hAbL.filter(h=>!h.crit).length,gate:!(critAb||mayAb)&&!hAbL.some(h=>!h.crit)}}
 
@@ -4872,7 +4891,7 @@ function apHeat(items){if(!items.length)return empty('Sin hallazgos registrados 
 function apCliBlock(k){if(!k.V.length)return empty('Este proyecto no tiene visitas del cliente registradas. Regístralas en «Visitas del cliente».');
  return k.V.map(v=>{const os=k.O.filter(o=>o.visita_id===v.id);const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
   return `<div class="ap-vis"><div class="ap-vh"><b>${apD(v.fecha)} · ${esc(v.tipo||'Visita')}</b><span class="mut3">${v.avance_pct!=null?'tanque al '+v.avance_pct+' %':''}${v.resultado?' · '+esc(v.resultado):''}</span></div>
-  <div class="ap-uq">${ob.map(o=>`<i style="background:${(AP_REG[o.ya_registrada]||AP_REG.NO)[1]};box-shadow:inset 0 -4px 0 ${o.criticidad?AP_SEV[o.criticidad][1]:'#64748b'}" data-apt="${o.criticidad?AP_SEV[o.criticidad][0]:'Sin clasificar'} · ${esc(o.zona||'')}<br>${esc(o.texto)}<br>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]} · ${esc(o.estado||'Abierta')}"></i>`).join('')}${cf.map(o=>`<i class="ok" data-apt="Conformidad<br>${esc(o.texto)}">★</i>`).join('')}</div></div>`}).join('')+`<div class="ap-leg">${Object.values(AP_REG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>· franja inferior = criticidad · ★ conformidad</span></div>`}
+  <div class="ap-uq">${ob.map(o=>`<i style="background:${(AP_REG[apYR(o)]||AP_REG.NO)[1]};box-shadow:inset 0 -4px 0 ${o.criticidad?AP_SEV[o.criticidad][1]:'#64748b'}" data-apt="${o.criticidad?AP_SEV[o.criticidad][0]:'Sin clasificar'} · ${esc(o.zona||'')}<br>${esc(o.texto)}<br>${(AP_REG[apYR(o)]||AP_REG.NO)[0]} · ${esc(o.estado||'Abierta')}"></i>`).join('')}${cf.map(o=>`<i class="ok" data-apt="Conformidad<br>${esc(o.texto)}">★</i>`).join('')}</div></div>`}).join('')+`<div class="ap-leg">${Object.values(AP_REG).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span>· franja inferior = criticidad · ★ conformidad</span></div>`}
 
 /* ---------- vista de un proyecto ---------- */
 function apUno(p){const k=apCalc(p);const A=apAnalisis(p,k);
@@ -5011,7 +5030,7 @@ function apTimeline(p,svg0,W0){const svg=svg0||$('#apTl');if(!svg)return;const k
  const [l2,h2]=ly['Liberaciones'];const cnt={};k.L.forEach(l=>{const d=l.fecha||hDate(l.creado);if(!d)return;cnt[d]=(cnt[d]||0)+1;const off=((cnt[d]-1)%3-1)*8,x=X(d),yc=l2+h2/2+off,s=6;const col=l.estado==='Liberada'?'#22c55e':l.estado==='Rechazada'?'#ef4444':'#94a3b8';const e=el('path',{d:`M${x},${yc-s} L${x+s},${yc} L${x},${yc+s} L${x-s},${yc}Z`,fill:col,stroke:'var(--card)','stroke-width':1.5});e.setAttribute('data-apt',`<b>${esc(l.codigo)} · ${apD(d)}</b><br>${esc(l.etapa)}: ${esc(l.desc)}<br><b>${esc(l.estado)}</b>${l.obs?' · '+esc(l.obs):''}`)});
  const [l3,h3]=ly['Hallazgos internos'];k.H.forEach((h,i)=>{const yc=l3+8+(i%3)*11;const col=h.crit?AP_SEV[h.crit][1]:'#64748b';const fin=h.cerr||today();el('line',{x1:X(h.fecha),x2:X(fin),y1:yc,y2:yc,stroke:col,'stroke-width':3,opacity:h.cerr?.9:.5,'stroke-dasharray':h.cerr?'':'4 3'});const c=el('circle',{cx:X(h.fecha),cy:yc,r:6,fill:col,stroke:'var(--card)','stroke-width':1.5});c.setAttribute('data-apt',`<b>${esc(h.codigo)} · ${h.crit?AP_SEV[h.crit][0]:'Sin clasificar'}</b><br>${esc(h.desc)}<br>${apD(h.fecha)} → ${h.cerr?'cerrado '+apD(h.cerr):'abierto ('+apDD(h.fecha,today())+' días)'}`);if(h.cerr){const q=el('circle',{cx:X(h.cerr),cy:yc,r:4,fill:'#22c55e'});q.setAttribute('data-apt','Cerrado '+apD(h.cerr))}});
  const [l4,h4]=ly['Cliente'];k.V.forEach(v=>{const os=k.O.filter(o=>o.visita_id===v.id);const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');const x=X(v.fecha),yc=l4+h4/2;
-  if(ob.length){const w=AP_SEVK.find(s=>ob.some(o=>o.criticidad===s));const col=w?AP_SEV[w][1]:'#64748b';const e=el('path',{d:`M${x},${yc-10} L${x+10},${yc+8} L${x-10},${yc+8}Z`,fill:col,stroke:'var(--card)','stroke-width':1.5});e.setAttribute('data-apt',`<b>${esc(v.tipo||'Visita')} · ${apD(v.fecha)}</b><br>${ob.length} observaciones · ${ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length} ya registradas${ob.filter(o=>o.criticidad==='C').map(o=>'<br>● '+esc(o.texto)).join('')}`);const t=el('text',{x,y:yc+5,'text-anchor':'middle',fill:'#fff','font-size':9,'font-weight':800,'pointer-events':'none'});t.textContent=ob.length}
+  if(ob.length){const w=AP_SEVK.find(s=>ob.some(o=>o.criticidad===s));const col=w?AP_SEV[w][1]:'#64748b';const e=el('path',{d:`M${x},${yc-10} L${x+10},${yc+8} L${x-10},${yc+8}Z`,fill:col,stroke:'var(--card)','stroke-width':1.5});e.setAttribute('data-apt',`<b>${esc(v.tipo||'Visita')} · ${apD(v.fecha)}</b><br>${ob.length} observaciones · ${ob.filter(o=>apIsReg(o)).length} ya registradas${ob.filter(o=>o.criticidad==='C').map(o=>'<br>● '+esc(o.texto)).join('')}`);const t=el('text',{x,y:yc+5,'text-anchor':'middle',fill:'#fff','font-size':9,'font-weight':800,'pointer-events':'none'});t.textContent=ob.length}
   cf.forEach((o,j)=>{const s=el('text',{x:x+14+j*14,y:yc+6,'text-anchor':'middle',fill:'#22c55e','font-size':18});s.textContent='★';s.setAttribute('data-apt',`<b>${apD(v.fecha)}</b><br>${esc(o.texto)}`)})})}
 
 /* ---------- todos los proyectos ---------- */
@@ -5079,7 +5098,7 @@ function apXls(){const list=AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apS
  {name:'Hallazgos internos',cols:[{h:'Proyecto',w:10},{h:'Código',w:16},{h:'Fecha',w:12,t:'d'},{h:'Etapa',w:20},{h:'Zona',w:26},{h:'Criticidad',w:13},{h:'Descripción',w:60},{h:'Estado',w:12},{h:'Cierre',w:12,t:'d'}],
   rows:K.flatMap(({p,k})=>k.H.map(h=>[p.num,h.codigo,h.fecha,h.etapa,h.zona,sv(h.crit),h.desc,h.estado,h.cerr]))},
  {name:'Cliente',cols:[{h:'Proyecto',w:10},{h:'Fecha',w:12,t:'d'},{h:'Visita',w:30},{h:'Tipo',w:13},{h:'Observación',w:60},{h:'Zona',w:26},{h:'Criticidad',w:13},{h:'¿Ya registrada?',w:22},{h:'Estado',w:12},{h:'Hallazgo interno',w:16}],
-  rows:K.flatMap(({p,k})=>k.O.map(o=>[p.num,o.v.fecha,o.v.tipo,o.tipo||'Observación',o.texto,o.zona,o.tipo==='Conformidad'?'':sv(o.criticidad),o.tipo==='Conformidad'?'':(AP_REG[o.ya_registrada]||AP_REG.NO)[0],o.estado,o.hallazgo_codigo]))}];
+  rows:K.flatMap(({p,k})=>k.O.map(o=>[p.num,o.v.fecha,o.v.tipo,o.tipo||'Observación',o.texto,o.zona,o.tipo==='Conformidad'?'':sv(o.criticidad),o.tipo==='Conformidad'?'':(AP_REG[apYR(o)]||AP_REG.NO)[0],o.estado,o.hallazgo_codigo]))}];
  try{dlBlob((AP.v==='uno'?'analisis_proyecto_'+AP.p:'analisis_todos_los_proyectos')+'_'+today()+'.xlsx',xlsxBlob(sh))}catch(e){toast('No se pudo crear el Excel: '+e.message,'er')}}
 
 /* ---------- guardar clasificación ---------- */
@@ -5093,14 +5112,14 @@ async function apClasSave(code,k,v){
 function pVisitas(){apLoad();
  const W=apCanW();const fp=AP.vps;const Vs=AP.vis.filter(v=>apInScope(v)&&apVisOk(v));const P=[...new Set([...apScopeP().map(p=>p.num),...Vs.map(v=>v.proyecto)])].sort().reverse().map(n=>S.proyectos.find(x=>x.num===n)||{num:n,cap:0,estado:'Entregado'});
  const V=Vs.filter(v=>!fp.length||fp.includes(v.proyecto)).slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
- const ob=AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)&&o.tipo!=='Conformidad');const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
+ const ob=AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)&&o.tipo!=='Conformidad');const reg=ob.filter(o=>apIsReg(o)).length;
  const abiertas=ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida');
  const bar=`<div class="fbar ap-bar">${apSeg()}${apFechas()}${apMs(P)}<div style="flex:1"></div>${btn(icon('down',16)+' Excel','apVXls','data-tip="Todas las visitas del filtro, con sus observaciones"','ghost')}${btn(icon('print',16)+' PDF de matrices','apVPrintAll','data-tip="Una matriz por página, de las visitas del filtro"','ghost')}${btn(icon('print',16)+' Informe','apInf','','ghost')}${W?btn(icon('plus',16)+' Registrar visita','apVNew'):''}</div>`;
  const tiles=`<div class="ap-tiles k4"><div class="ap-t t4 kvc" data-act="kpiOpen" data-k="apVis" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Visitas</div><div class="v">${V.length}</div><p>${new Set(V.map(v=>v.proyecto)).size} proyectos</p></div><div class="ap-t t3 kvc" data-act="kpiOpen" data-k="apObs" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Observaciones</div><div class="v">${ob.length}</div><p>${AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length+' '+AP_SEV[s][0].toLowerCase()).join(' · ')}</p></div><div class="ap-t t1 kvc" data-act="kpiOpen" data-k="apReg" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Ya registradas</div><div class="v">${ob.length?Math.round(100*reg/ob.length):0}<em>%</em></div><p>meta ${AP_META} %</p></div><div class="ap-t t5 kvc" data-act="kpiOpen" data-k="apAbi" role="button" tabindex="0" data-tip="Clic para ver el análisis"><div class="l">Sin cerrar</div><div class="v">${abiertas.length}</div><p>observaciones del cliente</p></div></div>`;
- const list=V.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Visita</th><th>Inspector</th><th class="r">Obs.</th><th>Criticidad</th><th class="r">Ya registradas</th><th>Resultado</th><th></th></tr></thead><tbody>${V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id);const o2=os.filter(o=>o.tipo!=='Conformidad');const r=o2.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;
+ const list=V.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Visita</th><th>Inspector</th><th class="r">Obs.</th><th>Criticidad</th><th class="r">Ya registradas</th><th>Resultado</th><th></th></tr></thead><tbody>${V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id);const o2=os.filter(o=>o.tipo!=='Conformidad');const r=o2.filter(o=>apIsReg(o)).length;
   return `<tr class="clk" data-act="apVOpen" data-id="${v.id}"><td>${apD(v.fecha)}</td><td><b>${esc(v.proyecto)}</b></td><td>${esc(v.tipo||'')}${v.avance_pct!=null?`<div class="mut3" style="font-size:12px">tanque al ${v.avance_pct} %</div>`:''}</td><td>${esc(v.inspector||'')}</td><td class="r">${o2.length}${os.length>o2.length?' <span style="color:#22c55e">★'+(os.length-o2.length)+'</span>':''}</td>
-  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn(icon('print',15),'apVPrint',`data-id="${v.id}" aria-label="Imprimir matriz"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'No hay visitas en «'+(fp.length?'Proyecto '+fp.join(', '):AP_SCN[AP.sc])+'»'+(AP.d1||AP.d2?' en esas fechas':'')+'.'+(AP.sc==='act'?' Toca «Histórico» para ver las de tanques ya entregados.':''));
- return `<div class="ap">${bar}${apBanner()}${tiles}<div class="g12"><div class="c12">${card('Matriz de evaluación de inspecciones del cliente','Aquí quedan guardadas todas las visitas diligenciadas. Toca una fila para verla o editarla; 🖨 imprime su matriz. «Excel» y «PDF de matrices» descargan todas las del filtro.',list)}</div></div></div>`}
+  <td><div class="ap-sv">${AP_SEVK.map(s=>{const n=o2.filter(o=>o.criticidad===s).length;return n?`<span style="background:${AP_SEV[s][1]}">${n}</span>`:''}).join('')}</div></td><td class="r">${o2.length?Math.round(100*r/o2.length)+' %':'—'}</td><td>${v.resultado?badge(esc(v.resultado),v.resultado==='Conforme'?'ok':v.resultado==='No conforme'?'er':'wa'):''}</td><td class="r">${btn('3D','apVAn',`data-id="${v.id}" aria-label="Ver la visita sobre el tanque 3D" data-tip="Ver la visita sobre el tanque 3D"`,'sm ghost')} ${btn(icon('print',15),'apVInf',`data-id="${v.id}" aria-label="Informe de la visita" data-tip="Informe de la visita (PDF)"`,'sm ghost')}</td></tr>`}).join('')}</tbody></table></div>`:empty(AP.err==='sql'?'Falta instalar el SQL 17 en Supabase.':'No hay visitas en «'+(fp.length?'Proyecto '+fp.join(', '):AP_SCN[AP.sc])+'»'+(AP.d1||AP.d2?' en esas fechas':'')+'.'+(AP.sc==='act'?' Toca «Histórico» para ver las de tanques ya entregados.':''));
+ return `<div class="ap">${bar}${apBanner()}${tiles}<div class="g12"><div class="c12">${card('Matriz de evaluación de inspecciones del cliente','Aquí quedan guardadas todas las visitas diligenciadas. Toca una fila para verla o editarla; «3D» la muestra sobre el tanque; 🖨 saca el informe de la visita, comparado con nuestro registro. «Excel» y «PDF de matrices» descargan todas las del filtro.',list)}</div></div></div>`}
 
 let AP_ED=null;
 function apObsRow(o,i){const PJ=AP_ED&&!AP_ED.v.id?(AP_ED.v.projs||[]):[];return `<tr data-i="${i}"><td class="r mut3">${i+1}</td>${PJ.length>1?`<td><select class="sel sm" data-ap="proyecto" style="min-width:96px"><option value="">—</option>${PJ.map(n=>`<option ${o.proyecto===n?'selected':''}>${esc(n)}</option>`).join('')}</select></td>`:''}
@@ -5108,7 +5127,7 @@ function apObsRow(o,i){const PJ=AP_ED&&!AP_ED.v.id?(AP_ED.v.projs||[]):[];return
  <td><textarea class="inp" data-ap="texto" rows="2" style="min-width:220px">${esc(o.texto||'')}</textarea></td>
  <td><select class="sel sm" data-ap="zona"><option value="">—</option>${AP_ZONAS.map(z=>`<option ${o.zona===z?'selected':''}>${esc(z)}</option>`).join('')}</select></td>
  <td><select class="sel sm" data-ap="criticidad"><option value="">—</option>${AP_SEVK.map(s=>`<option value="${s}" ${o.criticidad===s?'selected':''}>${AP_SEV[s][0]}</option>`).join('')}</select></td>
- <td><select class="sel sm" data-ap="ya_registrada">${Object.entries(AP_REG).map(([k,[l]])=>`<option value="${k}" ${(o.ya_registrada||'NO')===k?'selected':''}>${l}</option>`).join('')}</select></td>
+ <td><select class="sel sm" data-ap="ya_registrada">${Object.entries(AP_REG).filter(([k])=>k!=='ZONA').map(([k,[l]])=>`<option value="${k}" ${(o.ya_registrada||'NO')===k?'selected':''}>${l}</option>`).join('')}</select></td>
  <td><input class="inp sm" data-ap="hallazgo_codigo" list="apHl" value="${esc(o.hallazgo_codigo||'')}" placeholder="LQ-…" style="width:120px"></td>
  <td><select class="sel sm" data-ap="estado">${['Abierta','Corregida','Cerrada'].map(t=>`<option ${(o.estado||'Abierta')===t?'selected':''}>${t}</option>`).join('')}</select></td>
  <td>${btn(icon('x',14),'apORm',`data-i="${i}" aria-label="Quitar fila"`,'sm ghost')}</td></tr>`}
@@ -5146,10 +5165,10 @@ async function apVSave(){apVRead();const v=AP_ED.v;
  catch(e){toast(nbMsg(e),'er')}}
 function apVDel(){const id=AP_ED&&AP_ED.v.id;if(!id)return;confirmM('Eliminar visita','Se borra la visita y todas sus observaciones. No se puede deshacer.','Eliminar',async()=>{closeModal();if(S.demo){AP.vis=AP.vis.filter(v=>v.id!==id);AP.obs=AP.obs.filter(o=>o.visita_id!==id);renderPage(true);return}try{await nbReq('DELETE','/rest/v1/visitas_cliente?id=eq.'+id,{headers:{Prefer:'return=minimal'}});toast('Visita eliminada','ok');await apLoad(true)}catch(e){toast(nbMsg(e),'er')}},1)}
 function apMatHtml(id){const v=AP.vis.find(x=>x.id===id);if(!v)return '';const p=S.proyectos.find(x=>x.num===v.proyecto)||{};const os=AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0));const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
- const reg=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;const gate=!ob.some(o=>(o.criticidad==='C'||o.criticidad==='M')&&o.estado!=='Cerrada'&&o.estado!=='Corregida');
+ const reg=ob.filter(o=>apIsReg(o)).length;const gate=!ob.some(o=>(o.criticidad==='C'||o.criticidad==='M')&&o.estado!=='Cerrada'&&o.estado!=='Corregida');
  return `<div class="apmp"><table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD</small><b>Matriz de evaluación · Inspección del cliente</b></td><td class="cv"><div><span>Proyecto</span><b>${esc(v.proyecto)}</b></div><div><span>Fecha</span><b>${apD(v.fecha)}</b></div></td></tr></table>
  <table class="dt"><tr><td><span>Cliente</span>${esc(p.cliente||'')}</td><td><span>Tanque</span>${p.cap?nf(p.cap,0)+' gal':''}</td><td><span>Tipo de visita</span>${esc(v.tipo||'')}</td><td><span>Inspector del cliente</span>${esc(v.inspector||'')}</td><td><span>Avance del tanque</span>${v.avance_pct!=null?v.avance_pct+' %':''}</td><td><span>Resultado</span>${esc(v.resultado||'')}</td></tr></table>
- <table class="ob"><thead><tr><th>#</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${ob.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${AP_SEV[o.criticidad]?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]}</td><td>${esc(o.hallazgo_codigo||'')}</td><td>${esc(o.estado||'')}</td></tr>`).join('')||'<tr><td colspan="7">Sin observaciones</td></tr>'}</tbody></table>
+ <table class="ob"><thead><tr><th>#</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${ob.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${AP_SEV[o.criticidad]?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[apYR(o)]||AP_REG.NO)[0]}</td><td>${esc(o.hallazgo_codigo||'')}</td><td>${esc(o.estado||'')}</td></tr>`).join('')||'<tr><td colspan="7">Sin observaciones</td></tr>'}</tbody></table>
  ${cf.length?`<p class="cf"><b>Conformidades:</b> ${cf.map(o=>esc(o.texto)).join(' · ')}</p>`:''}
  <table class="rs"><tr>${AP_SEVK.map(s=>`<td><span>${AP_SEV[s][0]}</span><b>${ob.filter(o=>o.criticidad===s).length}</b></td>`).join('')}<td><span>Ya registradas</span><b>${ob.length?Math.round(100*reg/ob.length):0} %</b></td><td><span>Quality Gate</span><b>${gate?'Apto':'No apto'}</b></td></tr></table>
  ${v.notas?`<p class="cf"><b>Notas:</b> ${esc(v.notas)}</p>`:''}
@@ -5160,9 +5179,9 @@ function apVPrint(id){const h=apMatHtml(id);if(h)apPrintHtml(h,'apm')}
 function apVList(){return AP.vis.filter(v=>apInScope(v)&&apVisOk(v)&&(!AP.vps.length||AP.vps.includes(v.proyecto))).slice().sort((a,b)=>a.fecha===b.fecha?(a.proyecto<b.proyecto?-1:1):a.fecha<b.fecha?-1:1)}
 function apVPrintAll(){const V=apVList();if(!V.length){toast('No hay visitas en este filtro.','wa');return}apPrintHtml(V.map(v=>apMatHtml(v.id)).join(''),'apm');toast(V.length+' matrices listas para guardar en PDF','ok')}
 function apVXls(){const V=apVList();if(!V.length){toast('No hay visitas en este filtro.','wa');return}const sv=s=>s?AP_SEV[s][0]:'';
- const O=V.flatMap(v=>AP.obs.filter(o=>o.visita_id===v.id).sort((a,b)=>(a.orden||0)-(b.orden||0)).map(o=>[v.fecha,v.proyecto,v.tipo,v.inspector,o.orden,o.tipo||'Observación',o.texto,o.zona,sv(o.criticidad),o.tipo==='Conformidad'?'':(AP_REG[o.ya_registrada]||AP_REG.NO)[0],o.hallazgo_codigo,o.estado]));
+ const O=V.flatMap(v=>AP.obs.filter(o=>o.visita_id===v.id).sort((a,b)=>(a.orden||0)-(b.orden||0)).map(o=>[v.fecha,v.proyecto,v.tipo,v.inspector,o.orden,o.tipo||'Observación',o.texto,o.zona,sv(o.criticidad),o.tipo==='Conformidad'?'':(AP_REG[apYR(o)]||AP_REG.NO)[0],o.hallazgo_codigo,o.estado]));
  const sh=[{name:'Visitas',cols:[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo de visita',w:30},{h:'Inspector del cliente',w:26},{h:'Avance del tanque (%)',w:12,t:'n'},{h:'Resultado',w:18},{h:'Observaciones',w:13,t:'n'},{h:'Críticas',w:9,t:'n'},{h:'Mayores',w:9,t:'n'},{h:'Menores',w:9,t:'n'},{h:'Estéticas',w:9,t:'n'},{h:'Conformidades',w:13,t:'n'},{h:'% ya registradas',w:14,t:'n'},{h:'Notas',w:50},{h:'Registró',w:24}],
-  rows:V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id),ob=os.filter(o=>o.tipo!=='Conformidad');const r=ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length;return[v.fecha,v.proyecto,v.tipo,v.inspector,v.avance_pct==null?'':v.avance_pct,v.resultado,ob.length,...AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length),os.length-ob.length,ob.length?Math.round(100*r/ob.length):'',v.notas,v.creado_por]})},
+  rows:V.map(v=>{const os=AP.obs.filter(o=>o.visita_id===v.id),ob=os.filter(o=>o.tipo!=='Conformidad');const r=ob.filter(o=>apIsReg(o)).length;return[v.fecha,v.proyecto,v.tipo,v.inspector,v.avance_pct==null?'':v.avance_pct,v.resultado,ob.length,...AP_SEVK.map(s=>ob.filter(o=>o.criticidad===s).length),os.length-ob.length,ob.length?Math.round(100*r/ob.length):'',v.notas,v.creado_por]})},
  {name:'Matriz (observaciones)',cols:[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo de visita',w:28},{h:'Inspector',w:24},{h:'#',w:5,t:'n'},{h:'Tipo',w:13},{h:'Observación del cliente',w:60},{h:'Zona',w:26},{h:'Criticidad',w:12},{h:'¿Ya registrada?',w:24},{h:'Hallazgo interno',w:16},{h:'Estado',w:12}],rows:O}];
  try{dlBlob('visitas_cliente_'+today()+'.xlsx',xlsxBlob(sh))}catch(e){toast('No se pudo crear el Excel: '+e.message,'er')}}
 
@@ -5206,8 +5225,8 @@ function apInforme(){
  if(!V.length){toast('No hay visitas del cliente en este filtro'+(AP.d1||AP.d2?' y estas fechas':'')+' para hacer el informe.','wa');return}
  const ids=new Set(V.map(v=>v.id));const O=AP.obs.filter(o=>ids.has(o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}));
  const ob=O.filter(o=>o.tipo!=='Conformidad'),cf=O.filter(o=>o.tipo==='Conformidad');const n=ob.length||1;
- const isReg=o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL';const isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
- const reg=ob.filter(isReg).length,des=ob.filter(o=>o.ya_registrada==='DESPUES').length,no=ob.filter(o=>!o.ya_registrada||o.ya_registrada==='NO').length;
+ const isReg=o=>apIsReg(o);const isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ const reg=ob.filter(isReg).length,des=ob.filter(o=>apYR(o)==='DESPUES').length,no=ob.filter(o=>apYR(o)==='NO').length;
  const cer=ob.filter(isCer).length,ab=ob.length-cer;const pr=x=>Math.round(100*x/n);
  const nums=[...new Set(V.map(v=>v.proyecto))].sort();
  const P=nums.map(num=>{const p=S.proyectos.find(x=>x.num===num);const k=p?apCalc(p):null;const os=ob.filter(o=>o.v.proyecto===num);return{num,p,k,os,vis:V.filter(v=>v.proyecto===num).length,cf:cf.filter(o=>o.v.proyecto===num).length}});
@@ -5224,10 +5243,10 @@ function apInforme(){
  if(cf.length)L.push(`El cliente dejó <b>${cf.length}</b> conformidad${cf.length>1?'es':''} (pruebas y validaciones aprobadas).`);
  const lT=P.reduce((a,x)=>a+(x.k?x.k.L.length:0),0),lA=P.reduce((a,x)=>a+(x.k?x.k.lib:0),0),hI=P.reduce((a,x)=>a+(x.k?x.k.H.length:0),0);
  if(lT||hI)L.push(`Control interno en estos proyectos: <b>${lA} de ${lT}</b> liberaciones de etapa aprobadas por Calidad y <b>${hI}</b> hallazgos internos registrados en la app.`);
- const sevRow=s=>{const x=ob.filter(o=>o.criticidad===s);return `<tr><td><b style="color:${AP_SEV[s][1]}">${AP_SEV[s][0]}</b></td><td class="r">${x.length}</td><td class="r">${x.filter(isReg).length}</td><td class="r">${x.filter(o=>o.ya_registrada==='DESPUES').length}</td><td class="r">${x.filter(o=>!o.ya_registrada||o.ya_registrada==='NO').length}</td><td class="r">${x.length?Math.round(100*x.filter(isReg).length/x.length)+' %':'—'}</td><td class="r">${x.filter(isCer).length}</td><td class="r">${x.length-x.filter(isCer).length}</td></tr>`};
+ const sevRow=s=>{const x=ob.filter(o=>o.criticidad===s);return `<tr><td><b style="color:${AP_SEV[s][1]}">${AP_SEV[s][0]}</b></td><td class="r">${x.length}</td><td class="r">${x.filter(isReg).length}</td><td class="r">${x.filter(o=>apYR(o)==='DESPUES').length}</td><td class="r">${x.filter(o=>apYR(o)==='NO').length}</td><td class="r">${x.length?Math.round(100*x.filter(isReg).length/x.length)+' %':'—'}</td><td class="r">${x.filter(isCer).length}</td><td class="r">${x.length-x.filter(isCer).length}</td></tr>`};
  const pend=ob.filter(o=>!isCer(o)).sort((a,b)=>AP_SEVK.indexOf(a.criticidad)-AP_SEVK.indexOf(b.criticidad));
  const noReg=ob.filter(o=>!isReg(o)&&isCer(o));
- const det=(rows)=>`<table class="tb"><thead><tr><th>Proyecto</th><th>Visita</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Estado</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.v.proyecto)}</td><td>${apD(o.v.fecha)}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${o.criticidad?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[o.ya_registrada]||AP_REG.NO)[0]}</td><td>${esc(o.estado||'')}</td></tr>`).join('')}</tbody></table>`;
+ const det=(rows)=>`<table class="tb"><thead><tr><th>Proyecto</th><th>Visita</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Estado</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.v.proyecto)}</td><td>${apD(o.v.fecha)}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${o.criticidad?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[apYR(o)]||AP_REG.NO)[0]}</td><td>${esc(o.estado||'')}</td></tr>`).join('')}</tbody></table>`;
  const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className='apr';
  ps.innerHTML=`<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>Informe de inspecciones del cliente</b><i>Comparación con el control interno de Latamks</i></td><td class="cv"><div><span>Alcance</span><b>${esc(apInfAlcance())}</b></div><div><span>Periodo</span><b>${apD(f1)} – ${apD(f2)}</b></div><div><span>Generado</span><b>${apD(today())} · ${esc(U.name)}</b></div></td></tr></table>
  <div class="kp"><div><b>${V.length}</b><span>visitas</span></div><div><b>${nums.length}</b><span>proyectos</span></div><div><b>${ob.length}</b><span>observaciones</span></div><div class="q1"><b>${pReg} %</b><span>ya registradas (meta ${AP_META} %)</span></div><div class="q2"><b>${pr(cer)} %</b><span>cerradas o corregidas</span></div><div class="q3"><b>${ob.filter(o=>o.criticidad==='C').length}</b><span>críticas</span></div><div class="q4"><b>${cf.length}</b><span>conformidades</span></div></div>
@@ -5246,7 +5265,7 @@ Object.assign(A,{apVXls:()=>apVXls(),apVPrintAll:()=>apVPrintAll(),apDx:()=>{AP.
 
 /* ---------- Tarjetas interactivas de Visitas del cliente ---------- */
 function apKD(){const V=apVList(),ids=new Set(V.map(v=>v.id));const O=AP.obs.filter(o=>ids.has(o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}));
- const ob=O.filter(o=>o.tipo!=='Conformidad'),cf=O.filter(o=>o.tipo==='Conformidad');const isReg=o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL',isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ const ob=O.filter(o=>o.tipo!=='Conformidad'),cf=O.filter(o=>o.tipo==='Conformidad');const isReg=o=>apIsReg(o),isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
  return{V,O,ob,cf,isReg,isCer,reg:ob.filter(isReg),ab:ob.filter(o=>!isCer(o))}}
 const apKSub=()=>`<p class="mut" style="margin:-6px 0 16px">Visitas del filtro actual: <b>${esc(apInfAlcance())}</b>. Cambia el filtro en la página y vuelve a abrir la tarjeta.</p>`;
 const apKBars=(items,u)=>hbars(items.map(i=>({...i,tip:i.tip||(i.k+'\n'+i.v+' '+(u||''))})));
@@ -5255,7 +5274,7 @@ function apDonut(segs,center,sub){const T=segs.reduce((a,s)=>a+s.v,0)||1,R=62,C=
  <div class="ap-dnl">${segs.map(s=>`<div><i style="background:${s.c}"></i><span>${esc(s.k)}</span><b>${s.v}</b><em>${Math.round(100*s.v/T)} %</em></div>`).join('')}</div></div>`}
 const apSevSegs=ob=>AP_SEVK.map(s=>({k:AP_SEV[s][0],v:ob.filter(o=>o.criticidad===s).length,c:AP_SEV[s][1]}));
 const apGrp=(a,f)=>{const m={};a.forEach(x=>{const k=f(x)||'Sin dato';m[k]=(m[k]||0)+1});return Object.entries(m).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v)};
-const apObsT=(rows,extra)=>kvTbl([['Fecha',o=>apD(o.v.fecha)],['Proyecto',o=>`<b>${esc(o.v.proyecto)}</b>`],['Observación',o=>esc(o.texto)],['Zona',o=>esc(o.zona||'')],['Criticidad',o=>o.criticidad?apChip(AP_SEV[o.criticidad][0],'k'+o.criticidad):''],['¿Ya registrada?',o=>(AP_REG[o.ya_registrada]||AP_REG.NO)[0]],...(extra||[]),['Estado',o=>badge(esc(o.estado||'Abierta'),o.estado==='Cerrada'||o.estado==='Corregida'?'ok':'wa')]],rows.slice(0,60),rows.length);
+const apObsT=(rows,extra)=>kvTbl([['Fecha',o=>apD(o.v.fecha)],['Proyecto',o=>`<b>${esc(o.v.proyecto)}</b>`],['Observación',o=>esc(o.texto)],['Zona',o=>esc(o.zona||'')],['Criticidad',o=>o.criticidad?apChip(AP_SEV[o.criticidad][0],'k'+o.criticidad):''],['¿Ya registrada?',o=>(AP_REG[apYR(o)]||AP_REG.NO)[0]],...(extra||[]),['Estado',o=>badge(esc(o.estado||'Abierta'),o.estado==='Cerrada'||o.estado==='Corregida'?'ok':'wa')]],rows.slice(0,60),rows.length);
 
 KV.apVis=function(){const D=apKD(),head=mh('Visitas del cliente');if(!D.V.length)return head+apKSub()+empty('No hay visitas en este filtro.');
  const pj=apGrp(D.V,v=>v.proyecto),ti=apGrp(D.V,v=>v.tipo),me=apGrp(D.V,v=>v.fecha.slice(0,7)).sort((a,b)=>a.k<b.k?-1:1);
@@ -5287,7 +5306,7 @@ KV.apObs=function(){const D=apKD(),head=mh('Observaciones del cliente');if(!D.ob
  +kvLect(L)+`<div style="margin-top:20px">${kvKh('Controles del registro','')}${C}</div><div style="margin-top:22px">${kvKh('De dónde sale: cada observación','')}${apObsT(D.ob.slice().sort((a,b)=>AP_SEVK.indexOf(a.criticidad)-AP_SEVK.indexOf(b.criticidad)))}</div>`+kvBtns('apObs')};
 
 KV.apReg=function(){const D=apKD(),head=mh('¿Ya estaban en nuestro registro?');if(!D.ob.length)return head+apKSub()+empty('No hay observaciones en este filtro.');
- const n=D.ob.length,c=k=>D.ob.filter(o=>(o.ya_registrada||'NO')===k).length,p=Math.round(100*D.reg.length/n);
+ const n=D.ob.length,c=k=>D.ob.filter(o=>apYR(o)===k).length,p=Math.round(100*D.reg.length/n);
  const bySev=AP_SEVK.map(s=>{const x=D.ob.filter(o=>o.criticidad===s);return{k:AP_SEV[s][0],v:x.length?Math.round(100*x.filter(D.isReg).length/x.length):0,n:x.length,c:AP_SEV[s][1]}}).filter(x=>x.n);
  const zs=apGrp(D.ob,o=>o.zona).map(z=>{const x=D.ob.filter(o=>(o.zona||'Sin dato')===z.k);return{k:z.k,n:x.length,v:Math.round(100*x.filter(D.isReg).length/x.length)}}).sort((a,b)=>a.v-b.v);
  const pj=apGrp(D.ob,o=>o.v.proyecto).map(z=>{const x=D.ob.filter(o=>o.v.proyecto===z.k);return{k:z.k,n:x.length,v:Math.round(100*x.filter(D.isReg).length/x.length)}});
@@ -5318,7 +5337,7 @@ KV.apAbi=function(){const D=apKD(),head=mh('Observaciones del cliente sin cerrar
  +kvLect(L)+`<div style="margin-top:20px">${kvKh('Controles','')}${C}</div><div style="margin-top:22px">${kvKh('De dónde sale: cada observación abierta','')}${apObsT(A,[['Días',o=>o.d,'r']])}</div>`+kvBtns('apAbi')};
 
 {const oc=[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo de visita',w:28},{h:'Observación del cliente',w:60},{h:'Zona',w:26},{h:'Criticidad',w:12},{h:'¿Ya registrada?',w:24},{h:'Estado',w:12}];
- const orow=o=>[o.v.fecha,o.v.proyecto,o.v.tipo,o.texto,o.zona,o.criticidad?AP_SEV[o.criticidad][0]:'',(AP_REG[o.ya_registrada]||AP_REG.NO)[0],o.estado];
+ const orow=o=>[o.v.fecha,o.v.proyecto,o.v.tipo,o.texto,o.zona,o.criticidad?AP_SEV[o.criticidad][0]:'',(AP_REG[apYR(o)]||AP_REG.NO)[0],o.estado];
  KVX.apVis=()=>{const D=apKD();return[{name:'Visitas',cols:[{h:'Fecha',w:12,t:'d'},{h:'Proyecto',w:10},{h:'Tipo',w:28},{h:'Inspector',w:24},{h:'Observaciones',w:13,t:'n'},{h:'Conformidades',w:13,t:'n'},{h:'Resultado',w:18}],rows:D.V.map(v=>[v.fecha,v.proyecto,v.tipo,v.inspector,D.ob.filter(o=>o.visita_id===v.id).length,D.cf.filter(o=>o.visita_id===v.id).length,v.resultado])}]};
  KVX.apObs=()=>[{name:'Observaciones',cols:oc,rows:apKD().ob.map(orow)}];
  KVX.apReg=()=>{const D=apKD();return[{name:'No registradas',cols:oc,rows:D.ob.filter(o=>!D.isReg(o)).map(orow)},{name:'Todas',cols:oc,rows:D.ob.map(orow)}]};
@@ -5360,7 +5379,7 @@ function apProjSec(p,first){const k=apCalc(p),A=apAnalisis(p,k);const g=!k.H.len
  <div class="tlsvg"><h2>Línea de tiempo</h2>${apTlSvg(p,980)}</div>
  <table class="tb ev"><thead><tr><th style="width:62px">Fecha</th><th style="width:34%">Evento</th><th>Detalle</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${apD(e.f)}</td><td><i style="background:${e.c}"></i>${esc(e.t)}</td><td>${e.x}</td></tr>`).join('')}</tbody></table>
  ${k.H.length?`<h2>Hallazgos internos</h2><table class="tb"><thead><tr><th>Código</th><th>Fecha</th><th>Etapa</th><th>Zona</th><th>Criticidad</th><th>Descripción</th><th>Estado</th><th class="r">Días</th></tr></thead><tbody>${k.H.map(h=>`<tr><td>${esc(h.codigo)}</td><td>${apD(h.fecha)}</td><td>${esc(h.etapa||'')}</td><td>${esc(h.zona||'')}</td><td><b style="color:${h.crit?AP_SEV[h.crit][1]:'#64748b'}">${h.crit?AP_SEV[h.crit][0]:'Sin clasificar'}</b></td><td>${esc(h.desc)}</td><td>${esc(h.estado)}</td><td class="r">${apDD(h.fecha,h.cerr||today())}</td></tr>`).join('')}</tbody></table>`:''}
- ${k.V.length?`<h2>Visitas del cliente</h2><table class="tb"><thead><tr><th>Fecha</th><th>Tipo</th><th class="r">Obs.</th><th class="r">Críticas</th><th class="r">Ya registradas</th><th class="r">Abiertas</th><th>Resultado</th></tr></thead><tbody>${k.V.map(v=>{const ob=k.obs.filter(o=>o.visita_id===v.id);return `<tr><td>${apD(v.fecha)}</td><td>${esc(v.tipo||'')}${v.avance_pct!=null?' · tanque al '+v.avance_pct+' %':''}</td><td class="r">${ob.length}</td><td class="r">${ob.filter(o=>o.criticidad==='C').length}</td><td class="r">${ob.length?Math.round(100*ob.filter(o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL').length/ob.length)+' %':'—'}</td><td class="r">${ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida').length}</td><td>${esc(v.resultado||'')}</td></tr>`}).join('')}</tbody></table>`:''}
+ ${k.V.length?`<h2>Visitas del cliente</h2><table class="tb"><thead><tr><th>Fecha</th><th>Tipo</th><th class="r">Obs.</th><th class="r">Críticas</th><th class="r">Ya registradas</th><th class="r">Abiertas</th><th>Resultado</th></tr></thead><tbody>${k.V.map(v=>{const ob=k.obs.filter(o=>o.visita_id===v.id);return `<tr><td>${apD(v.fecha)}</td><td>${esc(v.tipo||'')}${v.avance_pct!=null?' · tanque al '+v.avance_pct+' %':''}</td><td class="r">${ob.length}</td><td class="r">${ob.filter(o=>o.criticidad==='C').length}</td><td class="r">${ob.length?Math.round(100*ob.filter(o=>apIsReg(o)).length/ob.length)+' %':'—'}</td><td class="r">${ob.filter(o=>o.estado!=='Cerrada'&&o.estado!=='Corregida').length}</td><td>${esc(v.resultado||'')}</td></tr>`}).join('')}</tbody></table>`:''}
  </div>`}
 function apInfAvance(P0,alc0){const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP());if(!P.length){toast('No hay proyectos en este filtro.','wa');return}
  const C=P.map(p=>({p,k:apCalc(p)}));
@@ -5374,7 +5393,7 @@ function apInfMetricas(P0,alc0){const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>
  const H=P.flatMap(p=>apHall(p)).filter(h=>apInP(h.fecha));const Hc=H.filter(h=>h.cerr);const tc=Hc.map(h=>apDD(h.fecha,h.cerr));const tcP=tc.length?tc.reduce((a,b)=>a+b,0)/tc.length:null;
  const R=live().filter(r=>nums.has(r.proy)&&apInP(r.fecha));const hh=sum(R.filter(isProd)),ret=sum(R.filter(r=>r.clase==='retrabajo'));
  const V=AP.vis.filter(v=>nums.has(v.proyecto)&&apInP(v.fecha)),vid=new Set(V.map(v=>v.id));const ob=AP.obs.filter(o=>vid.has(o.visita_id)&&o.tipo!=='Conformidad').map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}));
- const isReg=o=>o.ya_registrada==='SI'||o.ya_registrada==='PARCIAL',isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ const isReg=o=>apIsReg(o),isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
  const pc=(a,b)=>b?Math.round(100*a/b):null;const critAb=H.filter(h=>hAb(h)&&h.crit==='C').length;
  const M=[
   ['Liberaciones aprobadas a la primera',pc(La.length,Ld.length),'%','≥ 90 %',v=>v>=90,v=>v>=75,`${La.length} de ${Ld.length} decididas`],
@@ -5584,6 +5603,407 @@ function apAvCover(C){const n=C.length,avg=apAvg(C.map(x=>x.k.av)),venc=C.filter
  <div><h2>4. Hallazgos por criticidad</h2>${hRows.length?pStack(hRows,AP_SEVK.map(s=>({k:s,n:AP_SEV[s][0],c:AP_SEV[s][1]}))):'<p class="nt">Sin hallazgos ni observaciones.</p>'}<p class="nt">Internos y del cliente juntos.</p></div></div>
  <h2>5. Resumen por proyecto</h2><table class="tb"><thead><tr><th>Proyecto</th><th>Tanque</th><th>Entrega</th><th style="width:19%">Avance (raya = tiempo)</th><th>Ritmo</th><th>Etapa actual</th><th class="r">Liberaciones</th><th class="r">Hallazgos abiertos</th><th class="r">Obs. cliente</th><th>Quality Gate</th></tr></thead><tbody>${R.map(({p,k,t,r})=>{const cur=k.rows.find(x=>x.st==='curso')||k.rows.find(x=>x.st==='pend');return `<tr><td><b>${esc(p.num)}</b></td><td>${nf(p.cap,0)} gal</td><td>${apD(p.entrega)}${k.atraso?' <b style="color:#dc2626">+'+k.atraso+' d</b>':''}</td><td><div class="pmn"><span><i style="width:${k.av}%;background:${r[1]}"></i>${t!=null?`<u style="left:${t}%"></u>`:''}</span><b>${k.av} %</b></div></td><td style="color:${r[1]};font-weight:700">${r[0]}</td><td>${cur&&!k.fin?esc(cur.e):'—'}</td><td class="r">${k.lib}/${k.L.length}</td><td class="r">${k.hAbL.length}${k.critAb?' <b style="color:#dc2626">('+k.critAb+' C)</b>':''}</td><td class="r">${k.obs.length}</td><td style="font-weight:700;color:${!k.H.length?'#64748b':k.gate?'#16a34a':'#dc2626'}">${!k.H.length?'—':k.gate?'Apto':'No apto'}</td></tr>`}).join('')}</tbody></table>
  <p class="nt">En las páginas siguientes va el detalle de cada proyecto: etapas, línea de tiempo, hallazgos y visitas del cliente.</p>`}
+
+const AP3D=(function(){
+ const MOD=()=>null,avance=()=>null,nCod=c=>String(c||'').replace(/-?NAL$/,'');
+const TK={L:10.877,a:1.525,b:0.826,n:3.6,c:1.27};
+const T3S={yaw:-0.78,pitch:0.36,dist:15.5,tx:0,ty:1.25,tz:0,t:0,interior:false,solo:false,auto:false,sel:null,hi:null};
+let T3=null;
+const tkProf=th=>{const c=Math.cos(th),s=Math.sin(th),e=2/TK.n;const b=s>=0?(TK.bt||TK.b):(TK.bb||TK.b);return[TK.a*Math.sign(c)*Math.pow(Math.abs(c),e),b*Math.sign(s)*Math.pow(Math.abs(s),e)]};
+const gx=x=>-TK.L/2+x;
+/* ---------- constructor de geometría ---------- */
+function G(){this.p=[];this.n=[]}
+G.prototype.tri=function(a,b,c,na,nb,nc){if(!na){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);na=nb=nc=n}this.p.push(...a,...b,...c);this.n.push(...na,...nb,...nc)};
+G.prototype.quad=function(a,b,c,d,na,nb,nc,nd){this.tri(a,b,c,na,nb,nc);this.tri(a,c,d,na,nc,nd)};
+G.prototype.box=function(cx,cy,cz,w,h,d){const x0=cx-w/2,x1=cx+w/2,y0=cy-h/2,y1=cy+h/2,z0=cz-d/2,z1=cz+d/2;const P=(x,y,z)=>[x,y,z];
+ this.quad(P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1));this.quad(P(x1,y0,z0),P(x0,y0,z0),P(x0,y1,z0),P(x1,y1,z0));
+ this.quad(P(x0,y1,z1),P(x1,y1,z1),P(x1,y1,z0),P(x0,y1,z0));this.quad(P(x0,y0,z0),P(x1,y0,z0),P(x1,y0,z1),P(x0,y0,z1));
+ this.quad(P(x1,y0,z1),P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1));this.quad(P(x0,y0,z0),P(x0,y0,z1),P(x0,y1,z1),P(x0,y1,z0));return this};
+/* cilindro (o anillo si ri>0) en el eje dado */
+G.prototype.cyl=function(cx,cy,cz,r,h,ax='y',seg=18,ri=0){const M_=(u,v,w)=>ax==='y'?[cx+u,cy+w,cz+v]:ax==='x'?[cx+w,cy+u,cz+v]:[cx+u,cy+v,cz+w];const N_=(u,v,w)=>ax==='y'?[u,w,v]:ax==='x'?[w,u,v]:[u,v,w];
+ for(let i=0;i<seg;i++){const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;const c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+  this.quad(M_(r*c0,r*s0,-h/2),M_(r*c1,r*s1,-h/2),M_(r*c1,r*s1,h/2),M_(r*c0,r*s0,h/2),N_(c0,s0,0),N_(c1,s1,0),N_(c1,s1,0),N_(c0,s0,0));
+  if(ri>0){this.quad(M_(ri*c0,ri*s0,h/2),M_(ri*c1,ri*s1,h/2),M_(ri*c1,ri*s1,-h/2),M_(ri*c0,ri*s0,-h/2),N_(-c0,-s0,0),N_(-c1,-s1,0),N_(-c1,-s1,0),N_(-c0,-s0,0));
+   [-1,1].forEach(sg=>this.quad(M_(ri*c0,ri*s0,sg*h/2),M_(r*c0,r*s0,sg*h/2),M_(r*c1,r*s1,sg*h/2),M_(ri*c1,ri*s1,sg*h/2),N_(0,0,sg),N_(0,0,sg),N_(0,0,sg),N_(0,0,sg)))}
+  else[-1,1].forEach(sg=>this.tri(M_(0,0,sg*h/2),M_(r*c0,r*s0,sg*h/2),M_(r*c1,r*s1,sg*h/2),N_(0,0,sg),N_(0,0,sg),N_(0,0,sg)))}return this};
+/* tubo que sigue una lista de puntos */
+G.prototype.tube=function(pts,r,seg=10){for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1];const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const L=Math.hypot(...d);const t=d.map(x=>x/L);let u=Math.abs(t[1])<.9?[0,1,0]:[1,0,0];let v=[t[1]*u[2]-t[2]*u[1],t[2]*u[0]-t[0]*u[2],t[0]*u[1]-t[1]*u[0]];const lv=Math.hypot(...v);v=v.map(x=>x/lv);u=[v[1]*t[2]-v[2]*t[1],v[2]*t[0]-v[0]*t[2],v[0]*t[1]-v[1]*t[0]];
+ for(let i=0;i<seg;i++){const q0=i/seg*Math.PI*2,q1=(i+1)/seg*Math.PI*2;const n0=[0,1,2].map(j=>Math.cos(q0)*u[j]+Math.sin(q0)*v[j]),n1=[0,1,2].map(j=>Math.cos(q1)*u[j]+Math.sin(q1)*v[j]);
+  this.quad(a.map((x,j)=>x+n0[j]*r),a.map((x,j)=>x+n1[j]*r),b.map((x,j)=>x+n1[j]*r),b.map((x,j)=>x+n0[j]*r),n0,n1,n1,n0)}}return this};
+/* lámina del cuerpo: franja del perfil entre dos ángulos, de x0 a x1 */
+G.prototype.shell=function(x0,x1,th0,th1,sc=1,seg=40){const pt=th=>{const[z,y]=tkProf(th);return[y*sc+TK.c,z*sc]};const nrm=th=>{const e=.002;const[a1,b1]=pt(th-e),[a2,b2]=pt(th+e);let ny=(b2-b1),nz=-(a2-a1);const[y,z]=pt(th);if(ny*(y-TK.c)+nz*z<0){ny=-ny;nz=-nz}const l=Math.hypot(ny,nz);return[0,ny/l,nz/l]};
+ for(let i=0;i<seg;i++){const t0=th0+(th1-th0)*i/seg,t1=th0+(th1-th0)*(i+1)/seg;const[y0,z0]=pt(t0),[y1,z1]=pt(t1);const n0=nrm(t0),n1=nrm(t1);this.quad([gx(x0),y0,z0],[gx(x1),y0,z0],[gx(x1),y1,z1],[gx(x0),y1,z1],n0,n0,n1,n1)}return this};
+/* tapa abombada en x (dir = -1 frente, +1 atrás) */
+G.prototype.cap=function(x,dir,depth,sc=1,K=8,seg=48){for(let k=0;k<K;k++){const s0=1-k/K,s1=1-(k+1)/K;for(let i=0;i<seg;i++){const t0=i/seg*Math.PI*2,t1=(i+1)/seg*Math.PI*2;const P_=(t,s)=>{const[z,y]=tkProf(t);return[gx(x)+dir*depth*(1-s*s),TK.c+y*s*sc,z*s*sc]};
+ const a=P_(t0,s0),b=P_(t1,s0),c=P_(t1,s1),d=P_(t0,s1);if(k===K-1){this.tri(a,b,c)}else this.quad(a,b,c,d)}}return this};
+/* rompeolas: lámina con el perfil del tanque y hueco central */
+G.prototype.baffle=function(x,sc=.975,hr=.27,seg=48){for(let i=0;i<seg;i++){const t0=i/seg*Math.PI*2,t1=(i+1)/seg*Math.PI*2;const O=t=>{const[z,y]=tkProf(t);return[gx(x),TK.c+y*sc,z*sc]};const I=t=>[gx(x),TK.c+Math.sin(t)*hr,Math.cos(t)*hr];const n=[1,0,0];this.quad(I(t0),O(t0),O(t1),I(t1),n,n,n,n)}return this};
+/* pieza: geometría + datos para el avance */
+function part(g,o){return Object.assign({g,ex:[0,0,0]},o)}
+/* ---------- puntos de referencia tomados de los planos ---------- */
+const TOP=TK.c+TK.b;
+const MANX=[1.85,4.30,6.50];            // manholes (TQ0001011NAL_08)
+const ESTX=i=>0.55+i*1.21;              // 9 estaciones de brazos de la base
+const BAFX=[1.09,2.22,3.34,5.13,6.24,7.36,9.45];
+const yAt=(z,up)=>{/* y del perfil del tanque para un z dado (arriba o abajo) */let lo=up?0:Math.PI,hi=up?Math.PI:2*Math.PI;let best=0,bd=9;for(let i=0;i<=200;i++){const t=lo+(hi-lo)*i/200;const[pz,py]=tkProf(t);const d=Math.abs(pz-z);if(d<bd){bd=d;best=py}}return TK.c+best};
+/* ---------- piezas por código (las que no están aquí se ubican por sección) ---------- */
+function body(dx){return dx}
+const DXB=[-1.2,0,1.2]; // separación de los tres cuerpos en la vista explosionada
+const UPPER=[-0.38,Math.PI+0.38],LOWER=[Math.PI+0.38,2*Math.PI-0.38];
+const SPEC={
+ 'CL0001040':(n)=>[[0,2,0],[2,4,0],[4,6,1],[6,8,1]].slice(0,n).map(([a,b,k],i)=>part(new G().shell(a,b,...UPPER),{nm:'Lámina cuerpo #1 · '+(k?'cuerpo intermedio':'cuerpo delantero')+' · parte '+(i%2+1),ex:[DXB[k],1.15,0],shell:1})),
+ 'CL0001041':(n)=>[[0,4,0],[4,8,1]].slice(0,n).map(([a,b,k])=>part(new G().shell(a,b,...LOWER),{nm:'Lámina cuerpo #2 (fondo) · '+(k?'cuerpo intermedio':'cuerpo delantero'),ex:[DXB[k],-0.55,0],shell:1})),
+ 'CL0001042':()=>[part(new G().shell(8,9.009,...UPPER),{nm:'Lámina cuerpo #3 · cuerpo trasero',ex:[DXB[2],1.15,0],shell:1})],
+ 'CL0001043':()=>[part(new G().shell(9.009,TK.L,...UPPER),{nm:'Lámina cuerpo #4 · cuerpo trasero',ex:[DXB[2]+.3,1.15,0],shell:1})],
+ 'CL0001044':()=>[part(new G().shell(8,TK.L,...LOWER),{nm:'Lámina cuerpo #5 (fondo) · cuerpo trasero',ex:[DXB[2],-0.55,0],shell:1})],
+ 'AN-9601700':(n)=>[part(new G().cap(0,-1,.2),{nm:'Tapa frontal',ex:[-2.6,0,0],shell:1}),part(new G().cap(TK.L,1,.2),{nm:'Tapa trasera',ex:[2.6,0,0],shell:1}),part(new G().cap(8,-1,.06,.985),{nm:'Tapa interior (entre cuerpo intermedio y trasero · ubicación aproximada)',ex:[.6,0,0]})].slice(0,n),
+ 'AN-9600600':(n)=>BAFX.slice(0,n).map((x,i)=>part(new G().baffle(x),{nm:'Rompeolas '+(i+1),ex:[x<4?DXB[0]:x<8?DXB[1]:DXB[2],0,0]})),
+ 'CL0001045':()=>[bLong(0.25,3.95,-1,'LI frontal')],'CL0001046':()=>[bLong(3.95,7.65,-1,'LI intermedia')],'CL0001047':()=>[bLong(7.65,10.55,-1,'LI posterior')],
+ 'CL0001048':()=>[bLong(0.25,3.95,1,'LD frontal')],'CL0001049':()=>[bLong(3.95,7.65,1,'LD intermedia')],'CL0001050':()=>[bLong(7.65,10.55,1,'LD posterior')],
+ 'CL0001051':(n)=>Array.from({length:n},(_,i)=>brazo(ESTX(i),1,i)),'CL0001052':(n)=>Array.from({length:n},(_,i)=>brazo(ESTX(i),-1,i)),
+ 'CL0001055':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(ESTX(i+1)),.33,0,.07,.2,.9),{nm:'Travesaño intermedio de base '+(i+1),ex:[0,-1.75,0]})),
+ 'CL0001069':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(ESTX(i+1)),.45,0,.09,.03,.89),{nm:'Sobresano central de base '+(i+1),ex:[0,-1.6,0]})),
+ 'CL0001068':(n)=>Array.from({length:n},(_,i)=>{const s=i%2?1:-1,k=Math.floor(i/2)+1;return part(new G().box(gx(ESTX(k)),.45,s*.79,.09,.03,.68),{nm:'Sobresano lateral de base '+(i+1),ex:[0,-1.6,s*.25]})}),
+ 'CL0001053':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(1.4),.43,(i?1:-1)*.34,2.33,.09,.006),{nm:'Sobresano delantero de base',ex:[0,-1.65,0]})),
+ 'CL0001054':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(1.4),.43,(i?1:-1)*.56,2.33,.09,.006),{nm:'Sobresano delantero de base',ex:[0,-1.65,0]})),
+ 'AN-6803301':(n,l)=>/PASARELA/.test(l.sec)?Array.from({length:n},(_,i)=>part(new G().box(0,TOP+.1,(i?1:-1)*.632,10.857,.2,.05),{nm:'Perfil lateral de pasarela '+(i?'LD':'LI'),ex:[0,2,0]})):Array.from({length:n},(_,i)=>part(new G().box(0,TOP+.02,(i?1:-1)*.66,10.6,.05,.09),{nm:'Perfil lateral (asiento de la pasarela) '+(i?'LD':'LI'),ex:[0,1.75,0]})),
+ 'CL0001071':()=>[part(new G().box(gx(.03),TOP+.1,0,.07,.21,1.24),{nm:'Lámina frontal de pasarela',ex:[-.3,2,0]})],
+ 'CL0001072':()=>[part(new G().box(gx(TK.L-.03),TOP+.1,0,.07,.21,1.24),{nm:'Lámina posterior de pasarela',ex:[.3,2,0]})],
+ 'CL0001079':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(MANX[i%3]+.55),TOP+.2,-.38,.39,.17,.17),{nm:'Canal de escalón (peldaño) '+(i+1),ex:[0,2.35,0]})),
+ 'CL0001080':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(MANX[Math.floor(i/3)%3]+.43+(i%3)*.08),TOP+.29,-.38,.012,.012,.17),{nm:'Escalón superior '+(i+1),ex:[0,2.45,0]})),
+ 'CL0001037':(n)=>Array.from({length:n},(_,i)=>{const x=i<3?MANX[i]:8.9;return part(new G().cyl(gx(x),TOP+.03,0,.311,.06,'y',28,.27),{nm:'Ruana de manhole '+(i+1),ex:[0,2.2,0]})}),
+ 'IA-19000300':()=>[part(new G().cyl(gx(5.4),TOP+.08,.18,.06,.16,'y',16),{nm:'Pozuelo Ø4"',ex:[0,2.3,0]})],
+ 'CL0001038':()=>[part(new G().cyl(gx(5.4),TOP+.02,.18,.186,.03,'y',22,.07),{nm:'Ruana pozuelo Ø4"',ex:[0,2.2,0]})],
+ 'TB0401002':()=>[part(new G().tube([[gx(.45),TOP+.02,-.97],[gx(.45),TOP+.2,-.97],[gx(.45),TOP+.33,-.86],[gx(.45),TOP+.38,-.72]],.057,14),{nm:'Codo 90° del tubo de recirculación',ex:[0,2.2,-.4]})],
+ 'TB0301002':(n)=>Array.from({length:n},(_,i)=>part(new G().cyl(gx(.45),i?TOP+.02:TOP+.38,i?-.97:-.7,.115,.025,i?'y':'z',22,.058),{nm:'Brida del tubo de recirculación '+(i+1),ex:[0,2.25,-.4]})),
+ 'CL0001081':()=>[part(new G().cyl(gx(.45),TOP-.01,-.97,.097,.02,'y',18,.06),{nm:'Ruana del codo Ø4"',ex:[0,2.1,-.4]})],
+ 'AN-6801401':(n)=>Array.from({length:n},(_,i)=>{const x=i<2?.25:TK.L-.25,z=(i%2?1:-1)*.6;return part(new G().tube([[gx(x),TOP+.05,z],[gx(x),TOP-.25,z*1.25]],.02,8),{nm:'Tubo de drenaje de pasarela '+(i+1),ex:[0,2.1,0]})}),
+ 'CL0001028':(n)=>Array.from({length:n},(_,i)=>{const x=i<2?.2:TK.L-.2,z=(i%2?1:-1)*.9;return part(new G().box(gx(x),yAt(z,1)+.05,z,.1,.08,.006),{nm:'Lámina de línea de vida '+(i+1),ex:[0,3,0]})}),
+ 'CL0001073':()=>[part(new G().box(gx(TK.L+.02),.95,-.7,.04,.75,.22),{nm:'Marco de rejilla posterior LI',ex:[2.3,-.2,0]})],
+ 'CL0001074':()=>[part(new G().box(gx(TK.L+.02),.95,.7,.04,.75,.22),{nm:'Marco de rejilla posterior LD',ex:[2.3,-.2,0]})],
+ 'CL0001075':()=>[part(new G().box(gx(TK.L+.02),1.34,0,.04,.05,1.39),{nm:'Marco de rejilla posterior (superior)',ex:[2.3,-.2,0]})],
+ 'CL0001105':()=>[part(new G().box(gx(TK.L+.02),.56,0,.04,.17,1.39),{nm:'Marco de rejilla inferior',ex:[2.3,-.2,0]})],
+ 'IA-19000800':()=>[part(new G().cyl(gx(5.2),TK.c-TK.b-.12,0,.09,.26,'y',18),{nm:'Armado pozuelo Ø6" (fondo)',ex:[0,-2.3,0]})],
+ 'CL0001112':(n)=>Array.from({length:n},(_,i)=>part(new G().cyl(gx(5.2),TK.c-TK.b-.02-i*.05,0,.217,.025,'y',22,.09),{nm:'Ruana pozuelo Ø6" '+(i+1),ex:[0,-2.2,0]})),
+ 'CL0001039':(n)=>Array.from({length:n},(_,i)=>{const s=i?1:-1;const g=new G();const z0=s*1.37,z1=s*1.6;for(let k=0;k<1;k++)g.quad([gx(2.4),.55,z0],[gx(6.48),.55,z0],[gx(6.48),.45,z1],[gx(2.4),.45,z1]);g.box(gx(4.44),.5,s*1.6,4.08,.1,.01);return part(g,{nm:'Ruana lateral '+(i?'LD':'LI'),ex:[0,-.3,s*1.7]})}),
+ 'AN-6801600':()=>[part(ladder(),{nm:'Escalera trasera',ex:[3.2,0,0]})],
+ 'CL0001029':(n)=>Array.from({length:n},(_,i)=>{const x=i<2?2.19:7.82,z=(i%2?1:-1)*.35;return part(new G().box(gx(x),TOP+.11,z,.22,.14,.009),{nm:'Oreja de izaje '+(i+1),ex:[0,1.5,0]})}),
+ '5695':(n)=>Array.from({length:n},(_,i)=>part(new G().cyl(gx(MANX[i%3]),TOP+.1,0,.3,.14,'y',30,.26),{nm:'Collar manhole 20" Betts '+(i+1),ex:[0,1.7,0]})),
+ '5694':(n)=>Array.from({length:n},(_,i)=>part(new G().cyl(gx(MANX[i%3]),TOP+.19,0,.33,.04,'y',30,.29),{nm:'Abrazadera manhole Betts '+(i+1),ex:[0,1.95,0]})),
+ '3207':(n)=>Array.from({length:n},(_,i)=>part(new G().cyl(gx(MANX[i%3]),TOP+.175,0,.3,.012,'y',30,.25),{nm:'Empaque manhole Betts '+(i+1),ex:[0,1.85,0]})),
+ 'OT0201004':(n)=>[-1,1].slice(0,Math.max(1,n)).map(s=>part(new G().tube([[gx(.2),TOP+.42,s*.9],[gx(TK.L-.2),TOP+.42,s*.9]],.011,8),{nm:'Guaya línea de vida '+(s<0?'LI':'LD'),ex:[0,3.1,0]})),
+ 'OT0204001':(n)=>[-1,1].slice(0,Math.max(1,n)).map(s=>part(new G().tube([[gx(.6),TOP+.42,s*.9],[gx(TK.L-.6),TOP+.42,s*.9]],.016,8),{nm:'Manguera de la línea de vida '+(s<0?'LI':'LD'),ex:[0,3.15,0]})),
+ 'OT0203023':(n)=>Array.from({length:n},(_,i)=>part(new G().box(gx(.45),TOP+.42,(i?1:-1)*.9,.23,.035,.035),{nm:'Tensor línea de vida '+(i+1),ex:[0,3.1,0]})),
+ 'OT0203003':(n)=>Array.from({length:n},(_,i)=>part(new G().cyl(gx(TK.L-.3),TOP+.42,(i?1:-1)*.9,.03,.05,'x',10,.018),{nm:'Grillete línea de vida '+(i+1),ex:[0,3.1,0]}))
+};
+const bLong=(x0,x1,s,nm)=>part(new G().box(gx((x0+x1)/2),.32,s*.45,x1-x0,.223,.07),{nm:'Lámina base '+nm,ex:[0,-1.85,s*.2]});
+function brazo(x,s,i){const g=new G();const th=s>0?[-0.95,-0.28]:[Math.PI+0.28,Math.PI+0.95];g.shell(x-.03,x+.03,th[0],th[1],1.012,14);g.shell(x-.03,x+.03,th[0],th[1],1.09,14);
+ const[z0,y0]=tkProf(th[s>0?0:1]);g.box(gx(x),TK.c+y0*1.05,z0*1.05,.06,.07,.02);return part(g,{nm:'Brazo de base '+(s>0?'LD':'LI')+' · estación '+(i+1),ex:[0,-1.7,s*.35]})}
+function ladder(){const g=new G();const x=gx(TK.L+.33);[-.22,.22].forEach(z=>{g.tube([[x,.15,z],[x,2.15,z],[x-.12,2.45,z],[x-.4,2.45,z]],.02,10)});for(let k=0;k<7;k++)g.box(x,.3+k*.29,0,.05,.025,.44);return g}
+/* ubicación de piezas sin modelo propio: alrededor de la zona de su sección */
+const SECZ={'ARMADO CUERPO':{y:TK.c,z:0,ex:[0,0,0]},'ARMADO BASE':{y:.36,z:.62,ex:[0,-1.7,0]},'ARMADO PASARELA':{y:TOP+.1,z:.55,ex:[0,2,0]},'COMPLEMENTOS PASARELA':{y:TOP+.12,z:.4,ex:[0,2.3,0]},
+ 'MONTAJE MARCO TRASERO':{y:.9,z:.6,xEnd:true,ex:[2.3,-.2,0]},'COMPLEMENTOS BASE':{y:TK.c-TK.b-.05,z:.3,ex:[0,-2.2,0]},'COMPLEMENTOS RUANAS LATERALES':{y:.6,z:1.35,ex:[0,-.3,1.4]},
+ 'ESCALERA':{y:1.4,z:.3,xEnd:true,ex:[3.2,0,0]},'COMPLEMENTOS TANQUE':{y:TOP+.1,z:.25,ex:[0,1.6,0]},'LINEA DE VIDA':{y:TOP+.42,z:.9,ex:[0,3.1,0]}};
+function genParts(l,n,li){const z=SECZ[l.sec]||{y:.2,z:1.2,ex:[0,-2.5,0]};const c=l.cod;const sm=/^FJ|^9Q|^3031|^5691|^OT0203002/.test(c)?.035:/^AC|^TB/.test(c)?.05:.1;
+ return Array.from({length:n},(_,i)=>{const s=i%2?1:-1;let x=z.xEnd?TK.L+.06+(z.ex[0]>2.5?.25:0):0.4+((li*7+i*1.37)%10);let y=z.y+((i*31+li*17)%7)*.035;let zz=s*(z.z+((i+li)%3)*.06);
+  if(z.xEnd&&l.sec==='ESCALERA'){y=.35+((i*3+li)%7)*.29;zz=s*.24}
+  const g=/^AC|^TB/.test(c)?new G().cyl(gx(x),y,zz,sm*.5,sm,'y',10):new G().box(gx(x),y,zz,sm,sm*.6,sm);return part(g,{nm:l.desc+(n>1?' · '+(i+1)+' de '+n:''),ex:z.ex.map((v,k)=>k===2?v*s:v),small:1})})}
+/* ---------- arma el modelo del proyecto a partir de su BOM ---------- */
+function tkModel(p,todo){const md0=p.modelo&&typeof MOD==='function'?MOD(p.modelo):null;if(typeof geoOf==='function'&&geoOf(md0))return geoModel(p,md0,todo);const parts=[];if(!todo)avance(p);
+ p.bom.forEach((l,li)=>{const key=l.cod.replace(/-?NAL$/,'').replace(/-?EXT-\d+$/,'');const n=Math.max(1,Math.min(/^OT02010|^OT02040/.test(l.cod)?2:24,Math.ceil(l.q-1e-9)));
+  const sp=SPEC[key]||SPEC[l.cod];let L=sp?sp(n,l):genParts(l,n,li);
+  const f=l.q?Math.min(1,(l._ent||0)/l.q):0;const ins=L.length===1?(f>=1-1e-9?1:0):Math.floor(f*L.length+1e-9);
+  L.forEach((pt,i)=>{pt.cod=l.cod;pt.sec=l.sec;pt.li=li;pt.line=l;pt.st=todo?'ok':i<ins?'ok':f>0?'par':'pend';parts.push(pt)})});
+ // modelo grande sin BOM propio todavía: se completa con las piezas del 10K en gris (pendiente) para ver el tanque entero
+ if(md0&&md0.id!=='10K'&&!todo){const m10=MOD('10K');const tiene=new Set(p.bom.map(l=>l.sec));if(m10&&m10.bom.length&&!tiene.has('ARMADO CUERPO'))m10.bom.forEach((l,li)=>{if(tiene.has(l.sec))return;const key=l.cod.replace(/-?NAL$/,'').replace(/-?EXT-\d+$/,'');const n=Math.max(1,Math.min(/^OT02010|^OT02040/.test(l.cod)?2:24,Math.ceil(l.q-1e-9)));const sp=SPEC[key]||SPEC[l.cod];const L=sp?sp(n,l):genParts(l,n,li+500);L.forEach(pt=>{pt.cod=l.cod;pt.sec=l.sec;pt.st='pend';pt.noBom=true;pt.secF=0;parts.push(pt)})})}
+ // otros modelos: el modelo del 10K se escala al largo y la sección estimados de su capacidad
+ const md=p.modelo&&typeof MOD==='function'?MOD(p.modelo):null;if(md&&md.id!=='10K'){const kx=md.L/10.877,ks=md.sc;parts.forEach(pt=>{const a=pt.g.p;for(let i=0;i<a.length;i+=3){a[i]*=kx;a[i+1]*=ks;a[i+2]*=ks}pt.ex=[pt.ex[0]*kx,pt.ex[1]*ks,pt.ex[2]*ks]})}
+ return parts}
+
+/* ---------- WebGL ---------- */
+const T3VS=`attribute vec3 p;attribute vec3 n;uniform mat4 VP;uniform vec3 off;varying vec3 vN;varying vec3 vW;void main(){vec3 w=p+off;vW=w;vN=n;gl_Position=VP*vec4(w,1.0);}`;
+const T3FS=`precision mediump float;varying vec3 vN;varying vec3 vW;uniform vec3 col;uniform float al;uniform vec3 eye;uniform float met;
+void main(){vec3 N=normalize(vN);vec3 V=normalize(eye-vW);if(dot(N,V)<0.0)N=-N;vec3 L1=normalize(vec3(0.45,0.85,0.35));vec3 L2=normalize(vec3(-0.6,0.35,-0.55));
+float d=max(dot(N,L1),0.0)*0.72+max(dot(N,L2),0.0)*0.28;float hemi=0.30+0.14*(N.y*0.5+0.5);float sp=pow(max(dot(N,normalize(L1+V)),0.0),38.0)*0.55*met+pow(max(dot(N,normalize(L2+V)),0.0),20.0)*0.18*met;
+float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.18;vec3 c=col*(hemi+d)+vec3(sp)+vec3(rim)*col;gl_FragColor=vec4(c,al);}`;
+const m4={persp(f,a,n,fa){const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]},
+ look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];let l=Math.hypot(...z);z=z.map(v=>v/l);let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]},
+ mul(a,b){const o=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o}};
+
+/* ---------------- Tanque 3D por modelo (según planos) ---------------- */
+/* Medidas en metros tomadas de los planos. x = largo desde la punta de la tapa delantera. */
+const GEO={
+ '2.2K':{plano:'TQ0001013NAL',ref:'tanque 00035',L:2.856,hd:.158,Lb:2.54,a:1.245,bt:.685,bb:.839,n:2.7,c:1.06,
+  sheets:[[0,2.0,'CL0001082','Lámina cuerpo 1 (2.000 mm)'],[2.0,2.54,'CL0001160','Lámina cuerpo 2 (540 mm)']],tapa:'AN-6500100_3K',baf:[.9,1.64],bafCod:'AN-9200100_3K',
+  man:[.53,2.01],pas:{x0:.02,x1:2.52,w:1.327,h:.215,cF:'CL0001084',cP:'CL0001083'},
+  base:{x0:.02,x1:2.52,zi:.435,arm:.541,h:.201,st:[.02,.85,1.59,2.45]},
+  orej:{x:[.89,1.63],z:.095,cods:['CL0001103','CL0001102','CL0001101']},vent:[.51,2.03],dren:true,lv:{z:.495},esc:true,ruana:true,poz:2.25,
+  uni:[[.25,'top',.2],[.2,'bot',-.3],[.9,'bot',.2],[1.5,'bot',-.2],[2.1,'bot',.25]],cam:{dist:7.6,ty:1.05},secMM:'2.490 × 1.524 mm',estim:''},
+ '800':{plano:'TQ0001015NAL',ref:'tanque 00018',L:2.25,hd:.15,Lb:1.95,a:.85,bt:.48,bb:.58,n:2.7,c:.72,
+  sheets:[[0,1.95,'','Lámina del cuerpo']],tapa:'',baf:[.96],bafCod:'',man:[1.52],pas:{x0:.02,x1:1.93,w:.98,h:.17,cF:'',cP:''},
+  base:{x0:.02,x1:1.93,zi:.425,arm:.324,h:.268,st:[.02,.92,1.90]},
+  orej:{x:[.4,1.34],z:.335,cods:['CL0001029','CL0001030','CL0001031']},vent:[],dren:false,lv:null,esc:false,ruana:false,poz:1.7,brida:{x:.565,y:.71},
+  uni:[[.27,'top',.15],[-.05,'head',.0],[.15,'bot',.2],[1.0,'bot',-.15],[1.42,'bot',.2]],cam:{dist:6.4,ty:.72},secMM:'≈ 1.700 × 1.060 mm',estim:'El ancho de la sección es estimado: falta el plano «Armado cuerpo» del 800 GL.'}};
+/* modelos sin planos de la misma familia: 3K usa la sección del 2.200 (comparten tapa y rompeolas 3K) y 1K la del 800;
+   el largo sale de la capacidad. Se marca como estimado. */
+const GEST={'3K':{ref:'2.2K',gal:2200},'1K':{ref:'800',gal:800}};const GESC={};
+function estGeo(md){const e=GEST[md.id];if(!e)return null;const ck=md.id+'|'+md.gal+'|'+JSON.stringify(md.kits||[]);if(GESC[ck])return GESC[ck];const r=GEO[e.ref];
+ const Lb=+(r.Lb*md.gal/e.gal).toFixed(3),k=Lb/r.Lb,ev=(n,a,b)=>Array.from({length:n},(_,i)=>+(a+(b-a)*(n>1?i/(n-1):.5)).toFixed(3));const ku=id=>{const u=(md.kits||[]).find(x=>x.k===id);return u?u.n:0};
+ const nb=Math.max(1,Math.round(Lb/.8)-1),nm=Math.max(1,ku('KIT-MH20')),ns=Math.max(3,Math.round(Lb/.8)+1);const sh=[];for(let x=0;x<Lb-1e-6;x+=2)sh.push([x,Math.min(Lb,x+2),'','Lámina cuerpo '+(sh.length+1)]);
+ const g=Object.assign({},r,{est:true,ref:'estimado desde el '+e.ref+' GL',L:+(Lb+2*r.hd).toFixed(3),Lb,sheets:sh,baf:ev(nb,Lb/(nb+1),Lb-Lb/(nb+1)),man:ev(nm,Lb*.2,Lb*.8),
+  pas:Object.assign({},r.pas,{x1:Lb-.02}),base:Object.assign({},r.base,{x1:Lb-.02,st:ev(ns,.02,Lb-.08)}),orej:Object.assign({},r.orej,{x:[+(Lb*.35).toFixed(3),+(Lb*.65).toFixed(3)]}),
+  vent:r.vent.length?[.51,Lb-.51]:[],lv:ku('KIT-LV')?{z:r.lv?r.lv.z:.4}:null,esc:!!ku('KIT-ESC'),poz:Lb-.29,brida:r.brida?Object.assign({},r.brida):null,
+  uni:r.uni.map(u=>[u[1]==='head'?u[0]:+(u[0]*k).toFixed(3),u[1],u[2]]),cam:{dist:+(r.cam.dist*Math.max(1,(Lb+2*r.hd)/r.L*.9)).toFixed(2),ty:r.cam.ty},
+  secMM:r.secMM+' (estimado)',estim:'Medidas estimadas: misma sección del '+e.ref+' GL y largo según la capacidad. Para el 3D exacto faltan los planos del '+md.id+' GL.'});
+ return GESC[ck]=g}
+const geoOf=md=>md&&(GEO[md.id]||estGeo(md))||null;
+function withTK(g,fn){const sv=Object.assign({},TK);Object.assign(TK,{L:g.L,a:g.a,b:g.bt,bt:g.bt,bb:g.bb,n:g.n,c:g.c});try{return fn()}finally{Object.keys(TK).forEach(k=>delete TK[k]);Object.assign(TK,sv)}}
+/* ángulo del perfil para un z dado, en la mitad de abajo (para las sillas de la base) */
+function thDn(z){let best=Math.PI*1.5,bd=9;for(let i=0;i<=400;i++){const t=Math.PI+Math.PI*i/400;const[pz]=tkProf(t);const d=Math.abs(pz-z);if(d<bd){bd=d;best=t}}return best}
+function geoParts(g){return withTK(g,()=>{const out=[];const add=(geo,o)=>out.push(part(geo,o));const X=x=>g.hd+x;/* x del cuerpo → x del tanque */
+ const TOPg=g.c+g.bt,BOTg=g.c-g.bb;const up=z=>yAt(z,1),dn=z=>yAt(z,0);const sm=Math.max(.6,g.a/1.245);
+ // cuerpo
+ g.sheets.forEach(([x0,x1,cod,nm],i)=>add(new G().shell(X(x0),X(x1),0,Math.PI*2,1,72),{nm,sec:'ARMADO CUERPO',cods:cod?[cod]:[],ex:[(i?1:-1)*.35*sm,0,0],shell:1}));
+ add(new G().cap(X(0),-1,g.hd),{nm:'Tapa delantera',sec:'ARMADO CUERPO',cods:g.tapa?[g.tapa]:[],ex:[-1.1*sm,0,0],shell:1});
+ add(new G().cap(X(g.Lb),1,g.hd),{nm:'Tapa trasera',sec:'ARMADO CUERPO',cods:g.tapa?[g.tapa]:[],ex:[1.1*sm,0,0],shell:1});
+ g.baf.forEach((x,i)=>add(new G().baffle(X(x),.975,.2*sm),{nm:'Rompeolas '+(i+1),sec:'ARMADO CUERPO',cods:g.bafCod?[g.bafCod]:[],ex:[(x<g.Lb/2?-1:1)*.15*sm,0,0]}));
+ // manholes: cuello soldado al cuerpo + tapa (kit manhole)
+ g.man.forEach((x,i)=>{add(new G().cyl(gx(X(x)),TOPg+.03,0,.257,.1,'y',28,.235),{nm:'Cuello manhole Ø20" '+(i+1),sec:'ARMADO CUERPO',cods:[],ex:[0,.7*sm,0]});
+  add(new G().cyl(gx(X(x)),TOPg+.1,0,.29,.06,'y',28),{nm:'Tapa manhole Ø20" Betts '+(i+1),sec:'COMPLEMENTOS TANQUE',cods:['5695','5694'],ex:[0,1.25*sm,0]})});
+ // pasarela
+ const P_=g.pas,pl=P_.x1-P_.x0,pxc=X((P_.x0+P_.x1)/2),zw=P_.w/2,ys=up(zw);
+ [-1,1].forEach(s=>add(new G().box(gx(pxc),ys+P_.h/2-.02,s*zw,pl,P_.h+.04,.008),{nm:'Pasarela lateral '+(s<0?'LI':'LD'),sec:'ARMADO PASARELA',cods:[],ex:[0,.95*sm,s*.12]}));
+ [[P_.x0,P_.cF,'frontal'],[P_.x1,P_.cP,'posterior']].forEach(([x,cod,nm])=>add(new G().box(gx(X(x)),(ys+TOPg)/2+P_.h/2-.02,0,.008,P_.h+(TOPg-ys)+.04,P_.w),{nm:'Lámina '+nm+' de pasarela',sec:'ARMADO PASARELA',cods:cod?[cod]:[],ex:[(nm==='frontal'?-1:1)*.15,.95*sm,0]}));
+ // base: dos largueros, travesaños y sillas por estación
+ const B=g.base,bl=B.x1-B.x0,bxc=X((B.x0+B.x1)/2),zo=B.zi+B.arm;
+ [-1,1].forEach(s=>add(new G().box(gx(bxc),B.h/2,s*B.zi,bl,B.h,.012),{nm:'Lámina base '+(s<0?'LI':'LD'),sec:'ARMADO BASE',cods:[],ex:[0,-.8*sm,s*.12]}));
+ B.st.forEach((x,i)=>{const xx=gx(X(x));
+  add(new G().box(xx,B.h-.03,0,.09,.06,B.zi*2),{nm:'Travesaño de base · estación '+(i+1),sec:'ARMADO BASE',cods:[],ex:[0,-.8*sm,0]});
+  [-1,1].forEach(s=>{const y1=dn(s*zo);const gg=new G().tube([[xx,B.h,s*B.zi],[xx,y1+.01,s*zo]],.028,4);add(gg,{nm:'Sobresano lateral '+(s<0?'LI':'LD')+' · estación '+(i+1),sec:'ARMADO BASE',cods:[],ex:[0,-.8*sm,s*.2]})});
+  add(new G().shell(X(x)-.045,X(x)+.045,thDn(-zo),thDn(zo),1.012,22),{nm:'Silla (sobresano) de base · estación '+(i+1),sec:'ARMADO BASE',cods:[],ex:[0,-.6*sm,0]})});
+ // orejas de izaje (sobre el tanque, entre la pasarela)
+ g.orej.x.forEach((x,i)=>{const xx=gx(X(x));[-1,1].forEach(s=>{const z=s*g.orej.z;const y=up(z);
+  add(new G().box(xx,y+.075,z,.2*sm,.13*sm,.009),{nm:'Oreja de izaje '+(i*2+(s>0?2:1)),sec:'ARMADO PASARELA',cods:[g.orej.cods[0]],ex:[0,1.35*sm,0]});
+  add(new G().box(xx,y+.012,z,.22*sm,.012,.09),{nm:'Sobresano de oreja '+(i*2+(s>0?2:1)),sec:'ARMADO PASARELA',cods:[g.orej.cods[1]],ex:[0,1.2*sm,0]});
+  [-1,1].forEach(k=>add(new G().box(xx+k*.08*sm,y+.03,z+s*.03,.012,.06,.08),{nm:'Refuerzo de oreja',sec:'ARMADO PASARELA',cods:[g.orej.cods[2]],ex:[0,1.2*sm,0],small:1}))})});
+ // venteo (recuperadores de vapor) y drenajes de pasarela
+ g.vent.forEach((x,i)=>{const xx=gx(X(x)),z=.545,y=up(z);add(new G().tube([[xx,y,z],[xx,y+.13,z],[xx,y+.18,z-.06]],.045,12),{nm:'Tubo venteo Ø3" '+(i+1),sec:'COMPLEMENTOS PASARELA',cods:['AN-8801603'],ex:[0,1.6*sm,0]})});
+ if(g.dren)[[P_.x0+.02,-1],[P_.x1-.02,1]].forEach(([x,s],i)=>{const xx=gx(X(x)),z=s*(zw+.02);add(new G().tube([[xx,TOPg+.1,z],[xx,up(zw)-.05,z],[xx,up(zw)-.25,z+s*.12]],.016,8),{nm:'Tubo drenaje de pasarela '+(i+1),sec:'COMPLEMENTOS PASARELA',cods:['AN-4000901'],ex:[0,1.1*sm,s*.2]})});
+ // línea de vida
+ if(g.lv){const z=g.lv.z,xs=[X(P_.x0+.05),X(P_.x1-.05)];[-1,1].forEach(s=>{xs.forEach(x=>add(new G().box(gx(x),up(z)+.05,s*z,.1,.08,.006),{nm:'Lámina línea de vida',sec:'LINEA DE VIDA',cods:['CL0001028'],ex:[0,1.9*sm,0]}));
+  add(new G().tube([[gx(xs[0]),up(z)+.09,s*z],[gx(xs[1]),up(z)+.09,s*z]],.008,6),{nm:'Guaya línea de vida '+(s<0?'LI':'LD'),sec:'LINEA DE VIDA',cods:['OT0201004'],ex:[0,1.95*sm,0]})})}
+ // escalera trasera
+ if(g.esc){const x=gx(g.L+.3),gg=new G();[-.322,.322].forEach(z=>gg.tube([[x,.14,z*.64],[x,TOPg-.05,z*.64],[x-.12,TOPg+.15,z],[x-.42,TOPg+.15,z]],.019,10));for(let k=0;k<5;k++)gg.box(x,.36+k*.315,0,.05,.022,.41);
+  add(gg,{nm:'Escalera trasera',sec:'ESCALERA',cods:['TQ0001005'],ex:[1.0*sm,0,0]})}
+ // ruanas de parada de emergencia
+ if(g.ruana)[[.05,-1,'delantera LI'],[g.Lb-.05,1,'posterior LD']].forEach(([x,s,nm])=>add(new G().box(gx(X(x)),g.c+.1,s*(g.a+.01),.12,.12,.012),{nm:'Ruana parada de emergencia '+nm,sec:'COMPLEMENTOS RUANAS LATERALES',cods:['CL0001039'],ex:[0,0,s*.6]}));
+ // pozuelo de fondo
+ add(new G().cyl(gx(X(g.poz)),BOTg-.05,0,.07,.12,'y',16),{nm:'Pozuelo de fondo Ø3"',sec:'COMPLEMENTOS BASE',cods:['IA-19000300','IA-19000800'],ex:[0,-1.25*sm,0]});
+ add(new G().cyl(gx(X(g.poz)),BOTg+.004,0,.13,.012,'y',20,.07),{nm:'Ruana del pozuelo',sec:'COMPLEMENTOS BASE',cods:['CL0001100','CL0001038'],ex:[0,-1.15*sm,0]});
+ // brida de suministro (800 GL)
+ if(g.brida)add(new G().cyl(gx(X(g.brida.x)),g.brida.y,-(g.a-.02),.09,.06,'z',20,.04),{nm:'Brida de suministro Garsite LI',sec:'COMPLEMENTOS TANQUE',cods:[],ex:[0,0,-.6]});
+ // uniones roscadas
+ g.uni.forEach(([x,w,z],i)=>{let y,xx=gx(X(x));if(w==='top')y=up(z)+.03;else if(w==='bot')y=dn(z)-.03;else{xx=gx(.02);y=TOPg-.12}add(new G().cyl(xx,y,z,.025,.05,w==='head'?'x':'y',10),{nm:'Unión roscada NPT '+(i+1),sec:'COMPLEMENTOS TANQUE',cods:[],ex:[0,w==='bot'?-1.1*sm:1.2*sm,0],small:1})});
+ return out})}
+/* estado de cada pieza: por código (si el BOM tiene ese código) o por el avance de su sección */
+function geoModel(p,md,todo){const g=geoOf(md);const parts=geoParts(g);const a=todo?null:avance(p);const done=todo||(!(p.bom||[]).length&&(p.estado==='Cerrado'||p.fase==='entregado'));
+ const byC={};(p.bom||[]).forEach(l=>{const k=nCod(l.cod);(byC[k]=byC[k]||[]).push(l)});
+ const fr=l=>l.q?Math.min(1,(l._ent||0)/l.q):0;const asg=(L,f)=>{const ins=L.length===1?(f>=1-1e-9?1:0):Math.floor(f*L.length+1e-9);L.forEach((pt,i)=>pt.st=i<ins?'ok':f>0?'par':'pend')};
+ const resto=[];const grp={};
+ parts.forEach(pt=>{pt.cod=pt.cods[0]||'';if(done){pt.st='ok';return}const k=pt.cods.map(nCod).find(c=>byC[c]);if(k){pt.line=byC[k][0];pt.cod=pt.line.cod;(grp[k]=grp[k]||[]).push(pt)}else resto.push(pt)});
+ Object.keys(grp).forEach(k=>asg(grp[k],fr(byC[k][0])));
+ const bySec={};resto.forEach(pt=>(bySec[pt.sec]=bySec[pt.sec]||[]).push(pt));
+ Object.keys(bySec).forEach(sec=>{const L=(p.bom||[]).filter(l=>l.sec===sec);const f=L.length?L.reduce((s,l)=>s+fr(l),0)/L.length:0;bySec[sec].forEach(pt=>{pt.secF=f;pt.noBom=!L.length});asg(bySec[sec],f)});
+ return parts}
+const BOM33=[{"sec": "ARMADO CUERPO", "cod": "CL0001040NAL", "desc": "LAMINA CUERPO #1 TANQUE 10000 GLS", "q": 4.0}, {"sec": "ARMADO CUERPO", "cod": "CL0001041NAL", "desc": "LAMINA CUERPO #2 TANQUE 10000 GLS", "q": 2.0}, {"sec": "ARMADO CUERPO", "cod": "CL0001042NAL", "desc": "LAMINA CUERPO #3 TANQUE 10000 GLS", "q": 1.0}, {"sec": "ARMADO CUERPO", "cod": "CL0001043NAL", "desc": "LAMINA CUERPO #4 TANQUE 10000 GLS", "q": 1.0}, {"sec": "ARMADO CUERPO", "cod": "CL0001044NAL", "desc": "LAMINA CUERPO #5 TANQUE 10000 GLS", "q": 1.0}, {"sec": "ARMADO CUERPO", "cod": "AN-9601700-NAL", "desc": "TAPA TANQUE 10000 GALONES", "q": 3.0}, {"sec": "ARMADO CUERPO", "cod": "AN-9600600-NAL", "desc": "ROMPEOLAS TANQUE 10000 GALONES", "q": 7.0}, {"sec": "ARMADO BASE", "cod": "AN-6803301-NAL", "desc": "PERFIL LATERAL PASARELA 10.000 LT(PP-CE)", "q": 2.0}, {"sec": "ARMADO BASE", "cod": "CL0001045NAL", "desc": "LAMINA BASE LI FRONTAL TANQUE AISI 304 - 223MM X 6MM X 2909MM", "q": 1.0}, {"sec": "ARMADO BASE", "cod": "CL0001046NAL", "desc": "LAMINA BASE LI INTERMEDIA TANQUE AISI 304 - 223MM X 6MM X 3000MM", "q": 1.0}, {"sec": "ARMADO BASE", "cod": "CL0001047NAL", "desc": "LAMINA BASE LI POSTERIOR TANQUE AISI 304 - 223MM X 6MM X 3000MM", "q": 1.0}, {"sec": "ARMADO BASE", "cod": "CL0001048NAL", "desc": "LAMINA BASE LD FRONTAL TANQUE AISI 304 - 223MM X 6MM X 2909MM", "q": 1.0}, {"sec": "ARMADO BASE", "cod": "CL0001049NAL", "desc": "LAMINA BASE LD INTERMEDIA TANQUE AISI 304 - 223MM X 6MM X 3000MM", "q": 1.0}, {"sec": "ARMADO BASE", "cod": "CL0001050NAL", "desc": "LAMINA BASE LD POSTERIOR TANQUE AISI 304 - 223MM X 6MM X 3000MM", "q": 1.0}, {"sec": "ARMADO BASE", "cod": "CL0001051NAL", "desc": "LAMINA BRAZO LD 712MM X 120MM X 60MM TANQUE 10000 GALONES", "q": 9.0}, {"sec": "ARMADO BASE", "cod": "CL0001052NAL", "desc": "LAMINA BRAZO LI 712MM X 120MM X 60MM TANQUE 10000 GALONES", "q": 9.0}, {"sec": "ARMADO BASE", "cod": "CL0001053NAL", "desc": "LAMINA SOBRESANO DELANTERO BASE 2335MM X 90MM X 6MM", "q": 2.0}, {"sec": "ARMADO BASE", "cod": "CL0001054NAL", "desc": "LAMINA SOBRESANO DELANTERO BASE 2335MM X 90MM X 6MM", "q": 2.0}, {"sec": "ARMADO BASE", "cod": "CL0001055NAL", "desc": "LAMINA INTERMEDIA BASE 900MM X 199MM X 66MM", "q": 7.0}, {"sec": "ARMADO BASE", "cod": "CL0001056NAL", "desc": "LAMINA SOBRESANO 178MM X 101MM X 6MM", "q": 4.0}, {"sec": "ARMADO BASE", "cod": "CL0001057NAL", "desc": "LAMINA SOBRESANO 178MM X 120MM X 6MM", "q": 14.0}, {"sec": "ARMADO BASE", "cod": "CL0001068NAL", "desc": "LAMINA SOBRESANO LATERAL BASE 683MM X 90MM X 6MM", "q": 14.0}, {"sec": "ARMADO BASE", "cod": "CL0001069NAL", "desc": "LAMINA SOBRESANO CENTRAL BASE 892MM X 90MM X 6MM", "q": 7.0}, {"sec": "ARMADO BASE", "cod": "CL0001070NAL", "desc": "LAMINA PIE DE AMIGO BASE 250MM X 114MM", "q": 14.0}, {"sec": "ARMADO BASE", "cod": "AC0001005EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 2\" NPT", "q": 0.5}, {"sec": "ARMADO BASE", "cod": "AC0001004EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 1\" NPT", "q": 1.5}, {"sec": "ARMADO PASARELA", "cod": "AN-6803301-NAL", "desc": "PERFIL LATERAL PASARELA 10.000 LT(PP-CE)", "q": 2.0}, {"sec": "ARMADO PASARELA", "cod": "CL0001071NAL", "desc": "LAMINA FRONTAL PASARELA 1240MM X 213MM X 70MM", "q": 1.0}, {"sec": "ARMADO PASARELA", "cod": "CL0001072NAL", "desc": "LAMINA POSTERIOR PASARELA 1240MM X 213MM X 70MM", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "AC0001001EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 1/4\" NPT", "q": 2.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "CL0001079NAL", "desc": "LAMINA CANAL ESCALON 386MM X 171MM X 3.5MM", "q": 3.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "CL0001080NAL", "desc": "LAMINA SUPERIOR ESCALON 170MM X 12MM X 3.5MM", "q": 9.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "TB0301002NAL", "desc": "BRIDA SLIP ON 4 ANSI CLASE 150 ACERO INOXIDABLE 304", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "TB0401002NAL", "desc": "CODO 90° RADIO LARGO ACERO INOXIDABLE 304 SIN COSTURA 4\" SCH-10", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "TB0301002NAL", "desc": "BRIDA TTMA Ø4\" ACERO INOXIDABLE 304", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "CL0001081NAL", "desc": "LAMINA RUANA CODO Ø4\" 194MM X 4.5MM", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "AN-6801401-NAL", "desc": "TUBO DRENAJE PASARELA 10,000 LTK (PP-CE)", "q": 4.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "AC0001005EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 2\" NPT", "q": 0.5}, {"sec": "COMPLEMENTOS PASARELA", "cod": "CL0001037NAL", "desc": "LAMINA RUANA MANHOLE Ø20 - 622MM X 3.5MM", "q": 4.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "CL0001038NAL", "desc": "LAMINA RUANA POZUELO Ø4\" 372MM X 3.6MM", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "IA-19000300-NAL", "desc": "POZUELO Ø 4\"", "q": 1.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "AC0001004EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 1\" NPT", "q": 3.0}, {"sec": "COMPLEMENTOS PASARELA", "cod": "CL0001028NAL", "desc": "LAMINA LINEA DE VIDA 103MM X 80MM X 6MM", "q": 4.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "CL0001073NAL", "desc": "LAMINA MARCO REJILLA POSTERIOR LI 225MM X 753MM", "q": 1.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "CL0001074NAL", "desc": "LAMINA MARCO REJILLA POSTERIOR LD 225MM X 753MM", "q": 1.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "CL0001075NAL", "desc": "LAMINA MARCO REJILLA POSTERIOR 50MM X 1391MM", "q": 1.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "CL0001105NAL", "desc": "LAMINA MARCO REJILLA INFERIOR 170MM X 1390MM X 40MM", "q": 1.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "FJ0101004NAL", "desc": "TUERCA HEXAGONAL UNC ACERO INOXIDABLE AISI 304 Ø3/8\"", "q": 10.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "FJ0101002NAL", "desc": "TUERCA HEXAGONAL ACERO INOXIDABLE AISI 304 Ø1/2\"", "q": 4.0}, {"sec": "MONTAJE MARCO TRASERO", "cod": "FJ0001002NAL", "desc": "TORNILLO HEXAGONAL UNC ROSCA COMPLETA ACERO INOXIDABLE AISI 304 1/2\" X 1-1/4\"", "q": 4.0}, {"sec": "COMPLEMENTOS BASE", "cod": "IA-19000800-NAL", "desc": "ARMADO POZUELO Ø 6\" LTK-(PP-CE)", "q": 1.0}, {"sec": "COMPLEMENTOS BASE", "cod": "CL0001112NAL", "desc": "LAMINA RUANA POZUELO Ø6\" 434MM X 6MM", "q": 2.0}, {"sec": "COMPLEMENTOS BASE", "cod": "AC0001004EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 1\" NPT", "q": 2.0}, {"sec": "COMPLEMENTOS BASE", "cod": "AC0001005EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 2\" NPT", "q": 0.5}, {"sec": "COMPLEMENTOS BASE", "cod": "AC0001001EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 1/4\" NPT", "q": 1.0}, {"sec": "COMPLEMENTOS BASE", "cod": "AC0001003EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 3/4\" NPT", "q": 2.0}, {"sec": "COMPLEMENTOS BASE", "cod": "AC0001002EXT-103", "desc": "UNION LISA ACERO INOXIDABLE 304, 3000 PSI, 1/2\" NPT", "q": 1.0}, {"sec": "COMPLEMENTOS RUANAS LATERALES", "cod": "CL0001113NAL", "desc": "LAMINA SOBRESANO 200MM X 110MM X 6MM", "q": 1.0}, {"sec": "COMPLEMENTOS RUANAS LATERALES", "cod": "CL0001114NAL", "desc": "LAMINA SOBRESANO 265MM X 105MM X 6MM", "q": 2.0}, {"sec": "COMPLEMENTOS RUANAS LATERALES", "cod": "CL0001115NAL", "desc": "LAMINA SOBRESANO 180MM X 180MM X 6MM", "q": 2.0}, {"sec": "COMPLEMENTOS RUANAS LATERALES", "cod": "CL0001163NAL", "desc": "LAMINA SOBRESANO 280MM X 200MM X 6MM", "q": 2.0}, {"sec": "COMPLEMENTOS RUANAS LATERALES", "cod": "CL0001164NAL", "desc": "LAMINA SOBRESANO 320MM X 200MM X 6MM", "q": 2.0}, {"sec": "COMPLEMENTOS RUANAS LATERALES", "cod": "CL0001039NAL", "desc": "LAMINA RUANA TANQUE AISI 304 120MM X 120MM X 4.5MM", "q": 2.0}, {"sec": "ESCALERA", "cod": "CL0001116NAL", "desc": "LAMINA SOPORTE LD ESCALERA 128MM X 40MM", "q": 1.0}, {"sec": "ESCALERA", "cod": "CL0001117NAL", "desc": "LAMINA SOPORTE LI ESCALERA 128MM X 40MM", "q": 1.0}, {"sec": "ESCALERA", "cod": "CL0001118NAL", "desc": "LAMINA SOPORTE ESCALERA 110MM X 50MM X 4.5MM", "q": 2.0}, {"sec": "ESCALERA", "cod": "CL0001034NAL", "desc": "LAMINA OREJA SUJECION 60MM X 91MM ESCALERA TANQUES", "q": 2.0}, {"sec": "ESCALERA", "cod": "CL0001032NAL", "desc": "LAMINA SOPORTE LD ESCALON 140MM X 78MM ESCALERA TANQUE", "q": 1.0}, {"sec": "ESCALERA", "cod": "CL0001033NAL", "desc": "LAMINA SOPORTE LI ESCALON 140MM X 78MM ESCALERA TANQUE", "q": 1.0}, {"sec": "ESCALERA", "cod": "AN-6801600-NAL", "desc": "ESCALERA TRASERA TI-10.000 LTK(PP-CE)", "q": 1.0}, {"sec": "ESCALERA", "cod": "FJ0001001NAL", "desc": "TORNILLO CARRUAJE ACERO INOXIDABLE AISI 304 5/16\" X 1-1/2\"", "q": 4.0}, {"sec": "ESCALERA", "cod": "FJ0101001NAL", "desc": "TUERCA DE SEGURIDAD UNC ACERO INOXIDABLE AISI 304 5/16\"", "q": 4.0}, {"sec": "ESCALERA", "cod": "FJ0001002NAL", "desc": "TORNILLO HEXAGONAL UNC ROSCA COMPLETA ACERO INOXIDABLE AISI 304 1/2\" X 1-1/4\"", "q": 6.0}, {"sec": "ESCALERA", "cod": "FJ0103005NAL", "desc": "TUERCA DE SEGURIDAD UNC ZINCADO 1/2 PULGADA", "q": 6.0}, {"sec": "ESCALERA", "cod": "FJ0201002NAL", "desc": "ARANDELA DE SEGURIDAD WASHER ACERO INOXIDABLE AISI 304 Ø1/2\"", "q": 6.0}, {"sec": "ESCALERA", "cod": "FJ0201001NAL", "desc": "ARANDELA PLANA ACERO INOXIDABLE 304 Ø1/2\"", "q": 6.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "CL0001029NAL", "desc": "LAMINA OREJA SUJECION 221MM X 137MM X 9MM", "q": 4.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "CL0001030NAL", "desc": "LAMINA SOBRESANO OREJA SUJECION 270MM X 90MM", "q": 4.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "CL0001031NAL", "desc": "LAMINA SOBRESANO OREJA SUJECION 130MM X 100MM", "q": 8.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "5695-NAL", "desc": "COLLAR 4\" MANHOLE-20\"AC.INOX 3176SL BETT", "q": 3.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "5694-NAL", "desc": "ABRAZADERA MANHOLE INOX.304 3036SL BETTS", "q": 3.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "3207-NAL", "desc": "EMPAQUE MANHOLE 3560VT BETTS MH-9720.", "q": 3.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "5691-NAL", "desc": "TORN.ABRAZADERA 3029SL INOX.304 BETT", "q": 3.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "9Q5809-NAL", "desc": "TUERCA ABRAZADERA 9Q5809 INOX.304.BETTS", "q": 3.0}, {"sec": "COMPLEMENTOS TANQUE", "cod": "3031-NAL", "desc": "ARANDELA ABRAZADERA 3031SL INOX.304BETTS", "q": 3.0}, {"sec": "LINEA DE VIDA", "cod": "OT0201004NAL", "desc": "GUAYA ACERO INOXIDABLE 5/16 PULGADAS", "q": 10.5}, {"sec": "LINEA DE VIDA", "cod": "OT0204001NAL", "desc": "MANGUERA PLASTICA TRANSPARENTE 3/8 PULGADAS DIAMETRO INTERIOR", "q": 9.8}, {"sec": "LINEA DE VIDA", "cod": "OT0203002NAL", "desc": "PRENSA CABLE ACERO GALVANIZADO 5/16 PULGADAS G450 TIPO PESADO", "q": 8.0}, {"sec": "LINEA DE VIDA", "cod": "OT0203003NAL", "desc": "GRILLETE PERNO ROSCADO G-209 1/2 PULGADA CROSBY TIPO PESADO", "q": 2.0}, {"sec": "LINEA DE VIDA", "cod": "OT0203023NAL", "desc": "TENSOR MALEABLE QUIJADA - OJO 1/2\" X 9\" ACERO GALVANIZADO", "q": 2.0}];
+
+ const MC={};
+ const SEVC={C:'#ef4444',M:'#f97316',m:'#eab308',E:'#94a3b8'};
+ function spec(cap){cap=+cap||10000;
+  if(cap>=9000)return{key:'10K',id:'10K',lab:cap===10000?'Tanque de 10.000 gal según planos TQ0001011NAL (sección 3.050 × 1.652 mm, 3 manholes, 7 rompeolas).':'Modelo de 10.000 gal según planos TQ0001011NAL, usado como referencia para '+Number(cap).toLocaleString('es-CO')+' gal.',est:cap!==10000};
+  if(cap>=2000&&cap<=2500)return{key:'2.2K',id:'2.2K',md:{id:'2.2K'},lab:'Tanque de 2.200 gal según planos TQ0001013NAL (sección 2.490 × 1.524 mm).',est:cap!==2200};
+  if(cap>2500)return{key:'3K:'+cap,id:'3K',md:{id:'3K',gal:cap,kits:[{k:'KIT-MH20',n:cap>4000?3:2},{k:'KIT-ESC',n:1}]},lab:'Tanque de '+Number(cap).toLocaleString('es-CO')+' gal: modelo ESTIMADO con la sección del 2.200 gal y el largo por capacidad (faltan sus planos).',est:true};
+  if(cap>=1000)return{key:'1K:'+cap,id:'1K',md:{id:'1K',gal:cap,kits:[{k:'KIT-MH20',n:1}]},lab:'Tanque de '+Number(cap).toLocaleString('es-CO')+' gal: modelo ESTIMADO con la sección del 800 gal (faltan sus planos).',est:true};
+  return{key:'800',id:'800',md:{id:'800'},lab:'Tanque de 800 gal según planos TQ0001015NAL (ancho de la sección estimado).',est:false}}
+ function build(cap){const s=spec(cap);if(MC[s.key])return MC[s.key];let parts,g;
+  if(s.id==='10K'){parts=tkModel({bom:BOM33},true);g={L:TK.L,a:TK.a,bt:TK.b,bb:TK.b,c:TK.c,cam:{dist:15.5,ty:1.25}}}
+  else{g=geoOf(s.md);parts=geoModel({bom:[]},s.md,true)}
+  parts=parts.filter(p=>!p.small);
+  parts.forEach(pt=>{const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];const a=pt.g.p;for(let i=0;i<a.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],a[i+k]);mx[k]=Math.max(mx[k],a[i+k])}pt.ctr=mn.map((v,k)=>(v+mx[k])/2)});
+  const L=g.L,A=g.a,C=g.c,BT=g.bt,BB=g.bb||g.bt;
+  const pick=(...rx)=>{for(const r of rx){const m=parts.filter(p=>r.test(p.nm));if(m.length){return{c:[0,1,2].map(k=>m.reduce((s,p)=>s+p.ctr[k],0)/m.length),e:[0,1,2].map(k=>m.reduce((s,p)=>s+p.ex[k],0)/m.length)}}}return null};
+  const fx=c=>({c,e:[0,0,0]});
+  const AN={'Pozuelo / válvula interna':pick(/fondo|Ø6/,/ozuelo/),'Manholes':pick(/manhole/i),'Recirculación':pick(/recirculación/i,/venteo/i),'Couplings y uniones':pick(/Unión roscada/i,/codo/i),'Drenaje':pick(/drenaje/i),
+   'Escalera, pasarela y rejillas':pick(/Escalera/i,/rejilla/i,/pasarela/i),'Bastidor / chasis':pick(/Lámina base/i,/base/i),'Caps y hombros':pick(/Tapa frontal|Tapa delantera/i),'Interior y rompeolas':pick(/Rompeolas/i),
+   'Cuerpo (soldadura general)':fx([L*0.12,C+BT*0.72,A*0.72]),'Cordón del robot':fx([-L*0.22,C,A*1.01])};
+  if(AN['Caps y hombros'])AN['Caps y hombros'].c=[-L/2-0.05,C+BT*0.25,0];
+  if(AN['Bastidor / chasis']){const b=AN['Bastidor / chasis'];b.c=[b.c[0]-L*0.12,b.c[1],A*0.55]}
+  if(AN['Pozuelo / válvula interna']){const p=AN['Pozuelo / válvula interna'];p.c=[p.c[0],Math.min(p.c[1],C-BB-0.02),p.c[2]]}
+  if(AN['Drenaje']&&AN['Escalera, pasarela y rejillas']){const d=AN['Drenaje'],e=AN['Escalera, pasarela y rejillas'];if(Math.hypot(...d.c.map((v,k)=>v-e.c[k]))<.5)d.c=[d.c[0]+L*.08,d.c[1],d.c[2]]}
+  Object.keys(AN).forEach(k=>{if(!AN[k])AN[k]=fx([0,C,0])});
+  return MC[s.key]={parts,g,AN,spec:s}}
+ let RID=0;
+ function setup(cv,keep){const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:!!keep});if(!gl)return null;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,T3VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,T3FS));gl.linkProgram(pr);gl.useProgram(pr);
+  const loc={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),VP:gl.getUniformLocation(pr,'VP'),off:gl.getUniformLocation(pr,'off'),col:gl.getUniformLocation(pr,'col'),al:gl.getUniformLocation(pr,'al'),eye:gl.getUniformLocation(pr,'eye'),met:gl.getUniformLocation(pr,'met')};
+  const fl=new G();const R=9.5;for(let i=0;i<64;i++){const a0=i/64*Math.PI*2,a1=(i+1)/64*Math.PI*2;fl.tri([0,0,0],[Math.cos(a1)*R,0,Math.sin(a1)*R],[Math.cos(a0)*R,0,Math.sin(a0)*R],[0,1,0],[0,1,0],[0,1,0])}
+  const o={gl,loc,id:++RID};o.floor=upBuf(o,fl);return o}
+ function upBuf(R,g){const gl=R.gl;const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),gl.STATIC_DRAW);const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),gl.STATIC_DRAW);return{b1,b2,c:g.p.length/3}}
+ const hx=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];const STEEL=hx('#bcc4cc'),FLOOR=hx('#1b2128');
+ function cam(st,w,h){const cp=Math.cos(st.pitch),D=st.dist*(1+.35*st.t)*Math.max(1,1.25/(w/h||1.6));const e=[D*cp*Math.sin(st.yaw),st.ty+D*Math.sin(st.pitch),D*cp*Math.cos(st.yaw)];return{e,VP:m4.mul(m4.persp(.62,w/h,.1,200),m4.look(e,[0,st.ty-.3*st.t,0],[0,1,0]))}}
+ function draw(R,M,st,w,h){const{gl,loc}=R;const{e,VP}=cam(st,w,h);gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.CULL_FACE);
+  gl.uniformMatrix4fv(loc.VP,false,new Float32Array(VP));gl.uniform3fv(loc.eye,e);
+  const dr=(b,off,col,al,met)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b.b1);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,b.b2);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0);gl.uniform3fv(loc.off,off);gl.uniform3fv(loc.col,col);gl.uniform1f(loc.al,al);gl.uniform1f(loc.met,met);gl.drawArrays(gl.TRIANGLES,0,b.c)};
+  gl.depthMask(false);dr(R.floor,[0,-.01-2.4*st.t,0],FLOOR,.75,0);gl.depthMask(true);
+  const op=[],tr=[];M.parts.forEach(pt=>{const k='b'+R.id;if(!pt[k])pt[k]=upBuf(R,pt.g);const off=pt.ex.map(v=>v*st.t);const al=st.xray&&pt.shell?.13:1;const it={b:pt[k],off,al};if(al>=1)op.push(it);else{const c=pt.ctr.map((v,i)=>v+off[i]);it.d=Math.hypot(c[0]-e[0],c[1]-e[1],c[2]-e[2]);tr.push(it)}});
+  op.forEach(i=>dr(i.b,i.off,STEEL,1,1));tr.sort((a,b)=>b.d-a.d);gl.depthMask(false);tr.forEach(i=>dr(i.b,i.off,STEEL,i.al,1));gl.depthMask(true);return VP}
+ function proj(p,VP,W,H){const x=p[0],y=p[1],z=p[2];const cx=VP[0]*x+VP[4]*y+VP[8]*z+VP[12],cy=VP[1]*x+VP[5]*y+VP[9]*z+VP[13],cw=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];if(cw<=0)return null;return[(cx/cw+1)/2*W,(1-cy/cw)/2*H,cw]}
+ function spots(M,zones,VP,st,W,H,sc){const out=[];zones.forEach(zd=>{const a=M.AN[zd.z];if(!a)return;const p=a.c.map((v,k)=>v+a.e[k]*st.t);const q=proj(p,VP,W,H);if(!q)return;out.push({...zd,q,r:(7+Math.sqrt(zd.n)*4)*(sc||1),col:SEVC[zd.worst]||'#94a3b8',d:q[2]})});return out.sort((a,b)=>b.d-a.d)}
+ function paint(c2,S,W,H,o){const sc=o.sc||1,pulse=o.pulse||0;S.forEach(s=>{const sel=s.z===o.sel||s.z===o.hover;const[x,y]=s.q;
+  if(o.anim){c2.globalAlpha=.55-pulse*.45;c2.beginPath();c2.arc(x,y,s.r+5*sc+pulse*8*sc,0,7);c2.strokeStyle=s.col;c2.lineWidth=2*sc;c2.stroke();c2.globalAlpha=1}
+  if(s.reg>0){c2.beginPath();c2.arc(x,y,s.r+4*sc,0,7);c2.strokeStyle='#22d3ee';c2.lineWidth=3*sc;c2.setLineDash([5*sc,3*sc]);c2.stroke();c2.setLineDash([])}
+  c2.beginPath();c2.arc(x,y,s.r,0,7);c2.fillStyle=s.col;c2.fill();c2.lineWidth=(sel?3:2)*sc;c2.strokeStyle=sel?'#fff':'rgba(10,14,19,.9)';c2.stroke();
+  c2.fillStyle='#fff';c2.font=`800 ${12*sc}px Inter,Segoe UI,system-ui,sans-serif`;c2.textAlign='center';c2.textBaseline='middle';c2.fillText(s.n,x,y+.5);
+  if((o.labels&&s.lab!==false)||sel){c2.font=`700 ${12*sc}px Inter,Segoe UI,system-ui,sans-serif`;c2.textAlign='left';const t=s.z+(o.labels&&s.sub?'  ·  '+s.sub:'');const tw=c2.measureText(t).width;let tx=x+s.r+8*sc;if(tx+tw+10*sc>W)tx=x-s.r-8*sc-tw;c2.fillStyle='rgba(10,14,19,.82)';c2.fillRect(tx-6*sc,y-11*sc,tw+12*sc,22*sc);c2.fillStyle='#e9eef3';c2.fillText(t,tx,y+.5)}})}
+ /* vista interactiva */
+ function view(stage,o){stage.innerHTML='<canvas class="v3c"></canvas><canvas class="v3o" style="pointer-events:none"></canvas>';const cv=stage.children[0],ov=stage.children[1];
+  const R=setup(cv);const st={yaw:-0.78,pitch:0.32,dist:15,ty:1.2,t:0,xray:false,auto:true,last:0};let M=build(o.cap),zones=o.zones||[],sel=null,hover=null,S=[],alive=true,drag=null;st.dist=M.g.cam.dist*.72;st.ty=M.g.cam.ty;
+  if(!R)stage.insertAdjacentHTML('beforeend','<div class="v3n">Este navegador no tiene WebGL activo: el tanque 3D no se puede mostrar.</div>');
+  const rs=()=>{const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=ov.width=Math.max(10,r.width*d|0);cv.height=ov.height=Math.max(10,r.height*d|0);ov.getContext('2d').setTransform(d,0,0,d,0,0)};
+  const ro=new ResizeObserver(rs);ro.observe(stage);rs();
+  function fr(now){if(!alive||!stage.isConnected){alive=false;ro.disconnect();return}if(st.auto&&now-st.last>2600)st.yaw+=0.0024;const W=cv.clientWidth,H=cv.clientHeight;
+   const VP=R?draw(R,M,st,W,H):cam(st,W,H).VP;const c2=ov.getContext('2d');c2.clearRect(0,0,W,H);S=spots(M,zones,VP,st,W,H);paint(c2,S,W,H,{sel,hover,anim:1,pulse:(Math.sin(now/420)+1)/2,labels:0});requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);
+  const hit=(x,y)=>{for(let i=S.length-1;i>=0;i--){const s=S[i];if(Math.hypot(x-s.q[0],y-s.q[1])<s.r+6)return s}return null};
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('.v3h'))return;drag=[e.clientX,e.clientY,st.yaw,st.pitch,false];stage.setPointerCapture(e.pointerId);st.last=performance.now()});
+  stage.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;if(drag){const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>4)drag[4]=true;st.yaw=drag[2]-dx*0.008;st.pitch=Math.max(-0.1,Math.min(1.3,drag[3]+dy*0.006));st.last=performance.now();return}
+   const s=hit(mx,my);hover=s?s.z:null;stage.style.cursor=s?'pointer':'grab';if(o.onHover)o.onHover(s,e)});
+  stage.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();if(drag&&!drag[4]){const s=hit(e.clientX-r.left,e.clientY-r.top);sel=s?s.z:null;if(o.onPick)o.onPick(sel)}drag=null});
+  stage.addEventListener('pointerleave',()=>{hover=null;if(o.onHover)o.onHover(null)});
+  stage.addEventListener('wheel',e=>{if(e.target.closest('.v3h'))return;e.preventDefault();st.dist=Math.max(2,Math.min(40,st.dist*(e.deltaY>0?1.08:.93)));st.last=performance.now()},{passive:false});
+  return{st,setZones:z=>{zones=z},setSel:z=>{sel=z},explode:v=>{st.t=v;st.last=performance.now()},xray:v=>{st.xray=v},spec:M.spec}}
+ /* imagen para el informe */
+ function snap(o){const W=o.w||1500,H=o.h||760;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const R=setup(cv,true);const M=build(o.cap);
+  const st={yaw:o.yaw??-0.78,pitch:o.pitch??0.34,dist:M.g.cam.dist*(o.zoom||1),ty:M.g.cam.ty,t:o.t||0,xray:!!o.xray};
+  const out=document.createElement('canvas');out.width=W;out.height=H;const c=out.getContext('2d');const g=c.createRadialGradient(W/2,H*.15,10,W/2,H*.5,W*.75);g.addColorStop(0,'#1d2a38');g.addColorStop(.6,'#0f151d');g.addColorStop(1,'#0a0e13');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const VP=R?draw(R,M,st,W,H):cam(st,W,H).VP;if(R)c.drawImage(cv,0,0);
+  const zz=(o.zones||[]).slice().sort((a,b)=>b.n-a.n).map((z,i)=>({...z,lab:i<(o.maxLab||6)}));paint(c,spots(M,zz,VP,st,W,H,o.sc||1.7),W,H,{labels:1,sc:o.sc||1.7});
+  try{if(R){const ext=R.gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext()}}catch(e){}
+  return{url:out.toDataURL('image/jpeg',.9),spec:M.spec,gl:!!R}}
+ return{build,spec,view,snap,SEVC};
+
+})();
+
+/* ===================== v5.11.0 · Visita del cliente: comparación con el registro interno y tanque 3D ===================== */
+AP_REG.ZONA=['Calidad ya tenía registros en esa zona','#0891b2'];
+const AP_ZRX=[[/robot|soldador autom/i,'Cordón del robot'],[/pozuelo|poceta|v[aá]lvula interna|brida de (la )?v[aá]lvula/i,'Pozuelo / válvula interna'],[/manhole|boca de visita/i,'Manholes'],[/recircul|spool|venteo/i,'Recirculación'],[/coupling|uni[oó]n roscada|niple|\bnpt\b/i,'Couplings y uniones'],[/drenaje/i,'Drenaje'],
+ [/\bcaps?\b|tapa|hombro/i,'Caps y hombros'],[/escaler|pasarela|rejilla|escal[oó]n|baranda/i,'Escalera, pasarela y rejillas'],[/bastidor|chasis|cartela|zapatic|sobresano|tensor|l[aá]mina base|\bbase\b/i,'Bastidor / chasis'],[/rompe ?ola|interior|interna|interno/i,'Interior y rompeolas']];
+function apZonaTxt(t){t=String(t||'');for(const[r,z]of AP_ZRX)if(r.test(t))return z;return 'Cuerpo (soldadura general)'}
+function apIsReg(o){const y=apYR(o);return y==='SI'||y==='PARCIAL'||y==='ZONA'}
+let APYC={k:'',m:{}};
+function apYR(o){if(!o||o.tipo==='Conformidad')return null;const m=o.ya_registrada;if(m==='SI'||m==='PARCIAL'||m==='DESPUES')return m;
+ const key=AP.t+'|'+S.hallazgos.length+'|'+AP.clas.length+'|'+AP.obs.length;if(APYC.k!==key)APYC={k:key,m:{}};const id=o.id||(o.visita_id+'|'+o.orden);if(APYC.m[id])return APYC.m[id];
+ const r=apAutoInfo(o).cat;APYC.m[id]=r;return r}
+function apAutoInfo(o){const v=o.v||AP.vis.find(x=>x.id===o.visita_id);const p=v&&S.proyectos.find(x=>x.num===v.proyecto);if(!v||!p)return{cat:'NO',prev:[],post:[]};
+ const H=apHall(p);const prev=H.filter(h=>h.zona===o.zona&&h.fecha<=v.fecha);const post=H.filter(h=>h.zona===o.zona&&h.fecha>v.fecha&&apDD(v.fecha,h.fecha)<=10);
+ return{cat:prev.length?'ZONA':post.length?'DESPUES':'NO',prev,post}}
+const apLibF=l=>String(l.decEn||l.fecha||hDate(l.creado)||'').slice(0,10);
+function apEtVis(p,f){const L=(S.lib||[]).filter(l=>l.proy===p.num&&l.estado==='Liberada'),Rj=(S.lib||[]).filter(l=>l.proy===p.num&&l.estado==='Rechazada'&&apLibF(l)<=f);const R=live().filter(r=>r.proy===p.num&&r.fecha<=f&&isProd(r));
+ return VV_ET.map(e=>{const le=L.filter(l=>l.etapa===e&&apLibF(l)&&apLibF(l)<=f).map(apLibF).sort();const hh=sum(R.filter(r=>r.macro===e));return{e,lib:le.length?le[le.length-1]:null,nl:le.length,rech:Rj.filter(l=>l.etapa===e).length,hh,st:le.length?'lib':hh>0?'curso':'pend'}})}
+const AP_CAUSAS={
+ acabado:['Acabado y limpieza','Salpicaduras, oxidación, rayones y residuos. Se ven mejor con el tanque limpio; antes del lavado los ocultan el papel protector, la suciedad y la limalla.','Inspección interna después del lavado, antes de la reinspección del cliente.'],
+ plano:['Medidas y accesorios contra plano','Cotas, posiciones o faltantes frente al plano.','Formatos de calidad: cota de plano frente a cota real, con tolerancia.'],
+ proceso:['Etapa todavía en proceso','La etapa de esa zona aún no estaba liberada el día de la visita: el tanque seguía en fabricación.','Quality Gate: la etapa no se libera con hallazgos abiertos y el hallazgo se registra al detectarlo.'],
+ liberada:['Etapa ya liberada por Calidad','La etapa de esa zona ya estaba liberada y no había registro de esto: se escapó en la liberación.','Liberación con formato de la etapa y verificación del inspector asignado antes de firmar.'],
+ otros:['Soldadura y forma sin registro','Defectos de soldadura o de forma que no estaban en el registro interno.','Quality Gate con formatos de armado, soldadura, bastidor y accesorios.']};
+const AP_RXA=/salpic|oxid|ray[oó]n|rayad|limpi|cinta|residu|mancha|suci|sticker|papel|pulir|brill/i,AP_RXP=/plano|cota|medid|dimens|corrid|desplaz|faltan.{0,20}(soporte|perfora|pieza)|perforaci[oó]n faltante|alinea|nivel/i;
+function apCausa(o,et){const z=AP_ZE[o.zona]||'Soldadura';const s=et?et.find(x=>x.e===z):null;
+ if(AP_RXA.test(o.texto||''))return'acabado';if(AP_RXP.test(o.texto||''))return'plano';if(s&&s.st!=='lib')return'proceso';if(s&&s.st==='lib')return'liberada';return'otros'}
+function apVisData(V){const ids=new Set(V.map(v=>v.id));const O=AP.obs.filter(o=>ids.has(o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)})).sort((a,b)=>a.v.fecha===b.v.fecha?(a.orden||0)-(b.orden||0):a.v.fecha<b.v.fecha?-1:1);
+ const ob=O.filter(o=>o.tipo!=='Conformidad'),cf=O.filter(o=>o.tipo==='Conformidad');const isCer=o=>o.estado==='Cerrada'||o.estado==='Corregida';
+ const ET={};V.forEach(v=>{const p=S.proyectos.find(x=>x.num===v.proyecto);ET[v.id]=p?apEtVis(p,v.fecha):null});
+ ob.forEach(o=>{o.yr=apYR(o);o.inf=apAutoInfo(o);o.causa=apIsReg(o)?null:apCausa(o,ET[o.v.id])});
+ const nums=[...new Set(V.map(v=>v.proyecto))].sort();const P=nums.map(n=>S.proyectos.find(x=>x.num===n)).filter(Boolean);
+ const caps=[...new Set(P.map(p=>AP3D.spec(p.cap).key))];const cap=caps.length===1&&P[0]?P[0].cap:10000;
+ const zs={};ob.forEach(o=>{const z=o.zona||'Cuerpo (soldadura general)';const r=zs[z]=zs[z]||{z,os:[],n:0,reg:0};r.os.push(o);r.n++;if(apIsReg(o))r.reg++});
+ const zones=Object.values(zs).map(r=>({...r,worst:AP_SEVK.find(s=>r.os.some(o=>o.criticidad===s))||'E',sub:r.reg+' de '+r.n+' en registro interno'})).sort((a,b)=>b.n-a.n);
+ return{V,O,ob,cf,isCer,ET,P,nums,cap,mixed:caps.length>1,zones}}
+
+/* ---------- informe de la visita (una o varias) ---------- */
+function apVisRep(V,single){if(!V.length){toast('No hay visitas para el informe.','wa');return}
+ const D=apVisData(V),ob=D.ob,n=ob.length||1,pc=x=>Math.round(100*x/n);const reg=ob.filter(apIsReg),conf=ob.filter(o=>o.yr==='SI'||o.yr==='PARCIAL'),zon=ob.filter(o=>o.yr==='ZONA'),des=ob.filter(o=>o.yr==='DESPUES'),no=ob.filter(o=>o.yr==='NO');
+ const cer=ob.filter(D.isCer),ab=ob.filter(o=>!D.isCer(o)),cm=ob.filter(o=>o.criticidad==='C'||o.criticidad==='M');
+ const v0=V[0],p0=D.P[0]||{};const last=V.slice().sort((a,b)=>a.fecha<b.fecha?1:-1)[0];const etL=D.ET[last.id];
+ const Hprev=D.P.flatMap(p=>{const f=V.filter(v=>v.proyecto===p.num).map(v=>v.fecha).sort().pop();return apHall(p).filter(h=>h.fecha<=f)});
+ const libN=etL?etL.filter(x=>x.st==='lib').length:0;
+ const sn1=AP3D.snap({cap:D.cap,zones:D.zones,w:1500,h:720,zoom:.68,sc:1.6,maxLab:single?8:5}),sn2=AP3D.snap({cap:D.cap,zones:D.zones,w:900,h:520,yaw:2.25,pitch:0.14,sc:1.3});
+ const L=[`El cliente dejó <b>${ob.length}</b> observaciones${D.cf.length?` y <b>${D.cf.length}</b> conformidad${D.cf.length>1?'es':''}`:''} en ${V.length>1?V.length+' visitas a '+D.nums.length+' tanque'+(D.nums.length>1?'s':''):'esta visita'}.`,
+  `<b>${reg.length} (${pc(reg.length)} %)</b> ya estaban en el registro interno de Calidad antes de la visita${conf.length&&zon.length?`: ${conf.length} confirmadas por Calidad y ${zon.length} en zonas donde Calidad ya tenía hallazgos registrados`:zon.length?': Calidad ya tenía hallazgos registrados en esas zonas del tanque':''}.`,
+  des.length?`<b>${des.length}</b> se registraron después de la visita.`:'',
+  no.length?`<b>${no.length}</b> no estaban en el registro interno; en la página 3 se explica por qué y qué control las cubre.`:'Todas las observaciones estaban cubiertas por el registro interno.',
+  single&&etL?`El día de la visita el tanque tenía <b>${libN} de ${etL.length}</b> etapas liberadas por Calidad y <b>${Hprev.length}</b> hallazgo${Hprev.length===1?'':'s'} interno${Hprev.length===1?'':'s'} registrado${Hprev.length===1?'':'s'}.`:'',
+  cm.length?`${cm.length} son críticas o mayores; ${cm.filter(D.isCer).length} ya están cerradas.`:'No hubo observaciones críticas ni mayores.'].filter(Boolean);
+ const head=apRepHead(single?'Informe de la visita del cliente':'Informe de visitas del cliente','Comparación con el control interno de Latamks',[[single?'Proyecto':'Alcance',esc(single?v0.proyecto:apInfAlcance())],[single?'Fecha':'Periodo',single?apD(v0.fecha):apD(V[0].fecha)+' – '+apD(last.fecha)],['Generado',apD(today())+' · '+esc(U.name)]]);
+ const strip=single?`<div class="pid p6"><div><span>Cliente</span><b>${esc(p0.cliente||'')}</b></div><div><span>Tanque</span><b>${p0.cap?nf(p0.cap,0)+' gal':'—'}</b></div><div><span>Tipo de visita</span><b>${esc(v0.tipo||'')}</b></div><div><span>Inspector del cliente</span><b>${esc(v0.inspector||'')}</b></div><div><span>Avance del tanque</span><b>${v0.avance_pct!=null?v0.avance_pct+' %':'—'}</b></div><div><span>Resultado</span><b>${esc(v0.resultado||(ab.some(o=>o.criticidad==='C'||o.criticidad==='M')?'Con observaciones':ob.length?'Con observaciones':'Conforme'))}</b></div></div>`:'';
+ const kp=pKpis([{v:ob.length,l:'observaciones del cliente'},{v:pc(reg.length)+' %',l:'ya en el registro interno (meta '+AP_META+' %)',c:pc(reg.length)>=AP_META?'q2':'q1'},{v:cm.length,l:'críticas o mayores',c:cm.length?'q3':'q2'},{v:cer.length+'/'+ob.length,l:'cerradas o corregidas',c:'q2'},{v:D.cf.length,l:'conformidades',c:'q4'}]);
+ const fig=`<div class="v3f"><img src="${sn1.url}" alt="Tanque 3D con las zonas de las observaciones"><div class="v3l"><span><i style="background:#ef4444"></i>Crítico</span><span><i style="background:#f97316"></i>Mayor</span><span><i style="background:#eab308"></i>Menor</span><span><i style="background:#94a3b8"></i>Estético</span><span><i class="rg"></i>Anillo punteado: Calidad ya tenía registros en esa zona</span><span>El número es la cantidad de observaciones</span></div><p class="nt">${esc(D.mixed?'Las observaciones de tanques de distinta capacidad se muestran sobre el modelo de 10.000 gal (planos TQ0001011NAL).':sn1.spec.lab)}${sn1.gl?'':' (Sin WebGL en este equipo: el modelo no se pudo dibujar.)'}</p></div>`;
+ // página 2
+ const etCell=(z,o)=>{if(!single||!etL)return '—';const e=AP_ZE[z]||'Soldadura',s=etL.find(x=>x.e===e);if(!s)return esc(e);return `${esc(e)}<br><b style="color:${s.st==='lib'?'#16a34a':s.st==='curso'?'#d97706':'#64748b'}">${s.st==='lib'?'Liberada '+apD(s.lib):s.st==='curso'?'En proceso':'Sin iniciar'}</b>`};
+ const lect=r=>{const rr=r.reg/r.n;if(rr>=1)return'<b style="color:#16a34a">Bajo control:</b> Calidad ya lo tenía';const e=AP_ZE[r.z]||'Soldadura',s=etL&&etL.find(x=>x.e===e);if(r.os.every(o=>o.causa==='acabado'||apIsReg(o)))return'<b style="color:#0284c7">Acabado:</b> se verifica después del lavado';if(single&&s&&s.st==='lib'&&rr<.5)return'<b style="color:#dc2626">Revisar la liberación:</b> la etapa estaba liberada';if(single&&s&&s.st!=='lib')return'<b style="color:#d97706">En proceso:</b> etapa sin liberar';return rr>0?'<b style="color:#d97706">Parcial:</b> reforzar la inspección':'<b style="color:#dc2626">Sin registro:</b> reforzar la inspección'};
+ const zrows=D.zones.map(r=>{const hp=D.P.flatMap(p=>{const f=V.filter(v=>v.proyecto===p.num).map(v=>v.fecha).sort().pop();return apHall(p).filter(h=>h.zona===r.z&&h.fecha<=f)});return `<tr><td><b>${esc(r.z)}</b></td><td><div class="sv">${AP_SEVK.map(s=>{const k=r.os.filter(o=>o.criticidad===s).length;return k?`<span style="background:${AP_SEV[s][1]}">${k}</span>`:''}).join('')}</div></td><td class="r">${hp.length?`<b>${hp.length}</b>${hp.filter(hAb).length?' <span class="nt">('+hp.filter(hAb).length+' abiertos)</span>':''}`:'0'}</td><td>${etCell(r.z)}</td><td><div class="pmn"><span><i style="width:${100*r.reg/r.n}%;background:${r.reg/r.n>=.9?'#16a34a':r.reg/r.n>=.5?'#d97706':'#dc2626'}"></i><u style="left:${AP_META}%"></u></span><b>${r.reg}/${r.n}</b></div></td><td>${lect(r)}</td></tr>`}).join('');
+ const nivel=AP_SEVK.map(s=>{const x=ob.filter(o=>o.criticidad===s);if(!x.length)return '';return `<tr><td><b style="color:${AP_SEV[s][1]}">${AP_SEV[s][0]}</b></td><td class="r">${x.length}</td><td class="r">${x.filter(apIsReg).length}</td><td class="r">${x.filter(o=>o.yr==='DESPUES').length}</td><td class="r">${x.filter(o=>o.yr==='NO').length}</td><td class="r">${x.filter(D.isCer).length}</td><td class="r">${x.length-x.filter(D.isCer).length}</td></tr>`}).join('');
+ const etTab=single&&etL?`<div><h3>Estado del tanque el día de la visita</h3><table class="tb et"><thead><tr><th>Etapa</th><th>Estado</th><th class="r">HH</th></tr></thead><tbody>${etL.map(s=>`<tr><td>${esc(s.e)}</td><td><span class="st ${s.st==='lib'?'term':s.st==='curso'?'curso':'pend'}">${s.st==='lib'?'Liberada '+apD(s.lib):s.st==='curso'?'En proceso':'Sin iniciar'}</span>${s.rech?' <span class="nt">'+s.rech+' rech.</span>':''}</td><td class="r">${nf(s.hh,0)}</td></tr>`).join('')}</tbody></table><p class="nt">Hallazgos internos registrados hasta ese día: <b>${Hprev.length}</b> (${Hprev.filter(h=>!h.cerr||h.cerr>last.fecha).length} abiertos en ese momento).</p></div>`:'';
+ const dn=pDonut([{k:'Confirmadas por Calidad',v:conf.length,c:'#0ea5e9'},{k:'Calidad ya tenía registros en la zona',v:zon.length,c:'#0891b2'},{k:'Registradas después',v:des.length,c:'#8b5cf6'},{k:'Sin registro interno',v:no.length,c:'#94a3b8'}],pc(reg.length)+'%','ya en registro');
+ // página 3
+ const ks=['proceso','acabado','plano','liberada','otros'];const sinR=ob.filter(o=>!apIsReg(o));
+ const caus=ks.map(k=>{const x=sinR.filter(o=>o.causa===k);if(!x.length)return '';return `<tr><td><b>${AP_CAUSAS[k][0]}</b></td><td class="r"><b>${x.length}</b><div class="nt">${AP_SEVK.map(s=>{const c=x.filter(o=>o.criticidad===s).length;return c?c+' '+AP_SEV[s][0].toLowerCase():''}).filter(Boolean).join(' · ')}</div></td><td>${AP_CAUSAS[k][1]}</td><td>${AP_CAUSAS[k][2]}</td></tr>`}).join('');
+ const fin=V.some(v=>/final/i.test(v.tipo||''));const cmF=V.filter(v=>/final/i.test(v.tipo||'')).flatMap(v=>ob.filter(o=>o.v.id===v.id&&(o.criticidad==='C'||o.criticidad==='M')));
+ const metas=[[`Al menos el ${AP_META} % de lo que reporta el cliente ya está en el registro interno`,pc(reg.length)+' %',pc(reg.length)>=AP_META],
+  fin?['0 críticas y 0 mayores en la visita final del cliente',cmF.length+' críticas o mayores',cmF.length===0]:null,
+  ['Cada observación del cliente cerrada antes de la salida del tanque',cer.length+' de '+ob.length+' cerradas',ab.length===0],
+  ['Cada observación registrada en la app con zona y criticidad',ob.filter(o=>o.zona&&o.criticidad).length+' de '+ob.length,ob.every(o=>o.zona&&o.criticidad)]].filter(Boolean);
+ const acc=[];if(no.length)acc.push(`Registrar en la app las ${no.length} observaciones que no estaban, con su zona, para que la próxima comparación las tenga.`);
+ const libEsc=sinR.filter(o=>o.causa==='liberada');if(libEsc.length)acc.push(`Revisar con el inspector las liberaciones de ${[...new Set(libEsc.map(o=>AP_ZE[o.zona]||'Soldadura'))].join(', ')}: ${libEsc.length} observación${libEsc.length>1?'es':''} pasaron después de liberar la etapa.`);
+ const acab=sinR.filter(o=>o.causa==='acabado');if(acab.length)acc.push(`Hacer la inspección interna después del lavado antes de llamar al cliente (${acab.length} de acabado).`);
+ if(ab.length)acc.push(`Cerrar las ${ab.length} observaciones abiertas${ab.some(o=>o.criticidad==='C'||o.criticidad==='M')?', empezando por las críticas y mayores':''} y verificar el cierre en el tanque.`);
+ const zTop=D.zones.filter(r=>r.reg<r.n)[0];if(zTop)acc.push(`Reforzar la inspección en «${esc(zTop.z)}», la zona con más observaciones que no teníamos.`);
+ const pv=!single?`<h2>Visitas incluidas</h2><table class="tb"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Tipo</th><th class="r">Obs.</th><th class="r">Ya en registro</th><th class="r">Abiertas</th></tr></thead><tbody>${V.map(v=>{const x=ob.filter(o=>o.v.id===v.id);return `<tr><td>${apD(v.fecha)}</td><td><b>${esc(v.proyecto)}</b></td><td>${esc(v.tipo||'')}</td><td class="r">${x.length}</td><td class="r">${x.length?Math.round(100*x.filter(apIsReg).length/x.length)+' %':'—'}</td><td class="r">${x.filter(o=>!D.isCer(o)).length}</td></tr>`}).join('')}</tbody></table>`:'';
+ const html=head+strip+kp+`<h2>1. Resumen</h2><ul class="lec">${L.map(x=>`<li>${x}</li>`).join('')}</ul><h2>2. Dónde las encontró el cliente</h2>${fig}`
+ +`<div class="pb"></div><h2>3. Lo que teníamos frente a lo que vio el cliente</h2><div class="g2"><div><h3>¿Estaba en nuestro registro?</h3>${dn}<div style="margin-top:10px"><h3>Otra vista del tanque</h3><img class="v3s" src="${sn2.url}" alt="Vista inferior trasera"></div></div>${etTab||`<div><h3>Por tanque</h3><table class="tb"><thead><tr><th>Proyecto</th><th class="r">Visitas</th><th class="r">Obs.</th><th class="r">Ya en registro</th><th class="r">Abiertas</th></tr></thead><tbody>${D.nums.map(nm=>{const x=ob.filter(o=>o.v.proyecto===nm);return `<tr><td><b>${esc(nm)}</b></td><td class="r">${V.filter(v=>v.proyecto===nm).length}</td><td class="r">${x.length}</td><td class="r">${x.length?Math.round(100*x.filter(apIsReg).length/x.length)+' %':'—'}</td><td class="r">${x.filter(o=>!D.isCer(o)).length}</td></tr>`}).join('')}</tbody></table></div>`}</div>
+ <h3 style="margin-top:12px">Por zona del tanque</h3><table class="tb"><thead><tr><th>Zona</th><th>Obs. del cliente</th><th class="r">Registros internos antes de la visita</th><th>Etapa de la zona${single?' ese día':''}</th><th style="width:15%">En registro (raya = meta)</th><th>Lectura</th></tr></thead><tbody>${zrows}</tbody></table>
+ <h3 style="margin-top:12px">Por nivel</h3><table class="tb"><thead><tr><th>Nivel</th><th class="r">Obs.</th><th class="r">Ya en registro</th><th class="r">Registradas después</th><th class="r">Sin registro</th><th class="r">Cerradas</th><th class="r">Abiertas</th></tr></thead><tbody>${nivel}</tbody></table>
+ <p class="nt">«Ya en registro» suma las que Calidad confirmó en la matriz y las de zonas donde Calidad ya tenía hallazgos registrados en la app antes de la visita. No se muestra el detalle de los registros internos.</p>`
+ +`<div class="pb"></div><h2>4. Las que no estaban en el registro interno: por qué y qué control las cubre</h2>${sinR.length?`<table class="tb"><thead><tr><th style="width:18%">Grupo</th><th class="r" style="width:12%">Obs.</th><th>Qué pasó</th><th style="width:30%">Control que lo cubre</th></tr></thead><tbody>${caus}</tbody></table>
+ <table class="tb" style="margin-top:8px"><thead><tr><th>#</th>${single?'':'<th>Proyecto</th>'}<th>Observación del cliente</th><th>Zona</th><th>Nivel</th><th>Grupo</th><th>Estado</th></tr></thead><tbody>${sinR.map((o,i)=>`<tr><td>${i+1}</td>${single?'':`<td>${esc(o.v.proyecto)}</td>`}<td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${o.criticidad?AP_SEV[o.criticidad][1]:'#111'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${AP_CAUSAS[o.causa][0]}</td><td>${esc(o.estado||'Abierta')}</td></tr>`).join('')}</tbody></table>`:'<p>Todas las observaciones estaban en el registro interno.</p>'}
+ ${pv}
+ <h2>5. Metas y acciones</h2><table class="tb"><thead><tr><th>Meta</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>${metas.map(m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td><td><b style="color:${m[2]?'#16a34a':'#dc2626'}">● ${m[2]?'Cumple':'No cumple'}</b></td></tr>`).join('')}</tbody></table>
+ ${acc.length?`<h3 style="margin-top:10px">Acciones</h3><ol class="lec">${acc.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}`
+ +(single?`<div class="pb"></div><h2>Anexo · Matriz de evaluación de la visita</h2>${apMatHtml(v0.id)}`:apRepFirm());
+ apPrintHtml(html,'apr')}
+function apVisRepF(){const V=apInfVis().slice().sort((a,b)=>a.fecha<b.fecha?-1:1);if(!V.length){toast('No hay visitas del cliente en este filtro'+(AP.d1||AP.d2?' y estas fechas':'')+'.','wa');return}apVisRep(V,V.length===1)}
+
+/* ---------- ventana interactiva: análisis de la visita con el tanque 3D ---------- */
+let APV3=null;
+function apVAn(id){const v=AP.vis.find(x=>x.id===id);if(!v)return;const D=apVisData([v]),ob=D.ob,n=ob.length||1;const et=D.ET[v.id];const p=D.P[0];
+ const reg=ob.filter(apIsReg).length;
+ openModal(mh('Visita del cliente · '+esc(v.proyecto)+' · '+apD(v.fecha))+`<p class="mut" style="margin:-6px 0 12px">${esc(v.tipo||'')} · ${esc(v.inspector||'')}${v.avance_pct!=null?' · tanque al '+v.avance_pct+' %':''}</p>
+ <div class="v3g"><div class="v3st" id="v3st"></div><div class="v3p" id="v3p"></div></div>
+ <div class="v3hud"><label class="v3h">Vista explosionada <input type="range" min="0" max="100" value="0" id="v3ex"></label><button class="b ghost sm v3h" id="v3xr">Rayos X</button><span class="mut3" style="font-size:12px">${esc(p?AP3D.spec(p.cap).lab:'')} Arrastra para girar · rueda para acercar · toca un punto.</span></div>
+ <div class="mf">${btn('Editar visita','apVOpen',`data-id="${v.id}"`,'ghost')}${btn('Cerrar','mClose','','ghost')}${btn(icon('print',16)+' Informe de la visita','apVInf',`data-id="${v.id}"`)}</div>`,'xl');
+ const panel=z=>{const P=$('#v3p');if(!P)return;if(!z){P.innerHTML=`<div class="v3k"><div><b>${ob.length}</b><span>observaciones</span></div><div><b style="color:${reg/n>=AP_META/100?'var(--ok)':'var(--wa)'}">${Math.round(100*reg/n)}%</b><span>ya en registro interno</span></div><div><b>${ob.filter(D.isCer).length}</b><span>cerradas</span></div><div><b>${et?et.filter(s=>s.st==='lib').length+'/'+et.length:'—'}</b><span>etapas liberadas ese día</span></div></div>
+  <div class="mut3" style="font-size:12px;margin:10px 0 6px">Zonas del tanque · toca una para ver lo nuestro frente a lo del cliente</div>${D.zones.map(r=>`<div class="v3z" data-z="${esc(r.z)}"><i style="background:${AP3D.SEVC[r.worst]}"></i><span>${esc(r.z)}</span><b>${r.n}</b><em style="color:${r.reg/r.n>=.9?'var(--ok)':r.reg?'var(--wa)':'var(--er)'}">${r.reg}/${r.n} en registro</em></div>`).join('')||'<p class="mut">Esta visita no tiene observaciones.</p>'}
+  ${D.cf.length?`<div class="v3c2">★ ${D.cf.map(o=>esc(o.texto)).join('<br>★ ')}</div>`:''}`;
+  P.querySelectorAll('.v3z').forEach(e=>e.onclick=()=>{APV3&&APV3.setSel(e.dataset.z);panel(e.dataset.z)});return}
+  const r=D.zones.find(x=>x.z===z);if(!r){panel(null);return}const e=AP_ZE[z]||'Soldadura',s=et&&et.find(x=>x.e===e);const hp=p?apHall(p).filter(h=>h.zona===z&&h.fecha<=v.fecha):[];const hpo=p?apHall(p).filter(h=>h.zona===z&&h.fecha>v.fecha):[];
+  P.innerHTML=`<button class="b ghost sm" id="v3bk">← Todas las zonas</button><h3 style="margin:10px 0 2px">${esc(z)}</h3><div class="mut" style="font-size:13px">Etapa: <b>${esc(e)}</b>${s?' · '+(s.st==='lib'?'liberada el '+apD(s.lib):s.st==='curso'?'en proceso ese día':'sin iniciar ese día'):''}</div>
+  <div class="v3cmp"><div><span>Lo que teníamos antes de la visita</span>${hp.length?hp.map(h=>`<div class="v3i"><b>${esc(h.codigo)}</b> · ${apD(h.fecha)} ${h.crit?apChip(AP_SEV[h.crit][0],'k'+h.crit):''}<br><span class="mut">${esc(h.desc)}</span></div>`).join(''):'<div class="mut" style="font-size:13px">Sin hallazgos internos en esta zona.</div>'}${hpo.length?`<div class="mut3" style="font-size:12px;margin-top:6px">Registrados después: ${hpo.map(h=>esc(h.codigo)).join(', ')}</div>`:''}</div>
+  <div><span>Lo que vio el cliente</span>${r.os.map(o=>`<div class="v3i"><b style="color:${AP_SEV[o.criticidad]?AP_SEV[o.criticidad][1]:'inherit'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b> · ${esc(o.estado||'Abierta')}<br>${esc(o.texto)}<br><span class="ap-chip ${apIsReg(o)?'in':o.yr==='DESPUES'?'nn':'er'}">${(AP_REG[o.yr]||AP_REG.NO)[0]}</span></div>`).join('')}</div></div>`;
+  $('#v3bk').onclick=()=>{APV3&&APV3.setSel(null);panel(null)}};
+ panel(null);
+ const stg=$('#v3st');APV3=AP3D.view(stg,{cap:p?p.cap:10000,zones:D.zones,onPick:z=>panel(z),onHover:(s,e)=>{if(s&&e){$('#apTip').innerHTML=`<b>${esc(s.z)}</b><br>${s.n} observaci${s.n>1?'ones':'ón'} · ${s.sub}`;$('#apTip').style.opacity=1;$('#apTip').style.left=Math.min(e.clientX+14,innerWidth-340)+'px';$('#apTip').style.top=(e.clientY+14)+'px'}else $('#apTip').style.opacity=0}});
+ $('#v3ex').oninput=e=>APV3.explode(e.target.value/100);$('#v3xr').onclick=e=>{const on=!e.currentTarget.classList.contains('on');e.currentTarget.classList.toggle('on',on);APV3.xray(on)}}
+Object.assign(A,{apVAn:(t,e)=>{if(e)e.stopPropagation();apVAn(t.dataset.id)},apVInf:(t,e)=>{if(e)e.stopPropagation();const v=AP.vis.find(x=>x.id===t.dataset.id);if(v){closeModal();apVisRep([v],true)}},apInf:()=>apVisRepF()});
 
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
