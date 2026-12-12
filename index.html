@@ -792,8 +792,11 @@ ACT.forEach(a=>{a[3]=(a[0]===4||a[0]===7)?['Soldadura']:[];a[4]=true;a[5]=APL0[S
 function actsFor(m,inc,pr){
  const l=ACT.filter(a=>(inc||a[4]!==false)&&(a[2]===m||(a[3]||[]).includes(m))&&(inc||actOK(a[0],pr)));
  const own=l.filter(a=>a[2]===m),norm=own.filter(a=>!/S$/.test(String(a[0]))),sd=own.filter(a=>/S$/.test(String(a[0]))),ext=l.filter(a=>a[2]!==m);
- return [...norm,...ext,...sd];
+ return [...norm,...ext,...sd].map(a=>(pr&&!inc&&/4, 3, 2, 1, 5, 6, 7/.test(a[1]))?[a[0],a[1].replace(/ ?4, 3, 2, 1, 5, 6, 7/,' '+rompTxt(pr)),...a.slice(2)]:a);
 }
+/* v5.13.1: los rompeolas se nombran según el plano de cada tanque (2.2K y 3K = 2; 10K = 7; los demás, «según plano» hasta confirmar) */
+const ROMP_TK={'2.2K':'1, 2','3K':'1, 2','3K Canopi':'1, 2','10K':'4, 3, 2, 1, 5, 6, 7'};
+function rompTxt(p){return ROMP_TK[tankKey(p)]||'(según plano)'}
 let _aplM=null;
 function catApply(et,ac,nosave){
  if(!Array.isArray(et)||!et.length||!Array.isArray(ac)||!ac.length)return false;
@@ -1660,7 +1663,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.13.0';
+const APP_VER='5.13.1';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
