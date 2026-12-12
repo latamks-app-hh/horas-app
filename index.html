@@ -1663,7 +1663,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.14.0';
+const APP_VER='5.15.0';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -7110,7 +7110,7 @@ void main(){vL=p;vec3 w=p+off;vW=w;vN=n;gl_Position=VP*vec4(w,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec3 vW;in vec3 vN;in vec3 vL;out vec4 o;
 uniform vec3 eye;uniform vec3 alb;uniform float met;uniform int mode;uniform float fr,z0,z1,pass_,polish,tm,pid;uniform vec2 sel;uniform vec3 off;
-uniform float wl,tx,tz,zc,wamp;uniform vec4 notch;uniform float notchOn,gshow;
+uniform float wl,tx,tz,zc,wamp,nyb;uniform vec4 notch;uniform float notchOn,gshow;
 float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 vec3 env(vec3 r){
@@ -7154,7 +7154,7 @@ void main(){
  float s=dot(vL,vec3(0,0,1))-z0;s=s/max(z1-z0,.001);
  bool built=s<=fr;
  if(mode<=1||mode==3){ if(pass_<.5&&!built)discard; if(pass_>.5&&built)discard; if(gshow<.5&&pass_>.5)discard;}
- if(notchOn>.5&&mode<=1&&vL.z>notch.x&&vL.z<notch.y&&abs(vL.x)<notch.z&&vL.y<notch.w)discard;
+ if(notchOn>.5&&mode<=1){float u=(vL.z-notch.x)/notch.y;if(abs(u)<1.&&abs(vL.x)>notch.z&&vL.y<nyb+notch.w*sqrt(1.-u*u))discard;}
  float F=pow(1.-max(dot(N,V),0.),4.);
  float selOn=sel.x>-.5?((pid>sel.x-.5&&pid<sel.y+.5)?1.:0.):-1.;
  if(pass_>.5){
@@ -7209,7 +7209,7 @@ const MODELS=[
  {g:800,n:'800 gal',W:1.75,H:1.05,Rt:3.44,Rb:1.72,Rs:.75,rc:.29,L:2.25,body:[2.25],hd:.1,romp:[.95],man:[1.1],pasL:1.9,hb:.15,est:true},
  {g:2200,n:'2.200 gal',W:2.49,H:1.524,Rt:3.382,Rb:2.157,Rs:1.5,rc:.4,L:2.856,body:[2.856],hd:.158,romp:[1.058,1.798],man:[.75,2.1],pasL:2.5,hb:.215},
  {g:5442,n:'5.442 gal (20.000 L)',W:2.8,H:1.751,Rt:3.5,Rb:3.5,Rs:1.6,rc:.44,L:5.07,body:[2.0,2.73],hd:.17,romp:[1.0,1.95,3.0,4.0],man:[1.2,3.6],pasL:4.7,hb:.205},
- {g:10000,n:'10.000 gal',W:3.05,H:1.652,Rt:6,Rb:3,Rs:1.3,rc:.5,L:11.277,body:[4,4,2.877],hd:.2,romp:[.653,1.824,2.934,4.044,4.853,6.024,7.134,8.244,9.4],man:[1.69,5.53,8.06],pasL:10.837,hb:.181,notch:true}];
+ {g:10000,n:'10.000 gal',W:3.05,H:1.652,Rt:6,Rb:3,Rs:1.3,rc:.5,L:11.277,body:[4,4,2.877],hd:.2,romp:[.653,1.748,2.872,3.996,5.106,6.277,7.387,8.497,9.607],man:[1.69,5.53,8.06],pasL:10.837,hb:.181,notch:true}];
 function pickModel(cap){cap=+cap||10000;let b=MODELS[0],d=1e9;for(const m of MODELS){const k=Math.abs(Math.log(cap/m.g));if(k<d){d=k;b=m}}
  const f=Math.max(.5,Math.min(2.4,cap/b.g));return{m:b,f,cap}}
 function modelParams(cap){const{m,f}=pickModel(cap);const z=a=>a.map(v=>v*f);
@@ -7268,6 +7268,7 @@ function build(P){
  const rg=G();const rz=P.romp.map(v=>z0+P.hd*0+v*(P.L/ P.L)*1);
  P.romp.forEach(v=>{const z=z0+v;cap(rg,prof,YC,z,1,.985);cap(rg,prof,YC,z+.012,-1,.985)});
  parts.rom={g:rg,z0:z0,z1:z1};
+ if(P.notch){const cg=G();const zc=z0+P.romp[P.romp.length-1];cap(cg,prof,YC,zc,1,.985);cap(cg,prof,YC,zc+.012,-1,.985);parts.capR={g:cg}}
  // bastidor
  const bs=G();const ry=YC+botY(0)+.05;const rx=.6*Math.max(.6,s);const ya=ry-railH,yb=ry;
  const bz0=z0+.19*s+0,bz1=z0+(P.L*.797);
@@ -7351,11 +7352,11 @@ function init(cv,cap,opt){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:true});if(!gl)return null;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
- const U=n=>gl.getUniformLocation(pr,n);const L={};['VP','off','eye','alb','met','mode','fr','z0','z1','pass_','polish','tm','pid','sel','wl','tx','tz','zc','wamp','notch','notchOn','gshow'].forEach(n=>L[n]=U(n));
+ const U=n=>gl.getUniformLocation(pr,n);const L={};['VP','off','eye','alb','met','mode','fr','z0','z1','pass_','polish','tm','pid','sel','wl','tx','tz','zc','wamp','nyb','notch','notchOn','gshow'].forEach(n=>L[n]=U(n));
  const aP=gl.getAttribLocation(pr,'p'),aN=gl.getAttribLocation(pr,'n');
  const up=g=>{const vao=gl.createVertexArray();gl.bindVertexArray(vao);const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.P),gl.STATIC_DRAW);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.N),gl.STATIC_DRAW);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);return{vao,c:g.P.length/3}};
  const is12=!!(opt&&opt.tipo==='semi12k');const P=is12?modelParams12():modelParams(cap);const B=is12?build12(P):build(P);
- const O={bodies:B.bodies.map(b=>({...up(b.g),z0:b.z0,z1:b.z1})),rom:{...up(B.rom.g),z0:B.rom.z0,z1:B.rom.z1},bas:{...up(B.bas.g),z0:P.z0,z1:P.z1},pas:{...up(B.pas.g),z0:P.z0,z1:P.z1},mesh:{...up(B.mesh.g),z0:P.z0,z1:P.z1},man:{...up(B.man.g),z0:P.z0,z1:P.z1},oj:{...up(B.oj.g),z0:P.z0,z1:P.z1},esc:{...up(B.esc.g),z0:P.z0,z1:P.z1+.5},lv:{...up(B.lv.g),z0:P.z0,z1:P.z1},wat:up(B.water.g)};
+ const O={bodies:B.bodies.map(b=>({...up(b.g),z0:b.z0,z1:b.z1})),rom:{...up(B.rom.g),z0:B.rom.z0,z1:B.rom.z1},bas:{...up(B.bas.g),z0:P.z0,z1:P.z1},pas:{...up(B.pas.g),z0:P.z0,z1:P.z1},mesh:{...up(B.mesh.g),z0:P.z0,z1:P.z1},man:{...up(B.man.g),z0:P.z0,z1:P.z1},oj:{...up(B.oj.g),z0:P.z0,z1:P.z1},esc:{...up(B.esc.g),z0:P.z0,z1:P.z1+.5},lv:{...up(B.lv.g),z0:P.z0,z1:P.z1},wat:up(B.water.g),capR:B.capR?up(B.capR.g):null};
  const gnd=up({P:[-90,0,-90,90,0,-90,90,0,90,-90,0,-90,90,0,90,-90,0,90],N:[0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0]});
  const SEC=[];B.bodies.forEach((b,i)=>SEC.push({id:i,name:is12?['Cuerpo delantero Ø2096 + tapa frontal','Transición cónica (1.200 mm)','Cuerpo trasero Ø2232 + tapa trasera'][i]:'Cuerpo '+(i+1)+(i===0?' (delantero)':i===B.bodies.length-1&&B.bodies.length>1?' (trasero)':''),st:[2,3]}));
  if(is12)SEC.push({id:10,name:'Rompeolas (3) y divisiones (2)',st:[2]},{id:11,name:'Aros rigidizadores (9)',st:[4]},{id:12,name:'Canal de calefacción (serpentín)',st:[4]},{id:13,name:'Manholes Ø20" (3)',st:[5]});else SEC.push({id:10,name:'Rompeolas',st:[2]},{id:11,name:'Bastidor (base)',st:[4]},{id:12,name:'Pasarela y hombros',st:[4]},{id:13,name:'Manholes y tubos de vapor',st:[5]},{id:14,name:'Orejas de izaje',st:[5]},{id:15,name:'Escalera y plataforma trasera',st:[5]},{id:16,name:'Línea de vida',st:[5]});
@@ -7379,7 +7380,7 @@ function init(cv,cap,opt){
   const pc=api.secPct();
   // piso
   gl.uniform4fv(L.notch,[Math.max(5.9,P.L/2+.3),0,0,0]);setM([1,1,1],0,4,1,0,1,0,0);draw(gnd,[0,-1.75*x*sz,0]);gl.uniform4fv(L.notch,[0,0,0,0]);
-  const notchP=P.notch?[P.z1-.43-1.01*Lh*0-1.01,P.z1-.43-.0,.385,P.YC-P.H/2+.2]:null;
+  const cabZ0=P.romp[P.romp.length-1]+P.z0+.1,cabZ1=P.z1-P.hd-.05;const notchP=P.notch?[(cabZ0+cabZ1)/2,(cabZ1-cabZ0)/2,P.W*.2,P.H*.66]:null;gl.uniform1f(L.nyb,P.YC-P.H/2-.05);
   const solid=pass_=>{
    const f=(id,v)=>v;
    setM(is12?[.80,.66,.24]:[.22,.24,.27],is12?.9:.35,0,pc[11],P.z0,P.z1,pass_,is12?pol*.5:0,11);draw(O.bas,offBas);
@@ -7390,6 +7391,7 @@ function init(cv,cap,opt){
    setM(ST,1,0,pc[15],P.z0,P.z1+.5,pass_,pol,15);draw(O.esc,offEsc);
    setM([.8,.82,.85],1,0,pc[16],P.z0,P.z1,pass_,pol,16);draw(O.lv,offLv);
    if(s.glass||s.interior||x>.05||pass_)setM([.7,.72,.76],.9,0,pc[10],P.z0,P.z1,pass_,pol*.6,10),draw(O.rom,[0,0,0]);
+   else if(O.capR){setM(ST,1,0,pc[10],P.z0,P.z1,pass_,pol*.6,10);draw(O.capR,[0,0,0])}
    if(!(s.glass||s.interior)||pass_)O.bodies.forEach((b,i)=>{if(notchP&&i===nB-1){gl.uniform1f(L.notchOn,1);gl.uniform4fv(L.notch,notchP)}setM(ST,1,0,pc[i],b.z0,b.z1,pass_,pol,i);draw(b,offB[i]);gl.uniform1f(L.notchOn,0)});
   };
   solid(0);gl.depthMask(false);solid(1);
