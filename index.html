@@ -1647,7 +1647,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.12.0';
+const APP_VER='5.12.1';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -7610,7 +7610,7 @@ async function asgRpc(fn,args,okMsg,local){
  const k=VV_ET.indexOf((args&&args._e)||'');
  if(S.demo){local();renderPage(true);toast(okMsg,'ok');return true}
  if(NB.cbusy)return false;NB.cbusy=true;const a={...args};delete a._e;
- try{await nbRpc(fn,a);await nbReloadChk();U.vivoK=k>=0?k:U.vivoK;renderPage(true);toast(okMsg,'ok');return true}
+ try{const L=a.p_actividades;if(Array.isArray(L)&&L.length>50){for(let i=0;i<L.length;i+=50)await nbRpc(fn,{...a,p_actividades:L.slice(i,i+50)})}else await nbRpc(fn,a);await nbReloadChk();U.vivoK=k>=0?k:U.vivoK;renderPage(true);toast(okMsg,'ok');return true}
  catch(x){toast(nbMsg(x),'er');return false}finally{NB.cbusy=false}}
 function asgLocal(p,e,codes,tecs){codes.forEach(c=>{VV_ASG=VV_ASG.filter(x=>!(x.proy===p&&String(x.act)===String(c)&&!tecs.includes(x.tec)));tecs.forEach(t=>{const o=VV_ASG.find(x=>x.proy===p&&String(x.act)===String(c)&&x.tec===t);if(o){if(o.estado==='No realizada'){o.estado='Asignada';o.nota='';o.term=''}}else VV_ASG.push({proy:p,act:String(c),etapa:e,tec:t,estado:'Asignada',por:U.name||'',en:new Date().toISOString(),term:'',nota:''})})})}
 function vvQr(p){
