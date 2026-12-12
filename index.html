@@ -786,12 +786,15 @@ ACT.push(
 ['T12K-091',"Aplicación y retiro de jabón neutro","Lavado jabonoso y químico"]
 );
 /* v4.2: [código, nombre, etapa, también_en, activa]. Las actividades 4 y 7 se ofrecen también en Soldadura */
-ACT.forEach(a=>{a[3]=(a[0]===4||a[0]===7)?['Soldadura']:[];a[4]=true});
+const APL0={"202": ["5K", "7K", "10K", "15K"], "203": ["10K", "15K"], "10": ["5K", "7K", "10K", "15K"], "501": ["5K", "7K", "10K", "15K"], "502": ["10K", "15K"], "503": ["12K"], "10.1": ["5K", "7K", "10K", "15K"], "554": ["3K Canopi"], "511": ["10K", "15K"], "512": ["10K", "15K"], "527": ["10K", "15K"], "528": ["10K", "15K"], "42": ["10K", "15K"], "532": ["10K", "15K"], "533": ["10K", "15K"], "546": ["10K", "15K"], "547": ["10K", "15K"], "548": ["10K", "15K"], "552": ["10K", "15K"], "553": ["10K", "15K"], "601": ["5K", "7K", "10K", "15K"], "602": ["10K", "15K"], "603": ["12K"], "617": ["10K", "15K"], "620": ["10K", "15K"]};/* v5.13: tanques a los que aplica cada actividad (vacío = todos) */
+ACT.push([554,'Montaje de canopi','Armado']);
+ACT.forEach(a=>{a[3]=(a[0]===4||a[0]===7)?['Soldadura']:[];a[4]=true;a[5]=APL0[String(a[0])]||null});
 function actsFor(m,inc,pr){
  const l=ACT.filter(a=>(inc||a[4]!==false)&&(a[2]===m||(a[3]||[]).includes(m))&&(inc||actOK(a[0],pr)));
  const own=l.filter(a=>a[2]===m),norm=own.filter(a=>!/S$/.test(String(a[0]))),sd=own.filter(a=>/S$/.test(String(a[0]))),ext=l.filter(a=>a[2]!==m);
  return [...norm,...ext,...sd];
 }
+let _aplM=null;
 function catApply(et,ac,nosave){
  if(!Array.isArray(et)||!et.length||!Array.isArray(ac)||!ac.length)return false;
  const prod=et.filter(e=>e.productiva!==false&&e.orden>0).sort((a,b)=>a.orden-b.orden);
@@ -799,8 +802,8 @@ function catApply(et,ac,nosave){
  ETAPAS.length=0;prod.forEach(e=>ETAPAS.push(e.nombre));
  Object.keys(ETINFO).forEach(k=>delete ETINFO[k]);
  et.forEach(e=>{ETINFO[e.nombre]={activa:e.activa!==false,productiva:e.productiva!==false,orden:e.orden}});
- const n=ac.slice().sort((a,b)=>a.orden-b.orden).map(a=>[/^\d+$/.test(String(a.codigo))?+a.codigo:String(a.codigo),a.nombre,a.macroetapa,a.tambien_en||[],a.activa!==false]);
- ACT.length=0;n.forEach(x=>ACT.push(x));
+ const n=ac.slice().sort((a,b)=>a.orden-b.orden).map(a=>[/^\d+$/.test(String(a.codigo))?+a.codigo:String(a.codigo),a.nombre,a.macroetapa,a.tambien_en||[],a.activa!==false,(Array.isArray(a.aplica_a)&&a.aplica_a.length)?a.aplica_a:null]);
+ ACT.length=0;_aplM=null;n.forEach(x=>ACT.push(x));
  if(!nosave){try{localStorage.setItem('hh_cat_v42',JSON.stringify({et,ac}))}catch(e){}}
  return true}
 async function catFetch(){
@@ -817,9 +820,19 @@ const ACT12_EXTRA=new Set(['37','38','39','40']);/* correcciones de hallazgos: s
 const listaKey=p=>{if(typeof p==='string')p=(typeof S!=='undefined'&&S.proyectos||[]).find(x=>x.num===p);const c=Math.round(+((p||{}).cap)||0);return c?(c%1000===0?'T'+(c/1000)+'K':'T'+c):''};
 const _lm={n:-1,m:{}};
 function listaPropia(k){if(!k)return false;if(_lm.n!==ACT.length){_lm.n=ACT.length;_lm.m={}}if(!(k in _lm.m))_lm.m[k]=ACT.some(a=>String(a[0]).startsWith(k+'-'));return _lm.m[k]}
+/* v5.13: clave del tanque según la capacidad del proyecto (y canopi si la referencia lo dice) */
+const TK_CAP=[[800,'800'],[1200,'1.2K'],[1400,'1.4K'],[2200,'2.2K'],[3000,'3K'],[5000,'5K'],[7000,'7K'],[10000,'10K'],[15000,'15K']];
+function tankKey(p){if(typeof p==='string')p=(typeof S!=='undefined'&&S.proyectos||[]).find(x=>x.num===p);if(!p)return '';const c=+p.cap||0;if(!c)return '';
+ let b=null,d=1e9;TK_CAP.forEach(x=>{const e=Math.abs(x[0]-c);if(e<d){d=e;b=x}});if(!b||d>b[0]*.12)return '';
+ return (b[1]==='3K'&&/canop/i.test(String(p.ref||'')+' '+String(p.nombre||'')))?'3K Canopi':b[1]}
+function aplMap(){if(!_aplM)_aplM=new Map(ACT.map(a=>[String(a[0]),a[5]||null]));return _aplM}
 function actOK(code,p){const c=String(code),k=listaKey(p),own=listaPropia(k);
  if(/^T\d+K?-/.test(c))return own&&c.startsWith(k+'-');
- return own?ACT12_EXTRA.has(c):!NUEVAS12.has(c)}
+ if(own)return ACT12_EXTRA.has(c);
+ if(NUEVAS12.has(c))return false;
+ const ap=aplMap().get(c);if(!ap||!ap.length)return true;
+ const tk=tankKey(p);if(!tk)return true;
+ return ap.includes(tk)||(tk==='3K Canopi'&&ap.includes('3K'))}
 /* v5.12: etapas que de verdad tienen actividades para el modelo del proyecto elegido */
 function etapasPara(pn){const p=pn?(S.proyectos||[]).find(x=>x.num===pn):null;return etapasOn().filter(e=>!p||actsFor(e,false,p).length>0)}
 const actName=id=>(ACT.find(a=>a[0]==id)||[0,'—'])[1];
@@ -1647,7 +1660,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.12.1';
+const APP_VER='5.13.0';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -2553,7 +2566,7 @@ function pCatalogo(){
  const accE=`${btn(icon('plus',15)+' Nueva etapa','catNewE','','sm')}`;
  const acts=ACT.filter(a=>a[2]===cur);
  const rowsA=acts.map(a=>{const on=a[4]!==false,h=catHoras(r=>String(r.actId)===String(a[0]));
-  const tam=(a[3]||[]).length?`<span class="stat" style="--c:#8B5CF6">también en ${esc(a[3].join(', '))}</span>`:'';
+  const tam=((a[3]||[]).length?`<span class="stat" style="--c:#8B5CF6">también en ${esc(a[3].join(', '))}</span>`:'')+((a[5]||[]).length?` <span class="stat" style="--c:#0EA5E9">solo: ${esc(a[5].join(', '))}</span>`:'');
   return `<tr style="${on?'':'opacity:.55'}"><td><b>${esc(a[0])}</b></td><td>${esc(a[1])} ${tam}</td><td class="num">${nf(h,0)}</td><td>${on?'<span class="stat" style="--c:#22C55E">Activa</span>':'<span class="stat" style="--c:#F59E0B">Desactivada</span>'}</td>
    <td style="white-space:nowrap;text-align:right"><button class="btn sm ghost" data-act="catRenA" data-v="${esc(a[0])}">Renombrar</button> <button class="btn sm ghost" data-act="catMovA" data-v="${esc(a[0])}">Mover</button> <button class="btn sm ghost" data-act="catTogA" data-v="${esc(a[0])}">${on?'Desactivar':'Activar'}</button></td></tr>`}).join('');
  const hist=S.historial.filter(h=>/^(etapas|actividades)\./.test(h.campo)).slice().reverse().slice(0,15);
@@ -3592,7 +3605,7 @@ async function nbLoad(){
  if(seeded){if(NB.perfil&&NB.perfil.rol==='Gerencia'){nbSave()}else NB.snap=nbSnapNow()}
  NB.sig=nbSig()}
 function nbSnapNow(){const r=nbRows();const o={};NB_ORDER.forEach(([c])=>{o[c]=r[c]});return o}
-function nbSig(){let h=0;const s=ETAPAS.join()+JSON.stringify(ETINFO)+ACT.map(a=>a[0]+a[1]+a[2]+(a[3]||[]).join()+a[4]).join()+S.registros.map(r=>r.id+r.estado+r.horas+(r.pend?1:0)+(r.hallazgo||'')+(r.causa||'')+(r.origen||'')+(r.persona||'')).join('|')+S.proyectos.map(p=>p.num+p.estado+((p.exp||{}).total||0)).join(',')+S.tecnicos.map(t=>t.codigo+t.activo+t.turno).join(',')+S.hallazgos.map(x=>x.codigo+x.estado+(x.ciclos||0)+(x.esc?1:0)+(x.autEn?1:0)+(x.asigIni||'')).join(',')+(S.hhist||[]).length+'L'+(S.lib||[]).map(x=>x.codigo+x.estado+(x.asigIni||'')).join(',')+'f'+(S.hfotos||[]).length+JSON.stringify(S.rota)+JSON.stringify(S.settings.ajh||{})+JSON.stringify(S.settings.ret||{})+JSON.stringify(S.settings.desemp||{})+JSON.stringify(S.settings.danos||[]).length+JSON.stringify(S.settings.evals||[]).length+JSON.stringify(S.settings.desemp_pub||{}).length+S.turnos.map(t=>t.nombre+nbJ(t.dias)).join('');
+function nbSig(){let h=0;const s=ETAPAS.join()+JSON.stringify(ETINFO)+ACT.map(a=>a[0]+a[1]+a[2]+(a[3]||[]).join()+a[4]+(a[5]||[]).join()).join()+S.registros.map(r=>r.id+r.estado+r.horas+(r.pend?1:0)+(r.hallazgo||'')+(r.causa||'')+(r.origen||'')+(r.persona||'')).join('|')+S.proyectos.map(p=>p.num+p.estado+((p.exp||{}).total||0)).join(',')+S.tecnicos.map(t=>t.codigo+t.activo+t.turno).join(',')+S.hallazgos.map(x=>x.codigo+x.estado+(x.ciclos||0)+(x.esc?1:0)+(x.autEn?1:0)+(x.asigIni||'')).join(',')+(S.hhist||[]).length+'L'+(S.lib||[]).map(x=>x.codigo+x.estado+(x.asigIni||'')).join(',')+'f'+(S.hfotos||[]).length+JSON.stringify(S.rota)+JSON.stringify(S.settings.ajh||{})+JSON.stringify(S.settings.ret||{})+JSON.stringify(S.settings.desemp||{})+JSON.stringify(S.settings.danos||[]).length+JSON.stringify(S.settings.evals||[]).length+JSON.stringify(S.settings.desemp_pub||{}).length+S.turnos.map(t=>t.nombre+nbJ(t.dias)).join('');
  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return s.length+':'+h}
 
 /* ---------- Guardado en la nube (solo cambios) ---------- */
@@ -7610,7 +7623,7 @@ async function asgRpc(fn,args,okMsg,local){
  const k=VV_ET.indexOf((args&&args._e)||'');
  if(S.demo){local();renderPage(true);toast(okMsg,'ok');return true}
  if(NB.cbusy)return false;NB.cbusy=true;const a={...args};delete a._e;
- try{const L=a.p_actividades;if(Array.isArray(L)&&L.length>50){for(let i=0;i<L.length;i+=50)await nbRpc(fn,{...a,p_actividades:L.slice(i,i+50)})}else await nbRpc(fn,a);await nbReloadChk();U.vivoK=k>=0?k:U.vivoK;renderPage(true);toast(okMsg,'ok');return true}
+ try{await nbRpc(fn,a);await nbReloadChk();U.vivoK=k>=0?k:U.vivoK;renderPage(true);toast(okMsg,'ok');return true}
  catch(x){toast(nbMsg(x),'er');return false}finally{NB.cbusy=false}}
 function asgLocal(p,e,codes,tecs){codes.forEach(c=>{VV_ASG=VV_ASG.filter(x=>!(x.proy===p&&String(x.act)===String(c)&&!tecs.includes(x.tec)));tecs.forEach(t=>{const o=VV_ASG.find(x=>x.proy===p&&String(x.act)===String(c)&&x.tec===t);if(o){if(o.estado==='No realizada'){o.estado='Asignada';o.nota='';o.term=''}}else VV_ASG.push({proy:p,act:String(c),etapa:e,tec:t,estado:'Asignada',por:U.name||'',en:new Date().toISOString(),term:'',nota:''})})})}
 function vvQr(p){
