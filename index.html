@@ -786,18 +786,12 @@ ACT.push(
 ['T12K-091',"Aplicación y retiro de jabón neutro","Lavado jabonoso y químico"]
 );
 /* v4.2: [código, nombre, etapa, también_en, activa]. Las actividades 4 y 7 se ofrecen también en Soldadura */
-const APL0={"202": ["5K", "7K", "10K", "15K"], "203": ["10K", "15K"], "10": ["5K", "7K", "10K", "15K"], "501": ["5K", "7K", "10K", "15K"], "502": ["10K", "15K"], "503": ["12K"], "10.1": ["5K", "7K", "10K", "15K"], "554": ["3K Canopi"], "511": ["10K", "15K"], "512": ["10K", "15K"], "527": ["10K", "15K"], "528": ["10K", "15K"], "42": ["10K", "15K"], "532": ["10K", "15K"], "533": ["10K", "15K"], "546": ["10K", "15K"], "547": ["10K", "15K"], "548": ["10K", "15K"], "552": ["10K", "15K"], "553": ["10K", "15K"], "601": ["5K", "7K", "10K", "15K"], "602": ["10K", "15K"], "603": ["12K"], "617": ["10K", "15K"], "620": ["10K", "15K"]};/* v5.13: tanques a los que aplica cada actividad (vacío = todos) */
-ACT.push([554,'Montaje de canopi','Armado']);
-ACT.forEach(a=>{a[3]=(a[0]===4||a[0]===7)?['Soldadura']:[];a[4]=true;a[5]=APL0[String(a[0])]||null});
+ACT.forEach(a=>{a[3]=(a[0]===4||a[0]===7)?['Soldadura']:[];a[4]=true});
 function actsFor(m,inc,pr){
  const l=ACT.filter(a=>(inc||a[4]!==false)&&(a[2]===m||(a[3]||[]).includes(m))&&(inc||actOK(a[0],pr)));
  const own=l.filter(a=>a[2]===m),norm=own.filter(a=>!/S$/.test(String(a[0]))),sd=own.filter(a=>/S$/.test(String(a[0]))),ext=l.filter(a=>a[2]!==m);
- return [...norm,...ext,...sd].map(a=>(pr&&!inc&&/4, 3, 2, 1, 5, 6, 7/.test(a[1]))?[a[0],a[1].replace(/ ?4, 3, 2, 1, 5, 6, 7/,rompTxt(pr)),...a.slice(2)]:a);
+ return [...norm,...ext,...sd];
 }
-/* v5.13.1: los rompeolas se nombran según el plano de cada tanque (2.2K y 3K = 2; 10K = 7; los demás, sin números: el plano manda) */
-const ROMP_TK={'2.2K':'1, 2','3K':'1, 2','3K Canopi':'1, 2','10K':'4, 3, 2, 1, 5, 6, 7'};
-function rompTxt(p){const t=ROMP_TK[tankKey(p)];return t?' '+t:''}
-let _aplM=null;
 function catApply(et,ac,nosave){
  if(!Array.isArray(et)||!et.length||!Array.isArray(ac)||!ac.length)return false;
  const prod=et.filter(e=>e.productiva!==false&&e.orden>0).sort((a,b)=>a.orden-b.orden);
@@ -805,8 +799,8 @@ function catApply(et,ac,nosave){
  ETAPAS.length=0;prod.forEach(e=>ETAPAS.push(e.nombre));
  Object.keys(ETINFO).forEach(k=>delete ETINFO[k]);
  et.forEach(e=>{ETINFO[e.nombre]={activa:e.activa!==false,productiva:e.productiva!==false,orden:e.orden}});
- const n=ac.slice().sort((a,b)=>a.orden-b.orden).map(a=>[/^\d+$/.test(String(a.codigo))?+a.codigo:String(a.codigo),a.nombre,a.macroetapa,a.tambien_en||[],a.activa!==false,(Array.isArray(a.aplica_a)&&a.aplica_a.length)?a.aplica_a:null]);
- ACT.length=0;_aplM=null;n.forEach(x=>ACT.push(x));
+ const n=ac.slice().sort((a,b)=>a.orden-b.orden).map(a=>[/^\d+$/.test(String(a.codigo))?+a.codigo:String(a.codigo),a.nombre,a.macroetapa,a.tambien_en||[],a.activa!==false]);
+ ACT.length=0;n.forEach(x=>ACT.push(x));
  if(!nosave){try{localStorage.setItem('hh_cat_v42',JSON.stringify({et,ac}))}catch(e){}}
  return true}
 async function catFetch(){
@@ -823,19 +817,9 @@ const ACT12_EXTRA=new Set(['37','38','39','40']);/* correcciones de hallazgos: s
 const listaKey=p=>{if(typeof p==='string')p=(typeof S!=='undefined'&&S.proyectos||[]).find(x=>x.num===p);const c=Math.round(+((p||{}).cap)||0);return c?(c%1000===0?'T'+(c/1000)+'K':'T'+c):''};
 const _lm={n:-1,m:{}};
 function listaPropia(k){if(!k)return false;if(_lm.n!==ACT.length){_lm.n=ACT.length;_lm.m={}}if(!(k in _lm.m))_lm.m[k]=ACT.some(a=>String(a[0]).startsWith(k+'-'));return _lm.m[k]}
-/* v5.13: clave del tanque según la capacidad del proyecto (y canopi si la referencia lo dice) */
-const TK_CAP=[[800,'800'],[1200,'1.2K'],[1400,'1.4K'],[2200,'2.2K'],[3000,'3K'],[5000,'5K'],[7000,'7K'],[10000,'10K'],[15000,'15K']];
-function tankKey(p){if(typeof p==='string')p=(typeof S!=='undefined'&&S.proyectos||[]).find(x=>x.num===p);if(!p)return '';const c=+p.cap||0;if(!c)return '';
- let b=null,d=1e9;TK_CAP.forEach(x=>{const e=Math.abs(x[0]-c);if(e<d){d=e;b=x}});if(!b||d>b[0]*.12)return '';
- return (b[1]==='3K'&&/canop/i.test(String(p.ref||'')+' '+String(p.nombre||'')))?'3K Canopi':b[1]}
-function aplMap(){if(!_aplM)_aplM=new Map(ACT.map(a=>[String(a[0]),a[5]||null]));return _aplM}
 function actOK(code,p){const c=String(code),k=listaKey(p),own=listaPropia(k);
  if(/^T\d+K?-/.test(c))return own&&c.startsWith(k+'-');
- if(own)return ACT12_EXTRA.has(c);
- if(NUEVAS12.has(c))return false;
- const ap=aplMap().get(c);if(!ap||!ap.length)return true;
- const tk=tankKey(p);if(!tk)return true;
- return ap.includes(tk)||(tk==='3K Canopi'&&ap.includes('3K'))}
+ return own?ACT12_EXTRA.has(c):!NUEVAS12.has(c)}
 /* v5.12: etapas que de verdad tienen actividades para el modelo del proyecto elegido */
 function etapasPara(pn){const p=pn?(S.proyectos||[]).find(x=>x.num===pn):null;return etapasOn().filter(e=>!p||actsFor(e,false,p).length>0)}
 const actName=id=>(ACT.find(a=>a[0]==id)||[0,'—'])[1];
@@ -1620,7 +1604,7 @@ function pTurnos(){
   return `<div class="day"><div><b>${DN[k]}</b><div class="mut3" style="font-size:12px">${d.on?hh(h)+' HH':'Sin jornada'}</div></div><button class="sw ${d.on?'on':''}" ${G?`data-act="tDay" data-k="${k}"`:'disabled'} aria-label="Activar ${DN[k]}"></button>
   <div><div class="ctl"><input type="time" class="inp" value="${d.ini}" data-tf="${k}.ini" ${G?'':'disabled'}><span class="mut">→</span><input type="time" class="inp" value="${d.fin}" data-tf="${k}.fin" ${G?'':'disabled'}><span class="mut3" style="font-size:12px">Receso</span><input type="number" class="inp n" value="${d.rec}" min="0" data-tf="${k}.rec" ${G?'':'disabled'}><span class="mut3" style="font-size:12px">Alim.</span><input type="number" class="inp n" value="${d.ali}" min="0" data-tf="${k}.ali" ${G?'':'disabled'}></div>
   <div class="tl" style="margin-top:8px;${d.on?'':'opacity:.3'}" data-tip="${esc(DN[k]+'\n'+d.ini+' → '+d.fin+'\nEfectivas: '+hh(h)+' HH\nDescansos: '+((+d.rec||0)+(+d.ali||0))+' min')}">${d.on?`<i style="left:${a}%;width:${w}%;opacity:.35"></i><i style="left:${a}%;width:${wd}%"></i>`:''}</div></div></div>`}).join('');
- const wkH=S.tecnicos.filter(x=>x.registra&&x.activo!==false).map(x=>{const tt=S.turnos.find(y=>y.id===x.turno);return `<tr><td>${esc(x.nombre)}</td><td class="sub">${esc(tt?tt.nombre:'—')}</td>${[1,2,3,4,5,6].map(k=>`<td class="num">${tt?nf(horasDia(tt.dias[k]),2):'—'}</td>`).join('')}<td class="num">${tt?badge(nf(semanaH(tt),2),Math.abs(semanaH(tt)-meta)<.01?'ok':'wa'):''}</td></tr>`}).join('');
+ const wkH=S.tecnicos.filter(x=>enTurno(x)&&x.activo!==false).map(x=>{const tt=S.turnos.find(y=>y.id===x.turno);return `<tr><td>${esc(x.nombre)}</td><td class="sub">${esc(tt?tt.nombre:'—')}</td>${[1,2,3,4,5,6].map(k=>`<td class="num">${tt?nf(horasDia(tt.dias[k]),2):'—'}</td>`).join('')}<td class="num">${tt?badge(nf(semanaH(tt),2),Math.abs(semanaH(tt)-meta)<.01?'ok':'wa'):''}</td></tr>`}).join('');
  return `<div class="tabs">${S.turnos.map(x=>`<button class="${x.id===t.id?'on':''}" data-act="tSel" data-v="${x.id}">${esc(x.nombre)}</button>`).join('')}${G?btn(icon('plus',15)+' Nuevo turno','newTurno','','sm ghost'):''}</div>
  <div class="g12"><div class="c8">${card(esc(t.nombre),'Las horas efectivas se calculan: salida − entrada − receso − alimentación',days+`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">${est}<span class="mut3" style="font-size:12.5px">Última modificación: ${t.mod&&t.mod.ts?dlabel(ymd(new Date(t.mod.ts)))+' por '+esc(t.mod.por):esc((t.mod&&t.mod.por)||'')}</span>${G?`<span style="margin-left:auto;display:flex;gap:8px">${btn('Renombrar','renTurno','','sm ghost')}${btn(icon('check',15)+' Guardar cambios','tSave','','sm')}</span>`:''}</div>`,{})}</div>
  <div class="c4">${card('Cómo se calcula','Sin horas fijas en el sistema',`<dl class="kv"><dt>Lunes a viernes</dt><dd>receso 15 min + alimentación 30 min</dd><dt>Sábado</dt><dd>receso 30 min, sin alimentación</dd><dt>Meta semanal</dt><dd>${meta} HH</dd></dl><p class="mut3" style="font-size:12.5px;margin-top:12px">Gerencia puede cambiar cualquier hora o descanso por día; el sistema recalcula las HH programadas, faltantes y excedentes.</p>${G?`<div class="fld" style="margin-top:12px"><label>Meta semanal (HH)</label><input class="inp" type="number" step="0.5" value="${meta}" data-act="none" id="metaIn"></div>${btn('Guardar meta','saveMeta','','sm ghost')}`:''}`)}</div></div>
@@ -1663,7 +1647,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.15.0';
+const APP_VER='5.12.2';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -2432,6 +2416,8 @@ function capForm(tec){
 }
 
 
+/* v5.12.2: Calidad no registra HH pero sí aparece en turnos y horarios */
+const enTurno=t=>!!t&&(t.registra||t.area==='Calidad'||t.rol==='Calidad');
 /* ---------- v5.1.3 · ajustes de horario por persona y día (sin crear turnos) ---------- */
 /* S.settings.ajh = { 'AAAA-MM-DD': { CODIGO: {i:entrada,o:salida,r:receso,a:alimentación,l:1 si libre,m:motivo,u:quién,t:cuándo} } } */
 /* v5.1.3 · fecha de retiro: S.settings.ret = { CODIGO: 'AAAA-MM-DD' } (último día laborado) */
@@ -2450,7 +2436,7 @@ function ajhQuitaSem(w,code){const t=S.tecnicos.find(x=>x.codigo===code);if(!t||
 function ajhRango(c){return c&&c.on?t12(c.ini).replace(' ','')+' a '+t12(c.fin).replace(' ','')+' ('+hh(horasDia(c))+' h)':'libre'}
 /* Cambiar el horario de un turno rige hacia adelante: las semanas ya trabajadas se congelan solas, persona por persona */
 function ajhCongelar(tu,k){k=+k;const hoyW=monday(today());const fs=live().map(r=>r.fecha).filter(Boolean).sort();if(!fs.length)return 0;const d=tu.dias[k];if(!d||!d.on)return 0;let n=0;
- S.tecnicos.filter(t=>t.registra).forEach(t=>{for(let w=monday(fs[0]);w<hoyW;w=addDays(w,7)){const dt=dateOfK(w,k);if(dt>=hoyW)continue;if(t.alta&&dt<t.alta)continue;if(ajhGet(t,dt))continue;if(turnoDe(t,dt)!==tu.id)continue;
+ S.tecnicos.filter(t=>enTurno(t)).forEach(t=>{for(let w=monday(fs[0]);w<hoyW;w=addDays(w,7)){const dt=dateOfK(w,k);if(dt>=hoyW)continue;if(t.alta&&dt<t.alta)continue;if(ajhGet(t,dt))continue;if(turnoDe(t,dt)!==tu.id)continue;
   ajhPon(t,dt,{i:d.ini,o:d.fin,r:+d.rec||0,a:+d.ali||0,m:'Horario vigente en esa fecha (congelado al cambiar el turno)',u:U.name,t:new Date().toISOString()});n++}});return n}
 function tfApply(id,k,f,nv){const tu=S.turnos.find(x=>x.id===id),d=tu.dias[k];
  ajhCongelar(tu,k);
@@ -2472,7 +2458,7 @@ function ajhSave(){const e=ajhRead();if(!e)return;const stamp={u:U.name,t:new Da
  const t=S.tecnicos.find(x=>x.codigo===M.code),antes=diaCfg(t,M.dt);ajhPon(t,M.dt,{...e,...stamp});
  logH('Ajuste de horario · '+t.nombre+' · '+dfull(M.dt),ajhRango(antes),(e.l?'libre':ajhRango({on:1,ini:e.i,fin:e.o,rec:e.r,ali:e.a}))+' · '+e.m,t.codigo);save();closeModal();renderPage(true);toast('Ajuste guardado: '+t.nombre.split(' ')[0]+' · '+dfull(dt0),'ok')}
 function ajhDel(){const t=S.tecnicos.find(x=>x.codigo===M.code);if(!t)return;const antes=diaCfg(t,M.dt);ajhQuita(t,M.dt);const des=diaCfg(t,M.dt);logH('Ajuste de horario quitado · '+t.nombre+' · '+dfull(M.dt),ajhRango(antes),ajhRango(des),t.codigo);save();closeModal();renderPage(true);toast('Ajuste quitado: vuelve al horario del turno','ok')}
-function ajhDiaOpen(k){const w=U.semW,dt=dateOfK(w,+k);const techs=S.tecnicos.filter(t=>t.registra&&t.activo!==false&&!(t.alta&&dt<t.alta)&&!(retDe(t)&&dt>retDe(t)));const con=techs.filter(t=>{const c=diaCfg(t,dt);return c&&c.on});if(!techs.length){toast('No hay personal para ese día.','wa');return}
+function ajhDiaOpen(k){const w=U.semW,dt=dateOfK(w,+k);const techs=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false&&!(t.alta&&dt<t.alta)&&!(retDe(t)&&dt>retDe(t)));const con=techs.filter(t=>{const c=diaCfg(t,dt);return c&&c.on});if(!techs.length){toast('No hay personal para ese día.','wa');return}
  M={type:'ajhdia',dt};const c=con.length?diaCfg(con[0],dt):null;
  openModal(mh('Ajustar el día para varias personas · '+dfull(dt))+`<p class="mut" style="margin-bottom:6px">Sirve para un festivo, un domingo trabajado o un día con horario distinto. Marca solo a quienes trabajaron. Se aplica solo ese día y no crea ni cambia turnos. Funciona también en semanas pasadas.</p>`+
  `<div style="max-height:170px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:8px 0">${techs.map(t=>`<label style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ajp="${t.codigo}" ${diaCfg(t,dt).on?'checked':''}> <b>${esc(t.nombre)}</b> <span class="mut3" style="font-size:12px">${ajhRango(diaCfg(t,dt))}</span></label>`).join('')}</div>`+ajhFields(c,null,!c)+mf('Aplicar a las personas marcadas','ajhSave'))}
@@ -2489,8 +2475,8 @@ function turnosCfg(){
   return `<div class="day"><div><b>${DN[k]}</b><div class="mut3" style="font-size:12px">${d.on?hh(h)+' HH efectivas':'Sin jornada'}</div></div><button class="sw ${d.on?'on':''}" ${G?`data-act="tDay" data-k="${k}"`:'disabled'} aria-label="Activar ${DN[k]}"></button>
   <div><div class="ctl"><input type="time" class="inp" value="${d.ini}" data-tf="${k}.ini" ${G?'':'disabled'} aria-label="Hora de inicio"><span class="mut">→</span><input type="time" class="inp" value="${d.fin}" data-tf="${k}.fin" ${G?'':'disabled'} aria-label="Hora de salida"><span class="mut3" style="font-size:12px">Receso (min)</span><input type="number" class="inp n" value="${d.rec}" min="0" data-tf="${k}.rec" ${G?'':'disabled'}><span class="mut3" style="font-size:12px">Alim. (min)</span><input type="number" class="inp n" value="${d.ali}" min="0" data-tf="${k}.ali" ${G?'':'disabled'}>${cross&&d.on?badge('termina al día siguiente','v'):''}</div>
   <div class="tl" style="margin-top:8px;${d.on?'':'opacity:.3'}" data-tip="${esc(DN[k]+'\n'+d.ini+' → '+d.fin+'\nEfectivas: '+hh(h)+' HH\nDescansos: '+((+d.rec||0)+(+d.ali||0))+' min')}">${d.on?`<i style="left:0;width:${ws}%;opacity:.3"></i><i style="left:0;width:${we}%"></i>`:''}</div></div></div>`}).join('');
- const asg=S.tecnicos.filter(x=>x.registra&&x.activo!==false&&x.turno===t.id);const otros=S.tecnicos.filter(x=>x.registra&&x.turno!==t.id&&x.activo!==false);
- const cmp=S.turnos.map(x=>({x,h:semanaH(x),n:S.tecnicos.filter(y=>y.registra&&y.activo!==false&&y.turno===x.id).length}));const sc=Math.max(meta,...cmp.map(c=>c.h))*1.12;
+ const asg=S.tecnicos.filter(x=>enTurno(x)&&x.activo!==false&&x.turno===t.id);const otros=S.tecnicos.filter(x=>enTurno(x)&&x.turno!==t.id&&x.activo!==false);
+ const cmp=S.turnos.map(x=>({x,h:semanaH(x),n:S.tecnicos.filter(y=>enTurno(y)&&y.activo!==false&&y.turno===x.id).length}));const sc=Math.max(meta,...cmp.map(c=>c.h))*1.12;
  const cmpH=cmp.map(({x,h,n})=>{const col=Math.abs(h-meta)<.01?'var(--ok)':h<meta?'var(--wa)':'var(--er)';return `<div style="margin-bottom:14px;${x.activo===0?'opacity:.55':''}"><div class="prh"><span>${esc(x.nombre)}${x.activo===0?' '+badge('inactivo','n'):''}</span><span class="prn">${hh(h)} <em>/ ${meta} HH · ${n} persona${n===1?'':'s'}</em></span></div><div class="cbar"><i style="width:${h/sc*100}%;background:${col}"></i><b class="mk" style="left:${meta/sc*100}%"></b></div></div>`}).join('');
  return `<div class="tabs">${S.turnos.map(x=>`<button class="${x.id===t.id?'on':''}" data-act="tSel" data-v="${x.id}">${esc(x.nombre)}${x.activo===0?' · inactivo':''}</button>`).join('')}${G?btn(icon('plus',15)+' Nuevo turno','newTurno','','sm ghost'):''}</div>
  <div class="g12"><div class="c8">${card(esc(t.nombre)+(t.activo===0?' '+badge('Inactivo','n'):''),'Horas efectivas = salida − entrada (si termina al día siguiente se suma 24 h) − receso − alimentación',days+`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">${est}<span class="mut3" style="font-size:12.5px">Última modificación: ${t.mod&&t.mod.ts?dlabel(ymd(new Date(t.mod.ts)))+' por '+esc(t.mod.por):esc((t.mod&&t.mod.por)||'')}</span></div>${G?`<div class="acts" style="margin-top:14px">${btn(icon('edit',14)+' Renombrar','renTurno','','sm ghost')}${btn(t.activo===0?'Volver a activar':'Sacar de funcionamiento','tActive','','sm ghost')}${btn(icon('trash',14)+' Eliminar turno','tDel','','sm dng')}</div>`:''}`)}</div>
@@ -2499,7 +2485,7 @@ function turnosCfg(){
 }
 function rotaDe(w,code){const t=S.tecnicos.find(x=>x.codigo===code);return turnoDe(t,w)}
 function turnosSem(){
- const G=can(['Gerencia','Auditoría']),w=U.semW,meta=+S.settings.meta||42;const techs=S.tecnicos.filter(t=>t.registra&&t.activo!==false);
+ const G=can(['Gerencia','Auditoría']),w=U.semW,meta=+S.settings.meta||42;const techs=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false);
  const hasSun=S.turnos.some(t=>t.dias[0]&&t.dias[0].on);const cols=hasSun?DORD:[1,2,3,4,5,6];
  const rows=techs.map(t=>{const id=rotaDe(w,t.codigo);const tu=S.turnos.find(x=>x.id===id);const tt=tu?semanaH(tu):0;
   return `<tr><td><div class="ttl">${esc(t.nombre)}</div><div class="sub">${esc(t.area)}</div></td><td>${G?`<select class="sel" style="height:34px;min-width:190px" data-rota="${t.codigo}">${activeTurnos().map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${esc(x.nombre)}</option>`).join('')}${tu&&tu.activo===0?`<option value="${tu.id}" selected>${esc(tu.nombre)} (inactivo)</option>`:''}<option value="LIBRE" ${id==='LIBRE'?'selected':''}>Libre / sin turno esta semana</option></select>`:esc(tu?tu.nombre:'Libre')}</td>${cols.map(k=>{const d=tu&&tu.dias[k];return `<td class="num" style="text-align:center">${d&&d.on?`<div class="ttl">${hh(horasDia(d))}</div><div class="sub">${d.ini}–${d.fin}</div>`:'<span class="mut3">—</span>'}</td>`}).join('')}<td class="num">${tu?badge(hh(tt),Math.abs(tt-meta)<.01?'ok':'wa'):'—'}</td><td><button class="ib" style="width:30px;height:30px" data-act="shareOne" data-c="${t.codigo}" data-tip="Compartir su horario" aria-label="Compartir horario">${icon('copy',14)}</button></td></tr>`}).join('');
@@ -2509,7 +2495,7 @@ function turnosSem(){
 }
 function rotaTexto(code){
  const w=U.semW,hasSun=S.turnos.some(t=>t.dias[0]&&t.dias[0].on);const cols=hasSun?DORD:[1,2,3,4,5,6];
- const techs=S.tecnicos.filter(t=>t.registra&&t.activo!==false&&(!code||t.codigo===code));
+ const techs=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false&&(!code||t.codigo===code));
  const head=`PROGRAMACIÓN SEMANAL LATAMKS · ${dlabel(w)} al ${dlabel(addDays(w,hasSun?6:5))}`;
  return head+'\n\n'+techs.map(t=>{const tu=S.turnos.find(x=>x.id===rotaDe(w,t.codigo));if(!tu)return `${t.nombre}: libre esta semana`;
   return `${t.nombre} — ${tu.nombre}\n`+cols.filter(k=>tu.dias[k]&&tu.dias[k].on).map(k=>`  ${DS[k]} ${dlabel(addDays(w,k===0?6:k-1))}: ${tu.dias[k].ini} a ${tu.dias[k].fin} (${hh(horasDia(tu.dias[k]))} h)`).join('\n')+`\n  Total: ${hh(semanaH(tu))} h`}).join('\n\n');
@@ -2569,7 +2555,7 @@ function pCatalogo(){
  const accE=`${btn(icon('plus',15)+' Nueva etapa','catNewE','','sm')}`;
  const acts=ACT.filter(a=>a[2]===cur);
  const rowsA=acts.map(a=>{const on=a[4]!==false,h=catHoras(r=>String(r.actId)===String(a[0]));
-  const tam=((a[3]||[]).length?`<span class="stat" style="--c:#8B5CF6">también en ${esc(a[3].join(', '))}</span>`:'')+((a[5]||[]).length?` <span class="stat" style="--c:#0EA5E9">solo: ${esc(a[5].join(', '))}</span>`:'');
+  const tam=(a[3]||[]).length?`<span class="stat" style="--c:#8B5CF6">también en ${esc(a[3].join(', '))}</span>`:'';
   return `<tr style="${on?'':'opacity:.55'}"><td><b>${esc(a[0])}</b></td><td>${esc(a[1])} ${tam}</td><td class="num">${nf(h,0)}</td><td>${on?'<span class="stat" style="--c:#22C55E">Activa</span>':'<span class="stat" style="--c:#F59E0B">Desactivada</span>'}</td>
    <td style="white-space:nowrap;text-align:right"><button class="btn sm ghost" data-act="catRenA" data-v="${esc(a[0])}">Renombrar</button> <button class="btn sm ghost" data-act="catMovA" data-v="${esc(a[0])}">Mover</button> <button class="btn sm ghost" data-act="catTogA" data-v="${esc(a[0])}">${on?'Desactivar':'Activar'}</button></td></tr>`}).join('');
  const hist=S.historial.filter(h=>/^(etapas|actividades)\./.test(h.campo)).slice().reverse().slice(0,15);
@@ -3245,12 +3231,12 @@ Object.assign(A,{
  fcMax:t=>{M={type:'fcmax',what:t.dataset.v};fcMaxRender()},
  diaLibre:t=>{if(!can(['Gerencia','Auditoría']))return;diaLibreOpen(+t.dataset.k)},diaLibreOk,
  semNav:t=>{const v=+t.dataset.v;U.semW=v===0?monday(today()):addDays(U.semW,7*v);renderPage(true)},
- semCopy:()=>{const p=addDays(U.semW,-7);S.rota[U.semW]={};S.tecnicos.filter(x=>x.registra).forEach(x=>{S.rota[U.semW][x.codigo]=turnoDe(x,p)});logH('Programación semanal','copiada de '+dlabel(p),dlabel(U.semW));save();renderPage(true);toast('Semana copiada','ok')},
+ semCopy:()=>{const p=addDays(U.semW,-7);S.rota[U.semW]={};S.tecnicos.filter(x=>enTurno(x)).forEach(x=>{S.rota[U.semW][x.codigo]=turnoDe(x,p)});logH('Programación semanal','copiada de '+dlabel(p),dlabel(U.semW));save();renderPage(true);toast('Semana copiada','ok')},
  semReset:()=>{delete S.rota[U.semW];S.tecnicos.forEach(t=>ajhQuitaSem(U.semW,t.codigo));save();renderPage(true);toast('Vuelven los turnos por defecto','ok')},
  semShare:()=>shareOpen(''),shareOne:t=>shareOpen(t.dataset.c),
  copyTxt:()=>{const e=$('#shTxt');try{navigator.clipboard.writeText(e.value).then(()=>toast('Texto copiado','ok'),()=>{e.select();document.execCommand('copy');toast('Texto copiado','ok')})}catch(x){e.select();try{document.execCommand('copy');toast('Texto copiado','ok')}catch(y){toast('Selecciona el texto y cópialo manualmente','wa')}}},
- rotaCSV:()=>{const w=U.semW;const cols=[1,2,3,4,5,6,0];const rows=S.tecnicos.filter(t=>t.registra&&t.activo!==false).map(t=>{const tu=S.turnos.find(x=>x.id===rotaDe(w,t.codigo));return [t.codigo,t.nombre,tu?tu.nombre:'Libre',...cols.map(k=>tu&&tu.dias[k]&&tu.dias[k].on?tu.dias[k].ini+'-'+tu.dias[k].fin+' ('+hh(horasDia(tu.dias[k]))+' h)':''),tu?hh(semanaH(tu)):'0']});const hd=['Código','Nombre','Turno',...cols.map(k=>DN[k]),'Total HH'];dl('programacion_'+w+'.csv',csvOf(hd,rows),tsvOf(hd,rows))},
- tActive:()=>{const t=S.turnos.find(x=>x.id===U.tsel);const n=S.tecnicos.filter(x=>x.turno===t.id&&x.registra&&x.activo!==false).length;logH('Turno '+t.nombre,t.activo===0?'inactivo':'activo',t.activo===0?'activo':'inactivo');t.activo=t.activo===0?1:0;t.mod={ts:new Date().toISOString(),por:U.name+' ('+U.role+')'};save();renderPage(true);toast(t.activo===0?'Turno fuera de funcionamiento'+(n?'. Reasigna a sus '+n+' personas':''):'Turno activo de nuevo',t.activo===0&&n?'wa':'ok')},
+ rotaCSV:()=>{const w=U.semW;const cols=[1,2,3,4,5,6,0];const rows=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false).map(t=>{const tu=S.turnos.find(x=>x.id===rotaDe(w,t.codigo));return [t.codigo,t.nombre,tu?tu.nombre:'Libre',...cols.map(k=>tu&&tu.dias[k]&&tu.dias[k].on?tu.dias[k].ini+'-'+tu.dias[k].fin+' ('+hh(horasDia(tu.dias[k]))+' h)':''),tu?hh(semanaH(tu)):'0']});const hd=['Código','Nombre','Turno',...cols.map(k=>DN[k]),'Total HH'];dl('programacion_'+w+'.csv',csvOf(hd,rows),tsvOf(hd,rows))},
+ tActive:()=>{const t=S.turnos.find(x=>x.id===U.tsel);const n=S.tecnicos.filter(x=>x.turno===t.id&&enTurno(x)&&x.activo!==false).length;logH('Turno '+t.nombre,t.activo===0?'inactivo':'activo',t.activo===0?'activo':'inactivo');t.activo=t.activo===0?1:0;t.mod={ts:new Date().toISOString(),por:U.name+' ('+U.role+')'};save();renderPage(true);toast(t.activo===0?'Turno fuera de funcionamiento'+(n?'. Reasigna a sus '+n+' personas':''):'Turno activo de nuevo',t.activo===0&&n?'wa':'ok')},
  tDel:()=>{const t=S.turnos.find(x=>x.id===U.tsel);const n=S.tecnicos.filter(x=>x.turno===t.id).length;if(n){toast('Primero reasigna a las '+n+' personas de este turno, o sácalo de funcionamiento.','wa');return}if(S.turnos.length<=1){toast('Debe existir al menos un turno','wa');return}
   confirmM('Eliminar turno','Se eliminará “'+esc(t.nombre)+'”. Los registros históricos conservan el nombre del turno. Si solo quieres dejar de usarlo, mejor sácalo de funcionamiento.','Eliminar turno',()=>{logH('Turno eliminado',t.nombre,'');S.turnos=S.turnos.filter(x=>x.id!==t.id);U.tsel=S.turnos[0].id;save();closeModal();renderPage(true);toast('Turno eliminado','ok')},1)},
  unasg:t=>{const c=S.tecnicos.find(x=>x.codigo===t.dataset.c);const otro=activeTurnos().find(x=>x.id!==c.turno);if(!otro){toast('No hay otro turno al que moverlo','wa');return}logH('Turno de '+c.nombre,turnoName(c.turno),turnoName(otro.id),c.codigo);tecCongelar(c);c.turno=otro.id;save();renderPage(true);toast(c.nombre+' pasó a '+otro.nombre,'ok')},
@@ -3274,13 +3260,13 @@ const rango=d=>t12(d.ini)+' – '+t12(d.fin);
 
 /* ---- asignación por día ---- */
 function diaLibreOpen(k){const w=U.semW,dt=dateOfK(w,k);M={type:'dlibre',k};
- const techs=S.tecnicos.filter(t=>t.registra&&t.activo!==false&&!(t.alta&&dt<t.alta));
+ const techs=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false&&!(t.alta&&dt<t.alta));
  const pr=techs.filter(t=>prog(t,dt)>0),tot=pr.reduce((a,t)=>a+prog(t,dt),0),conH=techs.filter(t=>jornadaInfo(t,dt).g>0);
  openModal(mh('Día no laborado · '+dfull(dt))+`<p class="mut" style="margin-bottom:12px">Todas las personas que tenían turno ese día pasan a <b>Libre</b>: <b>${pr.length} personas</b> y <b>${hh(tot)} HH</b> programadas dejan de contarse como faltantes.</p>`+
  (conH.length?`<div class="alrt wa"><div class="ai">${icon('warn',17)}</div><div><b>${conH.length} ${conH.length===1?'persona ya tiene':'personas ya tienen'} horas registradas ese día</b><small>Esas horas no se borran: quedarán como excedente para que las revises. ${esc(conH.map(t=>t.nombre+' ('+hh(jornadaInfo(t,dt).g)+' HH)').join(' · '))}</small></div></div>`:'')+
  `<p class="mut3" style="font-size:12.5px;margin-top:10px">Se puede deshacer: cambia a una persona en la lista de esta pantalla, o usa «Restablecer» para volver toda la semana a los turnos por defecto. Queda registrado en el historial.</p>`+mf('Marcar como no laborado','diaLibreOk'))}
 function diaLibreOk(){const k=M.k,w=U.semW,dt=dateOfK(w,k);S.rota[w]=S.rota[w]||{};let n=0;
- S.tecnicos.filter(t=>t.registra&&t.activo!==false&&!(t.alta&&dt<t.alta)).forEach(t=>{if(prog(t,dt)<=0)return;let v=S.rota[w][t.codigo];if(!v||typeof v==='string'){const base=v||t.turno;v={};for(let d=0;d<7;d++)v[d]=base}v[k]='LIBRE';ajhQuita(t,dt);S.rota[w][t.codigo]=v;n++});
+ S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false&&!(t.alta&&dt<t.alta)).forEach(t=>{if(prog(t,dt)<=0)return;let v=S.rota[w][t.codigo];if(!v||typeof v==='string'){const base=v||t.turno;v={};for(let d=0;d<7;d++)v[d]=base}v[k]='LIBRE';ajhQuita(t,dt);S.rota[w][t.codigo]=v;n++});
  logH('Programación '+dCorta(w)+' · '+DN[k],n+' personas con turno','Día no laborado ('+dfull(dt)+')');save();closeModal();renderPage(true);toast('Listo: '+n+' personas quedaron libres el '+dfull(dt),'ok')}
 function setRotaDay(code,k,val){
  const w=U.semW;S.rota[w]=S.rota[w]||{};const tec=S.tecnicos.find(x=>x.codigo===code);let v=S.rota[w][code];
@@ -3290,7 +3276,7 @@ function setRotaDay(code,k,val){
 }
 function uniformTurno(t,w){const ids=new Set();[1,2,3,4,5,6,0].forEach(k=>{const id=turnoDe(t,dateOfK(w,k));const tu=S.turnos.find(x=>x.id===id);if(tu&&tu.dias[k]&&tu.dias[k].on)ids.add(id)});return ids.size===1?[...ids][0]:(ids.size===0?'LIBRE':'')}
 function turnosSem(){
- const G=can(['Gerencia','Auditoría']),w=U.semW,meta=+S.settings.meta||42;const techs=S.tecnicos.filter(t=>t.registra&&t.activo!==false);
+ const G=can(['Gerencia','Auditoría']),w=U.semW,meta=+S.settings.meta||42;const techs=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false);
  const hasSun=techs.some(t=>horasDia((S.turnos.find(x=>x.id===turnoDe(t,dateOfK(w,0)))||{dias:{}}).dias[0])>0);const cols=[1,2,3,4,5,6,0];
  const opts=sel=>activeTurnos().map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(tCorto(x))}</option>`).join('')+`<option value="LIBRE" ${sel==='LIBRE'?'selected':''}>Libre</option>`;
  const rows=techs.map(t=>{let tt=0;const un=uniformTurno(t,w);
@@ -3305,7 +3291,7 @@ function turnosSem(){
 }
 /* ---- datos de la programación ---- */
 function rotaData(w,code){
- const techs=S.tecnicos.filter(t=>t.registra&&t.activo!==false&&(!code||t.codigo===code));const all=[1,2,3,4,5,6,0];const cell={};
+ const techs=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false&&(!code||t.codigo===code));const all=[1,2,3,4,5,6,0];const cell={};
  const pse={};techs.forEach(t=>all.forEach(k=>{const dt=dateOfK(w,k),o=ajhGet(t,dt);let id=turnoDe(t,dt),d;if(o){if(o.l)return;id='AJ|'+o.i+'|'+o.o+'|'+(+o.r||0)+'|'+(+o.a||0);d=diaCfg(t,dt);if(!pse[id])pse[id]={id,nombre:'Horario ajustado '+t12(o.i).replace(' ','')+'–'+t12(o.o).replace(' ',''),area:'',dias:{},activo:1};pse[id].dias[k]=d}else{const tu=S.turnos.find(x=>x.id===id);d=tu&&tu.dias[k]}if(!d||!d.on||horasDia(d)<=0)return;((cell[id]=cell[id]||{})[k]=cell[id][k]||[]).push(t)}));
  const sun=Object.values(cell).some(c=>c[0]&&c[0].length);const days=(sun?all:[1,2,3,4,5,6]).map(k=>({k,date:dateOfK(w,k)}));
  const rows=[...S.turnos,...Object.values(pse)].filter(tu=>cell[tu.id]).map(tu=>({tu,cells:cell[tu.id],sem:semanaH(tu)}));
@@ -3441,7 +3427,7 @@ function progRender(){
 function progAbrir(code){M={type:'prog',code:code||'',theme:'dark'};progRender()}
 const progNombre=ext=>(M.code?'horario_'+M.code+'_':'programacion_turnos_')+U.semW+'.'+ext;
 Object.assign(A,{
- rotaCSV:()=>{const w=U.semW,cols=[1,2,3,4,5,6,0];const rows=S.tecnicos.filter(t=>t.registra&&t.activo!==false).map(t=>{let tot=0;const cs=cols.map(k=>{const tu=S.turnos.find(x=>x.id===turnoDe(t,dateOfK(w,k))),d=diaCfg(t,dateOfK(w,k));const h=d&&d.on?horasDia(d):0;tot+=h;return h?(ajhGet(t,dateOfK(w,k))?'Ajustado':tCorto(tu))+' '+rango(d)+' ('+hh(h)+' h)':''});return [t.codigo,t.nombre,...cs,hh(tot)]});const hd=['Código','Nombre',...cols.map(k=>DN[k]+' '+dCorta(dateOfK(w,k))),'Total HH'];dl('programacion_'+w+'.csv',csvOf(hd,rows),tsvOf(hd,rows))},
+ rotaCSV:()=>{const w=U.semW,cols=[1,2,3,4,5,6,0];const rows=S.tecnicos.filter(t=>enTurno(t)&&t.activo!==false).map(t=>{let tot=0;const cs=cols.map(k=>{const tu=S.turnos.find(x=>x.id===turnoDe(t,dateOfK(w,k))),d=diaCfg(t,dateOfK(w,k));const h=d&&d.on?horasDia(d):0;tot+=h;return h?(ajhGet(t,dateOfK(w,k))?'Ajustado':tCorto(tu))+' '+rango(d)+' ('+hh(h)+' h)':''});return [t.codigo,t.nombre,...cs,hh(tot)]});const hd=['Código','Nombre',...cols.map(k=>DN[k]+' '+dCorta(dateOfK(w,k))),'Total HH'];dl('programacion_'+w+'.csv',csvOf(hd,rows),tsvOf(hd,rows))},
  progTodos:()=>progAbrir(''),progUno:t=>progAbrir(t.dataset.c),semShare:()=>progAbrir(''),shareOne:t=>progAbrir(t.dataset.c),
  progTheme:t=>{M.theme=t.dataset.v;progRender()},
  msgApply:()=>{if(!can(GA))return;msgGuardar(($('#pm_mot').value||'').trim(),($('#pm_tec').value||'').trim());M.msgOpen=true;progRender();toast('Mensajes aplicados a la imagen','ok')},
@@ -3608,7 +3594,7 @@ async function nbLoad(){
  if(seeded){if(NB.perfil&&NB.perfil.rol==='Gerencia'){nbSave()}else NB.snap=nbSnapNow()}
  NB.sig=nbSig()}
 function nbSnapNow(){const r=nbRows();const o={};NB_ORDER.forEach(([c])=>{o[c]=r[c]});return o}
-function nbSig(){let h=0;const s=ETAPAS.join()+JSON.stringify(ETINFO)+ACT.map(a=>a[0]+a[1]+a[2]+(a[3]||[]).join()+a[4]+(a[5]||[]).join()).join()+S.registros.map(r=>r.id+r.estado+r.horas+(r.pend?1:0)+(r.hallazgo||'')+(r.causa||'')+(r.origen||'')+(r.persona||'')).join('|')+S.proyectos.map(p=>p.num+p.estado+((p.exp||{}).total||0)).join(',')+S.tecnicos.map(t=>t.codigo+t.activo+t.turno).join(',')+S.hallazgos.map(x=>x.codigo+x.estado+(x.ciclos||0)+(x.esc?1:0)+(x.autEn?1:0)+(x.asigIni||'')).join(',')+(S.hhist||[]).length+'L'+(S.lib||[]).map(x=>x.codigo+x.estado+(x.asigIni||'')).join(',')+'f'+(S.hfotos||[]).length+JSON.stringify(S.rota)+JSON.stringify(S.settings.ajh||{})+JSON.stringify(S.settings.ret||{})+JSON.stringify(S.settings.desemp||{})+JSON.stringify(S.settings.danos||[]).length+JSON.stringify(S.settings.evals||[]).length+JSON.stringify(S.settings.desemp_pub||{}).length+S.turnos.map(t=>t.nombre+nbJ(t.dias)).join('');
+function nbSig(){let h=0;const s=ETAPAS.join()+JSON.stringify(ETINFO)+ACT.map(a=>a[0]+a[1]+a[2]+(a[3]||[]).join()+a[4]).join()+S.registros.map(r=>r.id+r.estado+r.horas+(r.pend?1:0)+(r.hallazgo||'')+(r.causa||'')+(r.origen||'')+(r.persona||'')).join('|')+S.proyectos.map(p=>p.num+p.estado+((p.exp||{}).total||0)).join(',')+S.tecnicos.map(t=>t.codigo+t.activo+t.turno).join(',')+S.hallazgos.map(x=>x.codigo+x.estado+(x.ciclos||0)+(x.esc?1:0)+(x.autEn?1:0)+(x.asigIni||'')).join(',')+(S.hhist||[]).length+'L'+(S.lib||[]).map(x=>x.codigo+x.estado+(x.asigIni||'')).join(',')+'f'+(S.hfotos||[]).length+JSON.stringify(S.rota)+JSON.stringify(S.settings.ajh||{})+JSON.stringify(S.settings.ret||{})+JSON.stringify(S.settings.desemp||{})+JSON.stringify(S.settings.danos||[]).length+JSON.stringify(S.settings.evals||[]).length+JSON.stringify(S.settings.desemp_pub||{}).length+S.turnos.map(t=>t.nombre+nbJ(t.dias)).join('');
  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return s.length+':'+h}
 
 /* ---------- Guardado en la nube (solo cambios) ---------- */
@@ -4792,7 +4778,7 @@ Object.assign(A,{
  ldet:t=>lDet(t.dataset.c),lTab:t=>{U.lTab=t.dataset.v;renderPage(true)},lPer:t=>{U.lkp=t.dataset.v;renderPage(true)},
  lFiltro:t=>{lScope().est=t.dataset.v;U.lTab='lista';renderPage(true)},lNew:()=>lNew(),lNewFor:t=>lNew({p:t.dataset.p,e:t.dataset.e}),
  lPreCerrar:async t=>{const p=t.dataset.p,e=t.dataset.e;U.vivoP=p;const I=lPreInfo(p,e);closeModal();await chkApply(e,I.pend.map(a=>String(a[0])),t.dataset.m);lNew({p,e})},
- lPreVer:t=>{const e=t.dataset.e;U.vivoP=t.dataset.p;U.vivoK=vvKp(t.dataset.p,e);closeModal();renderPage(true)},
+ lPreVer:t=>{const e=t.dataset.e;U.vivoP=t.dataset.p;U.vivoK=VV_ET.indexOf(e);closeModal();renderPage(true)},
  lPreReabrir:t=>{const p=t.dataset.p,e=t.dataset.e;confirmM('Reabrir actividades','¿Reabrir las actividades de '+esc(e)+'? Quedan pendientes otra vez y podrás cerrar solo las que correspondan.','Sí, reabrir',async()=>{U.vivoP=p;closeModal();await chkApply(e,lPreInfo(p,e).AC.map(a=>String(a[0])),'Pendiente');lNew({p,e})})},
  lAct:t=>lAct(t.dataset.k,t.dataset.c),lDo:t=>lDo(t.dataset.k,t.dataset.c),lSave:()=>lSave(),lExp:()=>lXlsx(),lWA:t=>lWA(t.dataset.c)});
 PAGES.liberaciones=pLiberaciones;
@@ -4958,7 +4944,7 @@ function apClas(code){return AP.clas.find(x=>x.codigo===code)||null}
 function apHall(p){return S.hallazgos.filter(h=>h.proy===p.num&&h.estado!=='Anulado').map(h=>{const c=apClas(h.codigo);return{...h,crit:c&&c.criticidad||'',zona:c&&c.zona||apZonaTxt((h.ubic||'')+' '+(h.desc||'')),zInf:!(c&&c.zona),cerr:h.estado==='Cerrado'?(hDate(h.cierEn)||h.fecha):''}})}
 function apCli(p){const V=AP.vis.filter(v=>v.proyecto===p.num&&apVisOk(v));return{V,O:AP.obs.filter(o=>V.some(v=>v.id===o.visita_id)).map(o=>({...o,v:V.find(v=>v.id===o.visita_id)}))}}
 function apStages(p){const c=vvCalc(p);const fin=p.estado&&p.estado!=='Activo';const H=apHall(p);
- const ets=VV_ETALL.slice();H.forEach(h=>{if(h.etapa&&!ets.includes(h.etapa))ets.push(h.etapa)});
+ const ets=VV_ET.slice();H.forEach(h=>{if(h.etapa&&!ets.includes(h.etapa))ets.push(h.etapa)});
  return{c,rows:ets.map(e=>{const r=c.rows.find(x=>x.e===e)||{e,real:0,exp:0,pct:0,lib:null,ok:false,cerr:false};
   const L=(S.lib||[]).filter(l=>l.proy===p.num&&l.etapa===e&&l.estado!=='Anulada');
   const st=fin||r.ok||r.cerr||r.pct>=1?'term':(r.real>0||r.pct>0||L.length)?'curso':'pend';
@@ -5050,7 +5036,7 @@ function apEtDet(p,k){const e=AP.et;if(!e)return '';const r=k.rows.find(x=>x.e==
 /* ===== v5.10.0 · Expediente: 4 aros, congruencia y curva ===== */
 const AP_R4=[['#22d3ee','#818cf8',104],['#4ade80','#22c55e',84],['#fbbf24','#f97316',64],['#c4b5fd','#8b5cf6',44]];
 function apObsEt(k,e){return k.obs.filter(o=>(AP_ZE[o.zona]||'Soldadura')===e&&o.estado!=='Cerrada'&&o.estado!=='Corregida')}
-function apCong(p,k){const I=[],rows=k.rows.filter(r=>VV_ETALL.includes(r.e)),expT=rows.reduce((s,r)=>s+r.exp,0);
+function apCong(p,k){const I=[],rows=k.rows.filter(r=>VV_ET.includes(r.e)),expT=rows.reduce((s,r)=>s+r.exp,0);
  const lib=r=>r.ok||r.cerr||k.fin;
  if(!k.fin&&!expT)I.push({s:'in',e:null,t:'Este proyecto no tiene horas esperadas cargadas: no se puede medir el avance contra el plan.'});
  rows.forEach((r,i)=>{const sig=rows.slice(i+1).some(x=>x.real>0);const tr=r.chk&&r.chk.tot||0,dn=r.chk&&r.chk.done||0;
@@ -5064,7 +5050,7 @@ function apCong(p,k){const I=[],rows=k.rows.filter(r=>VV_ETALL.includes(r.e)),ex
   if(r.ok&&r.exp&&r.real<.6*r.exp)I.push({s:'in',e:r.e,t:`«${r.e}» está liberada con solo ${Math.round(r.real/r.exp*100)}% de las horas esperadas (${nf(r.real,0)} de ${nf(r.exp,0)}). Confirma que el alcance fue menor.`})});
  k.L.filter(l=>l.estado==='Rechazada').forEach(l=>I.push({s:'in',e:l.etapa,t:`${l.codigo} (${l.etapa}) se rechazó${l.obs?': '+String(l.obs).slice(0,80):''}. Confirma que quedó corregido.`}));
  const o={er:0,wa:1,in:2};I.sort((x,y)=>o[x.s]-o[y.s]);return I}
-function apRing4(k,p,pr){const rows=k.rows.filter(r=>VV_ETALL.includes(r.e));const nE=rows.length,nEL=rows.filter(r=>r.ok||r.cerr||k.fin).length;
+function apRing4(k,p,pr){const rows=k.rows.filter(r=>VV_ET.includes(r.e));const nE=rows.length,nEL=rows.filter(r=>r.ok||r.cerr||k.fin).length;
  const ac=rows.reduce((s,r)=>s+(r.chk&&r.chk.tot||0),0),ad=rows.reduce((s,r)=>s+(r.chk&&r.chk.done||0),0);
  const CG=apCong(p,k),bad=CG.filter(x=>x.s!=='in').length;
  const V=[{n:'Avance',v:Math.min(k.fin?1:.99,k.av/100),t:'Actividades cerradas, ponderadas por horas esperadas'+(ac?' · '+ad+' de '+ac+' actividades':'')},
@@ -5112,7 +5098,7 @@ function apCurva(p){const box=$('#apCv');if(!box)return;const k=apCalc(p);const 
  k.H.forEach(h=>{const f=String(h.fecha).slice(0,10);if(f<d0||f>d1)return;s+=`<circle cx="${X(f)}" cy="${cy(f)-14}" r="6" fill="${h.crit?AP_SEV[h.crit][1]:'#94a3b8'}" stroke="var(--card)" stroke-width="1.5" data-apt="<b>${esc(h.codigo)}</b> · ${esc(h.etapa||'')}<br>${esc(h.desc||'')}"/>`});
  R.filter(r=>r.macro==='Pruebas').forEach(r=>{s+=`<text x="${X(r.fecha)}" y="${cy(r.fecha)-12}" text-anchor="middle" fill="#22d3ee" font-size="15" data-apt="<b>Prueba</b> · ${esc(r.actividad||r.act||'')}<br>${apD(r.fecha)} · ${esc(r.tec||'')} · ${nf(+r.horas||0,1)} HH">★</text>`});
  s+=`<line id="apXh" x1="0" x2="0" y1="${T1}" y2="${T1+ch}" stroke="var(--tx)" stroke-opacity=".35" style="display:none"/><rect id="apXo" x="${L}" y="${T1}" width="${W-L-Rr}" height="${ch}" fill="transparent"/></svg>`;
- const rows=k.rows.filter(r=>VV_ETALL.includes(r.e)),lh=26,H2=rows.length*lh+22;let g=`<svg width="100%" viewBox="0 0 ${W} ${H2}">`;
+ const rows=k.rows.filter(r=>VV_ET.includes(r.e)),lh=26,H2=rows.length*lh+22;let g=`<svg width="100%" viewBox="0 0 ${W} ${H2}">`;
  rows.forEach((r,i)=>{const y=i*lh+4,col=AP_ETC[r.e]||'#94a3b8',lb=r.ok||r.cerr||k.fin;
   const ds2=Object.keys(dayE).filter(d=>dayE[d][r.e]).sort();
   g+=`<text x="${L-10}" y="${y+16}" text-anchor="end" fill="var(--tx2)" font-size="11.5">${esc(r.e.length>24?r.e.slice(0,23)+'…':r.e)}</text><rect x="${L}" y="${y+3}" width="${W-L-Rr}" height="${lh-8}" rx="6" fill="var(--hov)"/>`;
@@ -6030,7 +6016,7 @@ function apAutoInfo(o){const v=o.v||AP.vis.find(x=>x.id===o.visita_id);const p=v
  return{cat:prev.length?'ZONA':post.length?'DESPUES':'NO',prev,post}}
 const apLibF=l=>String(l.decEn||l.fecha||hDate(l.creado)||'').slice(0,10);
 function apEtVis(p,f){const L=(S.lib||[]).filter(l=>l.proy===p.num&&l.estado==='Liberada'),Rj=(S.lib||[]).filter(l=>l.proy===p.num&&l.estado==='Rechazada'&&apLibF(l)<=f);const R=live().filter(r=>r.proy===p.num&&r.fecha<=f&&isProd(r));
- return vvEt(p).map(e=>{const le=L.filter(l=>l.etapa===e&&apLibF(l)&&apLibF(l)<=f).map(apLibF).sort();const hh=sum(R.filter(r=>r.macro===e));return{e,lib:le.length?le[le.length-1]:null,nl:le.length,rech:Rj.filter(l=>l.etapa===e).length,hh,st:le.length?'lib':hh>0?'curso':'pend'}})}
+ return VV_ET.map(e=>{const le=L.filter(l=>l.etapa===e&&apLibF(l)&&apLibF(l)<=f).map(apLibF).sort();const hh=sum(R.filter(r=>r.macro===e));return{e,lib:le.length?le[le.length-1]:null,nl:le.length,rech:Rj.filter(l=>l.etapa===e).length,hh,st:le.length?'lib':hh>0?'curso':'pend'}})}
 const AP_CAUSAS={
  acabado:['Acabado y limpieza','Salpicaduras, oxidación, rayones y residuos. Se ven mejor con el tanque limpio; antes del lavado los ocultan el papel protector, la suciedad y la limalla.','Inspección interna después del lavado, antes de la reinspección del cliente.'],
  plano:['Medidas y accesorios contra plano','Cotas, posiciones o faltantes frente al plano.','Formatos de calidad: cota de plano frente a cota real, con tolerancia.'],
@@ -7110,7 +7096,7 @@ void main(){vL=p;vec3 w=p+off;vW=w;vN=n;gl_Position=VP*vec4(w,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec3 vW;in vec3 vN;in vec3 vL;out vec4 o;
 uniform vec3 eye;uniform vec3 alb;uniform float met;uniform int mode;uniform float fr,z0,z1,pass_,polish,tm,pid;uniform vec2 sel;uniform vec3 off;
-uniform float wl,tx,tz,zc,wamp,nyb;uniform vec4 notch;uniform float notchOn,gshow;
+uniform float wl,tx,tz,zc,wamp;uniform vec4 notch;uniform float notchOn,gshow;
 float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 vec3 env(vec3 r){
@@ -7154,7 +7140,7 @@ void main(){
  float s=dot(vL,vec3(0,0,1))-z0;s=s/max(z1-z0,.001);
  bool built=s<=fr;
  if(mode<=1||mode==3){ if(pass_<.5&&!built)discard; if(pass_>.5&&built)discard; if(gshow<.5&&pass_>.5)discard;}
- if(notchOn>.5&&mode<=1){float u=(vL.z-notch.x)/notch.y;if(abs(u)<1.&&abs(vL.x)>notch.z&&vL.y<nyb+notch.w*sqrt(1.-u*u))discard;}
+ if(notchOn>.5&&mode<=1&&vL.z>notch.x&&vL.z<notch.y&&abs(vL.x)<notch.z&&vL.y<notch.w)discard;
  float F=pow(1.-max(dot(N,V),0.),4.);
  float selOn=sel.x>-.5?((pid>sel.x-.5&&pid<sel.y+.5)?1.:0.):-1.;
  if(pass_>.5){
@@ -7209,7 +7195,7 @@ const MODELS=[
  {g:800,n:'800 gal',W:1.75,H:1.05,Rt:3.44,Rb:1.72,Rs:.75,rc:.29,L:2.25,body:[2.25],hd:.1,romp:[.95],man:[1.1],pasL:1.9,hb:.15,est:true},
  {g:2200,n:'2.200 gal',W:2.49,H:1.524,Rt:3.382,Rb:2.157,Rs:1.5,rc:.4,L:2.856,body:[2.856],hd:.158,romp:[1.058,1.798],man:[.75,2.1],pasL:2.5,hb:.215},
  {g:5442,n:'5.442 gal (20.000 L)',W:2.8,H:1.751,Rt:3.5,Rb:3.5,Rs:1.6,rc:.44,L:5.07,body:[2.0,2.73],hd:.17,romp:[1.0,1.95,3.0,4.0],man:[1.2,3.6],pasL:4.7,hb:.205},
- {g:10000,n:'10.000 gal',W:3.05,H:1.652,Rt:6,Rb:3,Rs:1.3,rc:.5,L:11.277,body:[4,4,2.877],hd:.2,romp:[.653,1.748,2.872,3.996,5.106,6.277,7.387,8.497,9.607],man:[1.69,5.53,8.06],pasL:10.837,hb:.181,notch:true}];
+ {g:10000,n:'10.000 gal',W:3.05,H:1.652,Rt:6,Rb:3,Rs:1.3,rc:.5,L:11.277,body:[4,4,2.877],hd:.2,romp:[.653,1.824,2.934,4.044,4.853,6.024,7.134,8.244,9.4],man:[1.69,5.53,8.06],pasL:10.837,hb:.181,notch:true}];
 function pickModel(cap){cap=+cap||10000;let b=MODELS[0],d=1e9;for(const m of MODELS){const k=Math.abs(Math.log(cap/m.g));if(k<d){d=k;b=m}}
  const f=Math.max(.5,Math.min(2.4,cap/b.g));return{m:b,f,cap}}
 function modelParams(cap){const{m,f}=pickModel(cap);const z=a=>a.map(v=>v*f);
@@ -7268,7 +7254,6 @@ function build(P){
  const rg=G();const rz=P.romp.map(v=>z0+P.hd*0+v*(P.L/ P.L)*1);
  P.romp.forEach(v=>{const z=z0+v;cap(rg,prof,YC,z,1,.985);cap(rg,prof,YC,z+.012,-1,.985)});
  parts.rom={g:rg,z0:z0,z1:z1};
- if(P.notch){const cg=G();const zc=z0+P.romp[P.romp.length-1];cap(cg,prof,YC,zc,1,.985);cap(cg,prof,YC,zc+.012,-1,.985);parts.capR={g:cg}}
  // bastidor
  const bs=G();const ry=YC+botY(0)+.05;const rx=.6*Math.max(.6,s);const ya=ry-railH,yb=ry;
  const bz0=z0+.19*s+0,bz1=z0+(P.L*.797);
@@ -7311,55 +7296,19 @@ function build(P){
  const wsrc=[];wsrc.push(...heads(zf,-1).map(r=>r.map(p=>[p[0]*.985,YC+(p[1]-YC)*.985,p[2]])));const nm=Math.round((zr-zf)/.3);for(let i=1;i<nm;i++)wsrc.push(ringW(zf+(zr-zf)*i/nm,.985));wsrc.push(...heads(zr,1).reverse().map(r=>r.map(p=>[p[0]*.985,YC+(p[1]-YC)*.985,p[2]])));
  wsrc.sort((p,q)=>p[0][2]-q[0][2]);const wg=G();grid(wg,wsrc,{out:true});parts.water={g:wg};
  return parts}
-/* ---------- v5.14: semirremolque 12K con las medidas de los planos TQ0101001NAL (mm → m) ---------- */
-function modelParams12(){const XF=.267,XU1=3.269,XU2=4.469,XEND=12.151,XTIP=12.443,RF=1.048,RR=1.116;return{is12:true,XF,XU1,XU2,XEND,XTIP,RF,RR,CYF:RR-RF,L:XTIP,W:2*RR,H:2*RR,hd:.1,notch:false,body:[3,1,3],romp:[],man:[],base:12000,f:1}}
-function build12(P){
- const {XF,XU1,XU2,XEND,XTIP,RF,RR,CYF}=P;const zoff=-XTIP/2,YC=RR+.35;P.YC=YC;P.z0=-XTIP/2;P.z1=XTIP/2;
- const Z=x=>x+zoff,SEG=44;
- const rings=st=>st.map(s=>{const o=[];for(let j=0;j<SEG;j++){const t=j/SEG*Math.PI*2;o.push([s.r*Math.sin(t),YC+s.cy+s.r*Math.cos(t),Z(s.x)])}return o});
- const rev=(g,st)=>{if(st.length>1)grid(g,rings(st),{out:true})};
- const dish=(x,dir,cy,r,depth,n)=>{const st=[];for(let i=0;i<=n;i++){const u=i/n;st.push({x:x+dir*depth*u,cy,r:Math.max(r*Math.sqrt(Math.max(0,1-u*u)),.012)})}return st.reverse()};
- const cyl=(x0,x1,cy,r,step)=>{const n=Math.max(1,Math.round((x1-x0)/step)),st=[];for(let i=0;i<=n;i++)st.push({x:x0+(x1-x0)*i/n,cy,r});return st};
- const parts={};
- // cuerpo delantero (tapa frontal + cilindro), transición cónica, cuerpo trasero (cilindro + tapa trasera)
- const sFront=dish(XF,-1,CYF,RF,XF,10).concat(cyl(XF,XU1,CYF,RF,.4).slice(1));
- const sCone=Array.from({length:9},(_,i)=>{const u=i/8;return{x:XU1+(XU2-XU1)*u,cy:CYF*(1-u),r:RF+(RR-RF)*u}});
- const sRear=cyl(XU2,XEND,0,RR,.4).concat(dish(XEND,1,0,RR,XTIP-XEND,10).reverse().slice(1));
- parts.bodies=[];[[sFront,0,XU1],[sCone,XU1,XU2],[sRear,XU2,XTIP]].forEach(([st,a,b])=>{const g=G();rev(g,st);parts.bodies.push({g,z0:Z(a),z1:Z(b)})});
- // rompeolas (3) y divisiones (2)
- const rg=G();[[XF+2.437,CYF,1.042,.25],[XU2+2.102,0,RR-.01,.28],[XU2+6.291,0,RR-.01,.28]].forEach(([x,cy,r,d])=>rev(rg,dish(x,1,cy,r,d*.9,6)));
- [XU2,XU2+4.0].forEach(x=>rev(rg,dish(x,1,0,RR-.01,.162,5)));parts.rom={g:rg,z0:Z(0),z1:Z(XTIP)};
- // aros rigidizadores (9)
- const ag=G();[[.75,CYF,RF],[1.65,CYF,RF],[3.197,CYF,RF]].concat([11.696,10.401,9.106,7.571,6.031,4.489].map(x=>[x,0,RR])).forEach(([x,cy,r])=>{const R=r+.014;grid(ag,rings([{x:x-.0525,cy,r:R},{x:x+.0525,cy,r:R}]),{out:true});grid(ag,rings([{x:x-.0525,cy,r:R},{x:x-.0525,cy,r:R-.02}]),{out:true});grid(ag,rings([{x:x+.0525,cy,r:R},{x:x+.0525,cy,r:R-.02}]),{out:true})});
- parts.bas={g:ag,z0:Z(0),z1:Z(XTIP)};
- // canal de calefacción 70 × 53 mm (5 tramos), siguiendo la parte baja del tanque
- const bot=x=>x<=XU1?CYF-RF:x>=XU2?-RR:CYF*(1-(x-XU1)/(XU2-XU1))-(RF+(RR-RF)*(x-XU1)/(XU2-XU1));
- const cg=G();const quad=(a,b,c,d)=>{const n=cr(sub(b,a),sub(c,a));const l=Math.hypot(...n)||1;const nn=n.map(v=>v/l);pushTri(cg,a,b,c,nn,nn,nn);pushTri(cg,a,c,d,nn,nn,nn)};
- [[.697,3.268],[3.268,4.471],[4.471,7.471],[7.471,10.471],[10.471,11.901]].forEach(([a,b])=>{const y0=YC+bot(a)-.004,y1=YC+bot(b)-.004,w=.035,hh=.053;
-  const V=(x,y,s,dy)=>[s*w,y-dy,Z(x)];const A=[V(a,y0,-1,0),V(a,y0,1,0),V(b,y1,1,0),V(b,y1,-1,0)],B=[V(a,y0,-1,hh),V(a,y0,1,hh),V(b,y1,1,hh),V(b,y1,-1,hh)];
-  quad(A[0],A[1],A[2],A[3]);quad(B[3],B[2],B[1],B[0]);quad(A[1],A[0],B[0],B[1]);quad(A[3],A[2],B[2],B[3]);quad(A[0],A[3],B[3],B[0]);quad(A[2],A[1],B[1],B[2])});
- parts.pas={g:cg,z0:Z(0),z1:Z(XTIP)};
- // manholes Ø20" (3)
- const mh=G();[XF+1.921,XU2+2.441,XU2+5.290].forEach(x=>{const cy=x<XU1?CYF+RF:RR,z=Z(x),top=YC+cy;cylG(mh,[0,top-.01,z],[0,top+.14,z],.254,40);cylG(mh,[0,top+.14,z],[0,top+.17,z],.29,40)});
- parts.man={g:mh,z0:Z(0),z1:Z(XTIP)};
- const E=()=>({g:G(),z0:Z(0),z1:Z(XTIP)});parts.mesh=E();parts.oj=E();parts.esc=E();parts.lv=E();
- // líquido
- const wg=G(),sc=.985,wst=[].concat(sFront,sCone,sRear).sort((p,q)=>p.x-q.x).map(s=>({...s,r:s.r*sc}));rev(wg,wst);parts.water={g:wg};
- return parts}
-const cylG=cyl;
 /* ---------- motor ---------- */
-function init(cv,cap,opt){
+function init(cv,cap){
  const gl=cv.getContext('webgl2',{antialias:true,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:true});if(!gl)return null;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
- const U=n=>gl.getUniformLocation(pr,n);const L={};['VP','off','eye','alb','met','mode','fr','z0','z1','pass_','polish','tm','pid','sel','wl','tx','tz','zc','wamp','nyb','notch','notchOn','gshow'].forEach(n=>L[n]=U(n));
+ const U=n=>gl.getUniformLocation(pr,n);const L={};['VP','off','eye','alb','met','mode','fr','z0','z1','pass_','polish','tm','pid','sel','wl','tx','tz','zc','wamp','notch','notchOn','gshow'].forEach(n=>L[n]=U(n));
  const aP=gl.getAttribLocation(pr,'p'),aN=gl.getAttribLocation(pr,'n');
  const up=g=>{const vao=gl.createVertexArray();gl.bindVertexArray(vao);const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.P),gl.STATIC_DRAW);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.N),gl.STATIC_DRAW);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);return{vao,c:g.P.length/3}};
- const is12=!!(opt&&opt.tipo==='semi12k');const P=is12?modelParams12():modelParams(cap);const B=is12?build12(P):build(P);
- const O={bodies:B.bodies.map(b=>({...up(b.g),z0:b.z0,z1:b.z1})),rom:{...up(B.rom.g),z0:B.rom.z0,z1:B.rom.z1},bas:{...up(B.bas.g),z0:P.z0,z1:P.z1},pas:{...up(B.pas.g),z0:P.z0,z1:P.z1},mesh:{...up(B.mesh.g),z0:P.z0,z1:P.z1},man:{...up(B.man.g),z0:P.z0,z1:P.z1},oj:{...up(B.oj.g),z0:P.z0,z1:P.z1},esc:{...up(B.esc.g),z0:P.z0,z1:P.z1+.5},lv:{...up(B.lv.g),z0:P.z0,z1:P.z1},wat:up(B.water.g),capR:B.capR?up(B.capR.g):null};
+ const P=modelParams(cap);const B=build(P);
+ const O={bodies:B.bodies.map(b=>({...up(b.g),z0:b.z0,z1:b.z1})),rom:{...up(B.rom.g),z0:B.rom.z0,z1:B.rom.z1},bas:{...up(B.bas.g),z0:P.z0,z1:P.z1},pas:{...up(B.pas.g),z0:P.z0,z1:P.z1},mesh:{...up(B.mesh.g),z0:P.z0,z1:P.z1},man:{...up(B.man.g),z0:P.z0,z1:P.z1},oj:{...up(B.oj.g),z0:P.z0,z1:P.z1},esc:{...up(B.esc.g),z0:P.z0,z1:P.z1+.5},lv:{...up(B.lv.g),z0:P.z0,z1:P.z1},wat:up(B.water.g)};
  const gnd=up({P:[-90,0,-90,90,0,-90,90,0,90,-90,0,-90,90,0,90,-90,0,90],N:[0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0]});
- const SEC=[];B.bodies.forEach((b,i)=>SEC.push({id:i,name:is12?['Cuerpo delantero Ø2096 + tapa frontal','Transición cónica (1.200 mm)','Cuerpo trasero Ø2232 + tapa trasera'][i]:'Cuerpo '+(i+1)+(i===0?' (delantero)':i===B.bodies.length-1&&B.bodies.length>1?' (trasero)':''),st:[2,3]}));
- if(is12)SEC.push({id:10,name:'Rompeolas (3) y divisiones (2)',st:[2]},{id:11,name:'Aros rigidizadores (9)',st:[4]},{id:12,name:'Canal de calefacción (serpentín)',st:[4]},{id:13,name:'Manholes Ø20" (3)',st:[5]});else SEC.push({id:10,name:'Rompeolas',st:[2]},{id:11,name:'Bastidor (base)',st:[4]},{id:12,name:'Pasarela y hombros',st:[4]},{id:13,name:'Manholes y tubos de vapor',st:[5]},{id:14,name:'Orejas de izaje',st:[5]},{id:15,name:'Escalera y plataforma trasera',st:[5]},{id:16,name:'Línea de vida',st:[5]});
+ const SEC=[];B.bodies.forEach((b,i)=>SEC.push({id:i,name:'Cuerpo '+(i+1)+(i===0?' (delantero)':i===B.bodies.length-1&&B.bodies.length>1?' (trasero)':''),st:[2,3]}));
+ SEC.push({id:10,name:'Rompeolas',st:[2]},{id:11,name:'Bastidor (base)',st:[4]},{id:12,name:'Pasarela y hombros',st:[4]},{id:13,name:'Manholes y tubos de vapor',st:[5]},{id:14,name:'Orejas de izaje',st:[5]},{id:15,name:'Escalera y plataforma trasera',st:[5]},{id:16,name:'Línea de vida',st:[5]});
  const st={az:-.62,el:.3,dist:Math.max(8,P.L*.82+2.4),prog:[1,1,1,1,.62,.18,0,0,0,0],glass:false,liquid:false,level:.55,interior:false,onlyDone:false,expl:0,explT:0,auto:true,tm:0,sel:[-1,-1],slosh:0,sloshT:0,tx:0,tz:0};
  const api={st,P,sections:SEC,model:pickModel(cap)};
  api.secPct=()=>{const pg=st.prog,rol=pg[3],ple=pg[2],arm=pg[4],sol=pg[5];const c=v=>Math.max(0,Math.min(1,v));const out={};
@@ -7380,18 +7329,17 @@ function init(cv,cap,opt){
   const pc=api.secPct();
   // piso
   gl.uniform4fv(L.notch,[Math.max(5.9,P.L/2+.3),0,0,0]);setM([1,1,1],0,4,1,0,1,0,0);draw(gnd,[0,-1.75*x*sz,0]);gl.uniform4fv(L.notch,[0,0,0,0]);
-  const cabZ0=P.romp[P.romp.length-1]+P.z0+.1,cabZ1=P.z1-P.hd-.05;const notchP=P.notch?[(cabZ0+cabZ1)/2,(cabZ1-cabZ0)/2,P.W*.2,P.H*.66]:null;gl.uniform1f(L.nyb,P.YC-P.H/2-.05);
+  const notchP=P.notch?[P.z1-.43-1.01*Lh*0-1.01,P.z1-.43-.0,.385,P.YC-P.H/2+.2]:null;
   const solid=pass_=>{
    const f=(id,v)=>v;
-   setM(is12?[.80,.66,.24]:[.22,.24,.27],is12?.9:.35,0,pc[11],P.z0,P.z1,pass_,is12?pol*.5:0,11);draw(O.bas,offBas);
-   setM(is12?[.95,.42,.10]:[.50,.52,.56],is12?.5:.7,0,pc[12],P.z0,P.z1,pass_,0,12);draw(O.pas,offPas);
+   setM([.22,.24,.27],.35,0,pc[11],P.z0,P.z1,pass_,0,11);draw(O.bas,offBas);
+   setM([.50,.52,.56],.7,0,pc[12],P.z0,P.z1,pass_,0,12);draw(O.pas,offPas);
    setM([.30,.32,.35],.5,3,pc[12],P.z0,P.z1,pass_,0,12);draw(O.mesh,offPas);
    setM(ST,1,0,pc[13],P.z0,P.z1,pass_,pol,13);draw(O.man,offMan);
    setM(ST,1,0,pc[14],P.z0,P.z1,pass_,pol,14);draw(O.oj,offOj);
    setM(ST,1,0,pc[15],P.z0,P.z1+.5,pass_,pol,15);draw(O.esc,offEsc);
    setM([.8,.82,.85],1,0,pc[16],P.z0,P.z1,pass_,pol,16);draw(O.lv,offLv);
    if(s.glass||s.interior||x>.05||pass_)setM([.7,.72,.76],.9,0,pc[10],P.z0,P.z1,pass_,pol*.6,10),draw(O.rom,[0,0,0]);
-   else if(O.capR){setM(ST,1,0,pc[10],P.z0,P.z1,pass_,pol*.6,10);draw(O.capR,[0,0,0])}
    if(!(s.glass||s.interior)||pass_)O.bodies.forEach((b,i)=>{if(notchP&&i===nB-1){gl.uniform1f(L.notchOn,1);gl.uniform4fv(L.notch,notchP)}setM(ST,1,0,pc[i],b.z0,b.z1,pass_,pol,i);draw(b,offB[i]);gl.uniform1f(L.notchOn,0)});
   };
   solid(0);gl.depthMask(false);solid(1);
@@ -7417,17 +7365,12 @@ return{init,pickModel,MODELS}})();
 const vvD=s=>{try{return pd(s).toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return s}};
 /* ============ v5.2.0 · Proyecto en vivo (avance = horas + liberaciones, con tanque 3D) ============ */
 const VV_ET=['Corte láser','Soldador automático','Plegado','Rolado','Armado','Soldadura','Pruebas','Limpieza mecánica','Lavado jabonoso y químico'];
-/* v5.14: el semirremolque 12K tiene más etapas (chasis, montajes, pruebas de serpentín, eléctrica y neumática) */
-const VV_ET12=['Corte láser','Soldador automático','Plegado','Rolado','Armado','Soldadura','Ensamblaje chasis','Pruebas','Montaje 1','Pruebas serpentín y tuberías','Montaje 2','Eléctrica','Neumática','Pruebas eléctricas y neumáticas','Limpieza mecánica','Lavado jabonoso y químico'];
-const VV_ETALL=VV_ET12.slice();
-const vvEt=p=>modeloDe(p)==='semi12k'?VV_ET12:VV_ET;
-const vvK=e=>{const i=(typeof VV_C!=='undefined'&&VV_C)?VV_C.rows.findIndex(r=>r.e===e):-1;return i>=0?i:VV_ETALL.indexOf(e)};
 const VV_SH={'Soldador automático':'Sold. automático','Limpieza mecánica':'Limp. mecánica','Lavado jabonoso y químico':'Lavado'};
 const vvSh=e=>VV_SH[e]||e;
 function vvLibEt(p,e){const L=(S.lib||[]).filter(l=>l.proy===p.num&&l.etapa===e&&l.estado!=='Anulada');if(!L.length)return null;L.sort((a,b)=>(a.creado||'')<(b.creado||'')?1:-1);return L.find(l=>l.estado==='Liberada')||L[0]}
 var VV_CHK=[],VV_ASG=[],VV_NOV=[];function vvCalc(p){
  const rn=live().filter(r=>r.proy===p.num);const ex=p.exp||{total:0,et:{},cerradas:[]};const t0=today();
- const rows=vvEt(p).map((e,i)=>{
+ const rows=VV_ET.map((e,i)=>{
   const exp=+(ex.et&&ex.et[e])||0;const rr=rn.filter(r=>r.macro===e&&isProd(r));const real=sum(rr);
   const lib=vvLibEt(p,e);const cerr=(ex.cerradas||[]).includes(e);const ok=lib&&lib.estado==='Liberada';
   const AC=(typeof ACT!=='undefined'?ACT:[]).filter(a=>a[2]===e&&a[4]!==false&&actOK(a[0],p));const codes=AC.map(a=>String(a[0]));
@@ -7467,17 +7410,15 @@ var VV_CHK=[],VV_ASG=[],VV_NOV=[];function vvCalc(p){
 
 const VV_MAP={0:[0,9],1:[0,9],3:[0,9],2:[10,10],4:[11,12],5:[13,16],6:[-1,-1],7:[-1,-1],8:[-1,-1]};
 let VV3=null,VV_C=null;
-const vvMapK=k=>{const r=VV_C&&VV_C.rows[k];const i=r?VV_ET.indexOf(r.e):k;return VV_MAP[i]||[-1,-1]};
-const vvKp=(pn,e)=>{const p=(S.proyectos||[]).find(x=>x.num===pn);return p?vvEt(p).indexOf(e):VV_ETALL.indexOf(e)};
 function vvArc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);const lg=(a1-a0)>Math.PI?1:0;return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${lg} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`}
 function vvRadial(c,sel){
  const cx=260,cy=260,R=196,R2=158,gap=.022;const rows=c.rows.slice();const sumE=rows.reduce((a,r)=>a+r.exp,0)||rows.length;
- const items=rows.map(r=>({r,w:Math.max(r.exp,sumE*.05)}));items.push({r:{e:'Entrega',i:rows.length,exp:0,real:0,pct:c.ent?1:0,lib:null,ok:c.ent,cerr:false},w:sumE*.045});
+ const items=rows.map(r=>({r,w:Math.max(r.exp,sumE*.05)}));items.push({r:{e:'Entrega',i:9,exp:0,real:0,pct:c.ent?1:0,lib:null,ok:c.ent,cerr:false},w:sumE*.045});
  const tot=items.reduce((a,x)=>a+x.w,0);let ang=-Math.PI/2;let svg='',lab='',inner='';
  items.forEach((it,k)=>{const span=it.w/tot*Math.PI*2;const a0=ang+gap/2,a1=ang+span-gap/2;const len=R*(a1-a0);const r=it.r;const fill=len*r.pct;const cur=!c.ent&&r.e===c.cur;const st=r.pct>=1?'done':cur?'cur':r.pct>0?'part':'pend';
   const d=vvArc(cx,cy,R,a0,a1);
   svg+=`<g class="vv-seg ${st} ${sel===k?'sel':''}" data-k="${k}"><path class="trk" d="${d}"/><path class="fil" d="${d}" data-len="${len.toFixed(1)}" data-fill="${fill.toFixed(1)}" style="stroke-dasharray:0 ${len.toFixed(1)}"/><path class="hit" d="${d}"/></g>`;
-  if(r.exp&&k<rows.length){const ratio=r.real/r.exp;const col=ratio>1.15?'#f87171':ratio>1?'#fbbf24':'#38bdf8';const d2=vvArc(cx,cy,R2,a0+.01,a1-.01);const l2=R2*(a1-a0-.02);const f2=l2*Math.min(1,ratio);
+  if(r.exp&&k<9){const ratio=r.real/r.exp;const col=ratio>1.15?'#f87171':ratio>1?'#fbbf24':'#38bdf8';const d2=vvArc(cx,cy,R2,a0+.01,a1-.01);const l2=R2*(a1-a0-.02);const f2=l2*Math.min(1,ratio);
    inner+=`<path class="trk2" d="${d2}"/><path class="fil2" d="${d2}" data-len="${l2.toFixed(1)}" data-fill="${f2.toFixed(1)}" style="stroke:${col};stroke-dasharray:0 ${l2.toFixed(1)}"/>`;
    if(ratio>1){const ae=a1-.012;const [px,py]=[cx+(R2+9)*Math.cos(ae),cy+(R2+9)*Math.sin(ae)];inner+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${col}"/>`}}
   const am=(a0+a1)/2,lr=R+30;lab+=`<g class="vv-lb ${st}" transform="translate(${(cx+lr*Math.cos(am)).toFixed(1)} ${(cy+lr*Math.sin(am)).toFixed(1)})"><circle r="12"/><text y="4.3" text-anchor="middle">${r.pct>=1?'✓':k+1}</text></g>`;
@@ -7490,12 +7431,12 @@ function vvRadial(c,sel){
  <circle cx="260" cy="260" r="118" class="vv-core"/><circle cx="260" cy="260" r="${R2-14}" class="vv-ringbg"/>
  ${svg}${inner}${marker}${lab}
  <text x="260" y="248" text-anchor="middle" class="vv-big" id="vvbig" data-v="${a}">0%</text><text x="260" y="276" text-anchor="middle" class="vv-cap">AVANCE TOTAL</text><text x="260" y="302" text-anchor="middle" class="vv-sub2">${c.ent?'Entregado':'Etapa: '+esc(vvSh(c.cur))}</text></svg>`}
-function vvStageInfo(c,k){const r=k===c.rows.length?{e:'Entrega al cliente',exp:0,real:0,pct:c.ent?1:0,lib:null}:c.rows[k];if(!r)return '';
- const lb=k===c.rows.length?badge(c.ent?'Entregado':'Pendiente',c.ent?'ok':'n'):r.cerr&&!r.lib?badge('Cerrada por Gerencia','ok'):r.inf&&!r.lib?badge('Por avance posterior','wa'):r.lib?badge(L_NOM[r.lib.estado]||r.lib.estado,L_BADGE[r.lib.estado]||'n'):badge('Sin solicitar','n');
- const al=c.al.filter(x=>k<c.rows.length&&x.t.indexOf(r.e+':')===0);
- return `<div class="vv-inf"><div><b>${k+1}. ${esc(k===c.rows.length?r.e:vvSh(r.e))}</b> ${lb}</div><div class="vv-infg"><div><span>Avance</span><b>${Math.round(r.pct*100)}%</b></div><div><span>Horas reales</span><b>${nf(r.real,0)}</b></div><div><span>Horas esperadas</span><b>${r.exp?nf(r.exp,0):'—'}</b></div>${r.chk&&r.chk.use?`<div><span>Actividades</span><b>${r.chk.done}/${r.chk.tot}</b></div>`:''}<div><span>Consumo</span><b class="${r.exp&&r.real>r.exp?'dn':''}">${r.exp?Math.round(r.real/r.exp*100)+'%':'—'}</b></div></div>${al.map(x=>`<div class="vv-al ${x.n}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>`).join('')}</div>`}
+function vvStageInfo(c,k){const r=k===9?{e:'Entrega al cliente',exp:0,real:0,pct:c.ent?1:0,lib:null}:c.rows[k];if(!r)return '';
+ const lb=k===9?badge(c.ent?'Entregado':'Pendiente',c.ent?'ok':'n'):r.cerr&&!r.lib?badge('Cerrada por Gerencia','ok'):r.inf&&!r.lib?badge('Por avance posterior','wa'):r.lib?badge(L_NOM[r.lib.estado]||r.lib.estado,L_BADGE[r.lib.estado]||'n'):badge('Sin solicitar','n');
+ const al=c.al.filter(x=>k<9&&x.t.indexOf(r.e+':')===0);
+ return `<div class="vv-inf"><div><b>${k+1}. ${esc(k===9?r.e:vvSh(r.e))}</b> ${lb}</div><div class="vv-infg"><div><span>Avance</span><b>${Math.round(r.pct*100)}%</b></div><div><span>Horas reales</span><b>${nf(r.real,0)}</b></div><div><span>Horas esperadas</span><b>${r.exp?nf(r.exp,0):'—'}</b></div>${r.chk&&r.chk.use?`<div><span>Actividades</span><b>${r.chk.done}/${r.chk.tot}</b></div>`:''}<div><span>Consumo</span><b class="${r.exp&&r.real>r.exp?'dn':''}">${r.exp?Math.round(r.real/r.exp*100)+'%':'—'}</b></div></div>${al.map(x=>`<div class="vv-al ${x.n}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>`).join('')}</div>`}
 
-const VV_COL=['#38bdf8','#818cf8','#a78bfa','#f472b6','#fb923c','#facc15','#4ade80','#2dd4bf','#94a3b8','#f87171','#34d399','#e879f9','#60a5fa','#fbbf24','#a3e635','#22d3ee','#cbd5e1'];
+const VV_COL=['#38bdf8','#818cf8','#a78bfa','#f472b6','#fb923c','#facc15','#4ade80','#2dd4bf','#94a3b8'];
 function vvDetail(c,p){
  const rn=live().filter(r=>r.proy===p.num&&isProd(r));const AC=(typeof ACT!=='undefined'?ACT:[]);const C=2*Math.PI*11;
  return `<div class="vv-dl">`+c.rows.map((r,k)=>{
@@ -7522,7 +7463,7 @@ function vvGantt(p,c){
  let body='',note='';
  if(mode==='et'){
   const D=+p.dias||N;const e=c.rows.map(r=>r.exp);const den=Math.max(e[0],e[1],e[2])+e.slice(3).reduce((a,b)=>a+b,0);const sc=den?D/den:0;
-  const ps=[];let cur=0;[0,1,2].forEach(i=>ps[i]=[0,e[i]*sc]);cur=Math.max(...[0,1,2].map(i=>ps[i][1]));for(let i=3;i<e.length;i++){ps[i]=[cur,cur+e[i]*sc];cur=ps[i][1]}
+  const ps=[];let cur=0;[0,1,2].forEach(i=>ps[i]=[0,e[i]*sc]);cur=Math.max(...[0,1,2].map(i=>ps[i][1]));for(let i=3;i<9;i++){ps[i]=[cur,cur+e[i]*sc];cur=ps[i][1]}
   body=c.rows.map((r,k)=>{const f=r.rr.map(x=>x.fecha).filter(Boolean).sort();const a=f[0];const ld=r.lib&&r.lib.estado==='Liberada'&&r.lib.decEn?String(r.lib.decEn).slice(0,10):'';
    let b=a||'';let z=ld||(r.pct<1?(a?T0:''):f[f.length-1]);if(a&&z<a)z=a;
    const pl=sc?`<span class="pl" style="left:${dayPos(ps[k][0])}%;width:${Math.max(.8,dayPos(ps[k][1]-ps[k][0]))}%" title="Plan estimado"></span>`:'';
@@ -7535,9 +7476,9 @@ function vvGantt(p,c){
   const by={};rn.forEach(r=>{if(!r.fecha||!isProd(r))return;const n=r.nombre||'—';(by[n]=by[n]||{n,h:0,d:{}});by[n].h+=+r.horas||0;const x=by[n].d[r.fecha]=by[n].d[r.fecha]||{h:0,e:{}};x.h+=+r.horas||0;x.e[r.macro]=(x.e[r.macro]||0)+(+r.horas||0)});
   const L=Object.values(by).sort((a,b)=>b.h-a.h);
   body=L.length?L.map(t=>{const days=Object.keys(t.d).sort();const lastD=days[days.length-1];const le=Object.entries(t.d[lastD].e).sort((a,b)=>b[1]-a[1])[0][0];
-   const cells=days.map(d=>{const x=t.d[d];const e=Object.entries(x.e).sort((a,b)=>b[1]-a[1])[0][0];const k=Math.max(0,VV_ETALL.indexOf(e));return `<span class="cell" style="left:${dayPos(daysBetween(st,d))}%;width:${100/N}%;background:${VV_COL[k]};opacity:${(.35+Math.min(1,x.h/8)*.65).toFixed(2)}" title="${esc(t.n+' · '+vvD(d)+' · '+vvSh(e)+' · '+nf(x.h,1)+' h')}"></span>`}).join('');
+   const cells=days.map(d=>{const x=t.d[d];const e=Object.entries(x.e).sort((a,b)=>b[1]-a[1])[0][0];const k=Math.max(0,VV_ET.indexOf(e));return `<span class="cell" style="left:${dayPos(daysBetween(st,d))}%;width:${100/N}%;background:${VV_COL[k]};opacity:${(.35+Math.min(1,x.h/8)*.65).toFixed(2)}" title="${esc(t.n+' · '+vvD(d)+' · '+vvSh(e)+' · '+nf(x.h,1)+' h')}"></span>`}).join('');
    return `<div class="vv-gr"><div class="vv-gl"><b>${esc(t.n)}</b><small>${nf(t.h,0)} h · última: ${esc(vvSh(le))}</small></div><div class="vv-gb">${cells}</div></div>`}).join(''):`<div class="mut3" style="padding:20px">Aún no hay horas registradas en este proyecto.</div>`;
-  note=VV_ETALL.map((e,k)=>`<span><i style="background:${VV_COL[k]}"></i>${esc(vvSh(e))}</span>`).join('')+`<span class="mut3">Cada cuadro es un día; el color es la etapa en que más trabajó y la intensidad, sus horas.</span>`;
+  note=VV_ET.map((e,k)=>`<span><i style="background:${VV_COL[k]}"></i>${esc(vvSh(e))}</span>`).join('')+`<span class="mut3">Cada cuadro es un día; el color es la etapa en que más trabajó y la intensidad, sus horas.</span>`;
  }
  return `<div class="vv-gantt"><div class="vv-gtop">${sw}<span class="mut3" style="font-size:12.5px">${vvD(st)} → ${c.fin?vvD(c.fin):'sin fecha de entrega'}</span></div><div class="vv-gw"><div class="vv-gx">${grid}${lines}${body}</div></div><div class="vv-gleg">${note}</div></div>`}
 
@@ -7561,7 +7502,7 @@ var VV_DIAG={fuente:'',t:0};
 async function nbReloadChk(quiet){try{let R=null;try{R=await nbRpc('taller_leer',{})}catch(x){R=null}VV_DIAG={fuente:R&&R.checks?'función':'tablas',t:Date.now()};const r=(R&&R.checks)?R.checks:await nbSel('actividad_checks','select=actividad_codigo,etapa,estado,por,rol,en,proyectos(numero)&order=en.asc');VV_CHK=r.map(x=>({proy:(x.proyectos||{}).numero||'',act:String(x.actividad_codigo),etapa:x.etapa,estado:x.estado,por:x.por||'',rol:x.rol||'',en:x.en||''}));VV_CHKT=Date.now();await nbReloadAsg(R);return true}catch(e){if(!quiet)toast('No pude leer las actividades cerradas: '+((e&&e.message)||e),'er');return false}}
 function chkLocal(p,e,codes,m){codes.forEach(c=>{const i=VV_CHK.findIndex(x=>x.proy===p&&String(x.act)===String(c));if(m==='Pendiente'){if(i>=0)VV_CHK.splice(i,1)}else{const o={proy:p,act:String(c),etapa:e,estado:m,por:U.name||U.role||'',rol:U.role||'',en:new Date().toISOString()};if(i>=0)VV_CHK[i]=o;else VV_CHK.push(o)}})}
 async function chkApply(e,codes,m){
- const p=U.vivoP;const k=vvK(e);const msg={Cerrada:'Actividades cerradas',['No aplica']:'Marcadas como no aplica',Pendiente:'Actividades reabiertas'}[m];
+ const p=U.vivoP;const k=VV_ET.indexOf(e);const msg={Cerrada:'Actividades cerradas',['No aplica']:'Marcadas como no aplica',Pendiente:'Actividades reabiertas'}[m];
  if(S.demo){chkLocal(p,e,codes,m);U.vivoK=k;renderPage(true);toast(msg+' ('+codes.length+')','ok');return}
  if(NB.cbusy)return;NB.cbusy=true;
  try{await nbRpc('actividad_marcar',{p_proyecto:p,p_etapa:e,p_actividades:codes.map(String),p_estado:m});chkLocal(p,e,codes,m);await nbReloadChk();U.vivoK=k;renderPage(true);toast(msg+' ('+codes.length+')','ok')}
@@ -7602,7 +7543,7 @@ function pVivo(){
  <div class="vv-tabs"><button class="${(U.vivoT||'av')==='av'?'on':''}" data-act="vivoT" data-v="av">Avance</button><button class="${U.vivoT==='gt'?'on':''}" data-act="vivoT" data-v="gt">Cronograma (Gantt)</button></div>
  ${U.vivoT==='gt'?vvGantt(p,c):''}<div class="vv-top" ${U.vivoT==='gt'?'hidden':''}><div class="vv-radw">${vvRadial(c,U.vivoK==null?-1:U.vivoK)}<div class="vv-tip" id="vvtip"></div><div class="vv-leg"><span><i class="g"></i>Terminada</span><span><i class="c"></i>En curso</span><span><i class="p"></i>Pendiente</span><span><i class="h"></i>Anillo interior: horas vs esperadas</span><span><i class="m"></i>▲ Dónde deberías ir hoy según el plazo</span></div></div>
  <div class="vv-side"><div class="vv-kps">${kp(a+'%','Avance total')}${kp(nf(c.real,0)+(c.expT?'<small> / '+nf(c.expT,0)+' h</small>':' h'),'Horas reales vs expectativa')}${kp(c.hall,'Hallazgos abiertos',c.hall?'wa':'')}${kp(c.left==null?'—':c.left>=0?c.left+' d':'vencido '+(-c.left)+' d','Para la entrega'+(ritmo?' · '+ritmo:''),c.left!=null&&c.left<0?'dn':'')}</div><div id="vvinf">${vvStageInfo(c,U.vivoK==null?(c.rows.findIndex(r=>r.e===c.cur)>=0?c.rows.findIndex(r=>r.e===c.cur):0):U.vivoK)}</div></div></div></section>
- <section class="card" style="margin-top:14px"><div class="ch"><div><h3>Tanque 3D</h3><p>${modeloDe(p)==='semi12k'?'Semirremolque 12.000 gal · medidas de los planos TQ0101001NAL (sin chasis ni partes de Romarco)':'Modelo base '+esc(pm.m.n)+(ref?' · longitud ajustada a '+nf(p.cap,0)+' gal':'')+(pm.m.est?' · medidas estimadas':'')}</p></div></div>
+ <section class="card" style="margin-top:14px"><div class="ch"><div><h3>Tanque 3D</h3><p>Modelo base ${esc(pm.m.n)}${ref?' · longitud ajustada a '+nf(p.cap,0)+' gal':''}${pm.m.est?' · medidas estimadas':''}</p></div></div>
  <div class="vv-viewer"><div class="vv-3d"><canvas id="vvcv"></canvas><div class="vv-lg2"><span><i style="background:#cfd6de"></i>Terminado</span><span><i style="background:#f59e0b"></i>En construcción</span><span><i style="background:#3b82f6"></i>Pendiente</span></div></div>
  <div class="vv-panel"><div class="vv-pt">Armado <b>↔</b> Explosionado</div><input type="range" id="vvex" min="0" max="100" value="0"><div class="vv-btns"><button id="vvbx">Explosionar</button><button id="vvbc">Centrar</button></div>
  <label><input type="checkbox" id="vvgl"> Vista cristal</label><label><input type="checkbox" id="vvin"> Ver el interior (rompeolas)</label><label><input type="checkbox" id="vvliq"> Líquido</label>
@@ -7621,15 +7562,15 @@ function vvMount(){
  const big=document.getElementById('vvbig');if(big){const v=+big.dataset.v;let t0=null;const f=ts=>{if(!big.isConnected)return;if(t0==null)t0=ts;const k=Math.min(1,(ts-t0)/1100),e=1-Math.pow(1-k,3);big.textContent=Math.round(v*e)+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
  requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fil,.fil2').forEach(el=>{el.style.strokeDasharray=el.dataset.fill+' '+el.dataset.len})));
  const tip=document.getElementById('vvtip'),rw=root.querySelector('.vv-radw');
- const kName=k=>k===c.rows.length?'Entrega al cliente':vvSh(c.rows[k].e);
+ const kName=k=>k===9?'Entrega al cliente':vvSh(c.rows[k].e);
  root.querySelectorAll('.vv-seg').forEach(g=>{const k=+g.dataset.k;
   g.addEventListener('mousemove',e=>{const r=c.rows[k]||{pct:c.ent?1:0,real:0,exp:0};const b=rw.getBoundingClientRect();tip.style.left=(e.clientX-b.left+12)+'px';tip.style.top=(e.clientY-b.top+12)+'px';tip.innerHTML=`<b>${k+1}. ${esc(kName(k))}</b><br>${Math.round(r.pct*100)}%${r.exp?' · '+nf(r.real,0)+' / '+nf(r.exp,0)+' h':''}`;tip.classList.add('on')});
   g.addEventListener('mouseleave',()=>tip.classList.remove('on'));
-  g.addEventListener('click',()=>{U.vivoK=k;root.querySelectorAll('.vv-seg').forEach(x=>x.classList.toggle('sel',+x.dataset.k===k));document.getElementById('vvinf').innerHTML=vvStageInfo(c,k);if(VV3){const m=vvMapK(k);const nB=VV3.sections.filter(s=>s.id<10).length;VV3.st.sel=m[0]===0?[0,nB-1]:m;syncSecs()}})});
+  g.addEventListener('click',()=>{U.vivoK=k;root.querySelectorAll('.vv-seg').forEach(x=>x.classList.toggle('sel',+x.dataset.k===k));document.getElementById('vvinf').innerHTML=vvStageInfo(c,k);if(VV3){const m=VV_MAP[k]||[-1,-1];const nB=VV3.sections.filter(s=>s.id<10).length;VV3.st.sel=m[0]===0?[0,nB-1]:m;syncSecs()}})});
  // 3D
- const cv=document.getElementById('vvcv');if(!cv)return;let T=null;try{T=Tank3D.init(cv,p.cap,{tipo:modeloDe(p)})}catch(e){console.error(e)}
+ const cv=document.getElementById('vvcv');if(!cv)return;let T=null;try{T=Tank3D.init(cv,p.cap)}catch(e){console.error(e)}
  if(!T){cv.parentNode.innerHTML='<div class="mut3" style="padding:30px">Este navegador no soporta la vista 3D (WebGL2).</div>';return}
- VV3=T;T.st.prog=VV_ET.map(n=>{const r=c.rows.find(x=>x.e===n);return r?r.pct:0}).concat([c.ent?1:0]);T.start();
+ VV3=T;const idx=VV_ET.map(()=>0);T.st.prog=c.rows.map(r=>r.pct).concat([c.ent?1:0]);T.start();
  const $=id=>document.getElementById(id);
  function syncSecs(){const pc=T.secPct();$('vvsecs').innerHTML=T.sections.map(s=>{const v=Math.round((pc[s.id]||0)*100);const on=T.st.sel[0]>=0&&s.id>=T.st.sel[0]&&s.id<=T.st.sel[1];return `<div class="vv-sec ${on?'on':''}" data-id="${s.id}"><div><span>${esc(s.name)}</span><b>${v}%</b></div><div class="b"><i style="width:${v}%" class="${v>=100?'ok':''}"></i></div></div>`}).join('');
   $('vvsecs').querySelectorAll('.vv-sec').forEach(el=>el.onclick=()=>{const id=+el.dataset.id;const same=T.st.sel[0]===id&&T.st.sel[1]===id;T.st.sel=same?[-1,-1]:[id,id];syncSecs()})}
@@ -7644,7 +7585,7 @@ function vvMount(){
  $('vvsh').onclick=()=>T.shake();
  $('vvod').onchange=e=>T.st.onlyDone=e.target.checked;
  $('vvau').onchange=e=>T.st.auto=e.target.checked;T.onUser=()=>{$('vvau').checked=false};
- if(U.vivoK!=null){const m=vvMapK(U.vivoK);const nB=T.sections.filter(s=>s.id<10).length;T.st.sel=m[0]===0?[0,nB-1]:m;syncSecs()}}
+ if(U.vivoK!=null){const m=VV_MAP[U.vivoK]||[-1,-1];const nB=T.sections.filter(s=>s.id<10).length;T.st.sel=m[0]===0?[0,nB-1]:m;syncSecs()}}
   Object.assign(A,{chkTog:t=>{t.classList.toggle('sel');chkCnt(t)},chkSelP:t=>{t.closest('.vv-db').querySelectorAll('.vv-ac:not(.ch):not(.na)').forEach(x=>x.classList.add('sel'));chkCnt(t)},chkSelAll:t=>{t.closest('.vv-db').querySelectorAll('.vv-ac').forEach(x=>x.classList.add('sel'));chkCnt(t)},chkSelNone:t=>{t.closest('.vv-db').querySelectorAll('.vv-ac.sel').forEach(x=>x.classList.remove('sel'));chkCnt(t)},vvMan:t=>{const p=S.proyectos.find(x=>x.num===U.vivoP);if(!p||!vvCan())return;p.exp=p.exp||{total:0,et:{},cerradas:[]};p.exp.man=p.exp.man||{};const e=t.dataset.e,v=+t.dataset.v;logH('Avance manual '+e,p.exp.man[e]==null?'':p.exp.man[e],v,p.num);p.exp.man[e]=v;p.exp.mod={ts:new Date().toISOString(),por:U.name+' ('+U.role+')'};save();U.vivoK=VV_ET.indexOf(e);renderPage(true);toast(e+': avance '+v+'%','ok')},
   chkPrint:t=>chkPrint(t.closest('.vv-cb').dataset.e,chkSel(t)),chkDo:t=>{const c=chkSel(t);if(!c.length){toast('Selecciona al menos una actividad.','wa');return}chkApply(t.closest('.vv-cb').dataset.e,c,t.dataset.m)}});
 Object.assign(A,{vivoT:t=>{U.vivoT=t.dataset.v;renderPage(true)},vivoG:t=>{U.vivoG=t.dataset.v;renderPage(true)},vivoK:t=>{U.vivoK=+t.dataset.k;U.vivoT='av';renderPage(true)},vivoSel:t=>{U.vivoP=t.dataset.p;U.vivoK=null;renderPage(true)}});
@@ -7668,10 +7609,10 @@ async function nbReloadAsg(R){
  catch(e){VV_ASGERR=(e&&e.message)||String(e)}}
 var VV_ASGERR='';var VV_OPEN=[];const vvHoy=()=>new Date(Date.now()-5*3600e3).toISOString().slice(0,10);const vvOpen=p=>VV_OPEN.filter(x=>x.proy===p&&x.dia===vvHoy());
 async function asgRpc(fn,args,okMsg,local){
- const k=vvK((args&&args._e)||'');
+ const k=VV_ET.indexOf((args&&args._e)||'');
  if(S.demo){local();renderPage(true);toast(okMsg,'ok');return true}
  if(NB.cbusy)return false;NB.cbusy=true;const a={...args};delete a._e;
- try{await nbRpc(fn,a);await nbReloadChk();U.vivoK=k>=0?k:U.vivoK;renderPage(true);toast(okMsg,'ok');return true}
+ try{const L=a.p_actividades;if(Array.isArray(L)&&L.length>50){for(let i=0;i<L.length;i+=50)await nbRpc(fn,{...a,p_actividades:L.slice(i,i+50)})}else await nbRpc(fn,a);await nbReloadChk();U.vivoK=k>=0?k:U.vivoK;renderPage(true);toast(okMsg,'ok');return true}
  catch(x){toast(nbMsg(x),'er');return false}finally{NB.cbusy=false}}
 function asgLocal(p,e,codes,tecs){codes.forEach(c=>{VV_ASG=VV_ASG.filter(x=>!(x.proy===p&&String(x.act)===String(c)&&!tecs.includes(x.tec)));tecs.forEach(t=>{const o=VV_ASG.find(x=>x.proy===p&&String(x.act)===String(c)&&x.tec===t);if(o){if(o.estado==='No realizada'){o.estado='Asignada';o.nota='';o.term=''}}else VV_ASG.push({proy:p,act:String(c),etapa:e,tec:t,estado:'Asignada',por:U.name||'',en:new Date().toISOString(),term:'',nota:''})})})}
 function vvQr(p){
@@ -7719,7 +7660,7 @@ function vvAsgPanel(p){
  const cn=vvCan();const L=VV_ASG.filter(x=>x.proy===p.num);const view=U.asgV||'act';
  const by={};L.forEach(x=>{(by[x.act]=by[x.act]||{act:x.act,etapa:x.etapa,t:[]}).t.push(x)});
  const rank=o=>o.t.some(x=>x.estado==='No realizada')?0:o.t.some(x=>x.estado==='Por confirmar')?1:2;const nAll=VV_ASG.length;
- const acts=Object.values(by).sort((a,b)=>rank(a)-rank(b)||VV_ETALL.indexOf(a.etapa)-VV_ETALL.indexOf(b.etapa)||String(a.act).localeCompare(String(b.act),'es',{numeric:true}));
+ const acts=Object.values(by).sort((a,b)=>rank(a)-rank(b)||VV_ET.indexOf(a.etapa)-VV_ET.indexOf(b.etapa)||String(a.act).localeCompare(String(b.act),'es',{numeric:true}));
  const nNr=acts.filter(o=>rank(o)===0).length,nPc=acts.filter(o=>rank(o)===1).length;const nT=new Set(L.map(x=>x.tec)).size;
  const stI=x=>x.estado==='No realizada'?'⚠':x.estado==='Por confirmar'?'⏳':'';
  const tg=(x,a)=>`<span class="vv-tg ${x.estado==='No realizada'?'nr':x.estado==='Por confirmar'?'pc':''}" title="${esc(vvTecNom(x.tec)+' · '+x.estado)}"><b>${esc(vvTecIni(x.tec))}</b> ${esc(vvTecNom(x.tec))} ${stI(x)}${x.ori==='Técnico'?'<span title="La tomó el técnico desde el QR">✋</span>':''}${cn?`<button data-act="asgDelT" data-a="${esc(String(a))}" data-c="${esc(x.tec)}" title="Quitar solo a este técnico">×</button>`:''}</span>`;
