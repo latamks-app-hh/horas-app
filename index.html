@@ -687,6 +687,56 @@ select.f2-av.C{background:rgba(34,197,94,.18);border-color:#16a34a;color:#4ade80
 
 .f2-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.f2-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1.5px solid var(--bd2);border-radius:99px;padding:4px 6px 4px 12px;font-weight:700;font-size:13px}.f2-chip button{border:0;background:var(--bd2);color:var(--tx);width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1}.f2-add{display:flex;gap:8px}.f2-add .inp{flex:1}
 
+#printSheet.apr div.pb{height:auto}
+#printSheet.apr div.pb:empty{height:0}
+#printSheet.apr h2{break-after:avoid;page-break-after:avoid}
+#printSheet.apr table.tb{break-inside:avoid;page-break-inside:avoid}
+#printSheet.apr .pjh2{margin-top:14px}
+#printSheet.apr .pjc{break-inside:avoid;page-break-inside:avoid;margin:0 0 12px;padding-bottom:10px;border-bottom:1.5px dashed #cbd5e1}
+#printSheet.apr .pjc .kp{margin-top:6px}
+#printSheet.apr .pjb{display:grid;grid-template-columns:110px 1.35fr 1fr;gap:14px;align-items:start;margin-top:8px}
+#printSheet.apr .pjr svg{display:block;margin:0 auto}
+#printSheet.apr .st{font-size:10px;font-weight:700;color:#0b4f7a;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+#printSheet.apr .plg{font-size:8.5px;color:#475569;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+#printSheet.apr .plg i{display:inline-block;width:9px;height:7px;border-radius:2px;margin-right:2px;vertical-align:middle}
+#printSheet.apr .sbar{display:flex;gap:2px}
+#printSheet.apr .sbar i{flex:1;height:8px;border-radius:2px}
+#printSheet.apr .le{display:flex;flex-direction:column;gap:3px}
+#printSheet.apr .le>div{display:grid;grid-template-columns:74px 1fr auto;gap:6px;align-items:center;font-size:9.5px}
+#printSheet.apr .le span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#334155}
+#printSheet.apr .le em{display:flex;height:8px;background:#f1f5f9;border-radius:2px;overflow:hidden}
+#printSheet.apr .le em i{display:block;height:100%}
+#printSheet.apr .le b{font-size:9.5px}
+#printSheet.apr .le u{text-decoration:none;color:#dc2626}
+#printSheet.apr .pji{display:flex;flex-direction:column;gap:3px;font-size:10.5px;margin-top:8px}
+#printSheet.apr .pji>div{padding:1px 8px}
+#printSheet.apr .pjh{margin-top:6px;font-size:10px;line-height:1.45;color:#1f2937}
+#printSheet.apr .pjh span{display:block}
+#printSheet.apr .mu{color:#64748b;font-size:9.5px}
+#printSheet.apr .et{font-size:10px;color:#334155;margin:4px 0 3px}
+#printSheet.apr table.hd{table-layout:fixed}
+#printSheet.apr table.hd td{height:20mm;vertical-align:middle}
+#printSheet.apr .hd .lge,#printSheet.apr .hd .lga{text-align:center;padding:3px}
+#printSheet.apr .hd .lge img{max-width:25mm;max-height:16mm;display:block;margin:0 auto}
+#printSheet.apr .hd .lga img{max-width:20mm;max-height:16mm;display:block;margin:0 auto}
+#printSheet.apr .hd .lgt{display:block;font-size:11px;font-weight:800;color:#0b4f7a;letter-spacing:.05em;line-height:1.2}
+#printSheet.apr table.fm2{margin-top:18px;break-inside:avoid;page-break-inside:avoid}
+#printSheet.apr table.fm2 td{border:none;text-align:center;font-size:10px;color:#334155;width:50%;padding:0 18px;vertical-align:bottom}
+#printSheet.apr .fm2 .fs{height:18mm;border-bottom:1px solid #222;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
+#printSheet.apr .fm2 .fs img{max-height:17mm;max-width:60mm}
+#printSheet.apr .fm2 .fph{font-size:9px;color:#94a3b8;border:1px dashed #cbd5e1;padding:4px 10px;margin-bottom:4px}
+#printSheet.apr .fm2 b{display:block;font-size:11px;color:#111}
+@media print{html,body{background:#fff !important}}
+#printSheet.apr{padding:0 1px;box-sizing:border-box}
+#printSheet.apm table.hd{table-layout:auto}
+#printSheet.apm table.hd td{height:18mm;vertical-align:middle}
+#printSheet.apm .hd .lge,#printSheet.apm .hd .lga{text-align:center;padding:3px}
+#printSheet.apm .hd .lge{width:30mm}#printSheet.apm .hd .lga{width:24mm}
+#printSheet.apm .hd .lge img{max-width:26mm;max-height:15mm;display:block;margin:0 auto}
+#printSheet.apm .hd .lga img{max-width:20mm;max-height:15mm;display:block;margin:0 auto}
+#printSheet.apm .fm .fsm{height:14mm;display:flex;align-items:flex-end;justify-content:center}
+#printSheet.apm .fm .fsm img{max-height:13mm;max-width:50mm}
+#printSheet.apm .fm .fnm{display:block;font-size:10.5px}
 </style></head>
 <body>
 <div class="app" id="app"></div>
@@ -1728,7 +1778,7 @@ function doGet(){
   var sh=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('REGISTROS_HH');
   return ContentService.createTextOutput(JSON.stringify(sh.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
 }`;
-const APP_VER='5.18.0';
+const APP_VER='5.18.1';
 const DEFAULT_URL=location.href.split('#')[0];
 function qrUrl(){return ((S.settings.url||'').trim()||DEFAULT_URL).split('#')[0]+'#captura'}
 /* ---------- Medidor de uso de la base de datos (solo Gerencia) ---------- */
@@ -5638,13 +5688,13 @@ async function apVSave(){apVRead();const v=AP_ED.v;
 function apVDel(){const id=AP_ED&&AP_ED.v.id;if(!id)return;confirmM('Eliminar visita','Se borra la visita y todas sus observaciones. No se puede deshacer.','Eliminar',async()=>{closeModal();if(S.demo){AP.vis=AP.vis.filter(v=>v.id!==id);AP.obs=AP.obs.filter(o=>o.visita_id!==id);renderPage(true);return}try{await nbReq('DELETE','/rest/v1/visitas_cliente?id=eq.'+id,{headers:{Prefer:'return=minimal'}});toast('Visita eliminada','ok');await apLoad(true)}catch(e){toast(nbMsg(e),'er')}},1)}
 function apMatHtml(id){const v=AP.vis.find(x=>x.id===id);if(!v)return '';const p=S.proyectos.find(x=>x.num===v.proyecto)||{};const os=AP.obs.filter(o=>o.visita_id===id).sort((a,b)=>(a.orden||0)-(b.orden||0));const ob=os.filter(o=>o.tipo!=='Conformidad'),cf=os.filter(o=>o.tipo==='Conformidad');
  const reg=ob.filter(o=>apIsReg(o)).length;const gate=!ob.some(o=>(o.criticidad==='C'||o.criticidad==='M')&&o.estado!=='Cerrada'&&o.estado!=='Corregida');
- return `<div class="apmp"><table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD</small><b>Matriz de evaluación · Inspección del cliente</b></td><td class="cv"><div><span>Proyecto</span><b>${esc(v.proyecto)}</b></div><div><span>Fecha</span><b>${apD(v.fecha)}</b></div></td></tr></table>
+ return `<div class="apmp"><table class="hd"><tr><td class="lge"><img src="${window.LOGO_CO||''}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD</small><b>Matriz de evaluación · Inspección del cliente</b></td><td class="cv"><div><span>Proyecto</span><b>${esc(v.proyecto)}</b></div><div><span>Fecha</span><b>${apD(v.fecha)}</b></div></td><td class="lga"><img src="${LOGO}" alt="Latamks HH"></td></tr></table>
  <table class="dt"><tr><td><span>Cliente</span>${esc(p.cliente||'')}</td><td><span>Tanque</span>${p.cap?nf(p.cap,0)+' gal':''}</td><td><span>Tipo de visita</span>${esc(v.tipo||'')}</td><td><span>Inspector del cliente</span>${esc(v.inspector||'')}</td><td><span>Avance del tanque</span>${v.avance_pct!=null?v.avance_pct+' %':''}</td><td><span>Resultado</span>${esc(v.resultado||'')}</td></tr></table>
  <table class="ob"><thead><tr><th>#</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Hallazgo</th><th>Estado</th></tr></thead><tbody>${ob.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${AP_SEV[o.criticidad]?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[apYR(o)]||AP_REG.NO)[0]}</td><td>${esc(o.hallazgo_codigo||'')}</td><td>${esc(o.estado||'')}</td></tr>`).join('')||'<tr><td colspan="7">Sin observaciones</td></tr>'}</tbody></table>
  ${cf.length?`<p class="cf"><b>Conformidades:</b> ${cf.map(o=>esc(o.texto)).join(' · ')}</p>`:''}
  <table class="rs"><tr>${AP_SEVK.map(s=>`<td><span>${AP_SEV[s][0]}</span><b>${ob.filter(o=>o.criticidad===s).length}</b></td>`).join('')}<td><span>Ya registradas</span><b>${ob.length?Math.round(100*reg/ob.length):0} %</b></td><td><span>Quality Gate</span><b>${gate?'Apto':'No apto'}</b></td></tr></table>
  ${v.notas?`<p class="cf"><b>Notas:</b> ${esc(v.notas)}</p>`:''}
- <table class="fm"><tr><td>Inspector de Calidad Latamks<br><br></td><td>Supervisor de producción<br><br></td><td>Inspector del cliente<br><br></td></tr></table></div>`}
+ <table class="fm"><tr><td><div class="fsm"><!--FIRMA_CAL--></div><b class="fnm"><!--NOM_CAL--></b>Inspector de Calidad Latamks</td><td>Supervisor de producción<br><br></td><td>Inspector del cliente<br><br></td></tr></table></div>`}
 function apPrintHtml(html,cls){const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className=cls;ps.innerHTML=html;
  document.documentElement.setAttribute('data-theme','light');const limp=()=>{window.removeEventListener('afterprint',limp);setTimeout(()=>{ps.className='';ps.innerHTML='';if(th)document.documentElement.setAttribute('data-theme',th)},300)};window.addEventListener('afterprint',limp);setTimeout(()=>{try{window.print()}catch(e){toast('La impresión no está disponible aquí.');limp()}},250)}
 function apVPrint(id){const h=apMatHtml(id);if(h)apPrintHtml(h,'apm')}
@@ -5720,7 +5770,7 @@ function apInforme(){
  const noReg=ob.filter(o=>!isReg(o)&&isCer(o));
  const det=(rows)=>`<table class="tb"><thead><tr><th>Proyecto</th><th>Visita</th><th>Observación del cliente</th><th>Zona</th><th>Criticidad</th><th>¿Ya registrada?</th><th>Estado</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.v.proyecto)}</td><td>${apD(o.v.fecha)}</td><td>${esc(o.texto)}</td><td>${esc(o.zona||'')}</td><td><b style="color:${o.criticidad?AP_SEV[o.criticidad][1]:'#000'}">${o.criticidad?AP_SEV[o.criticidad][0]:''}</b></td><td>${(AP_REG[apYR(o)]||AP_REG.NO)[0]}</td><td>${esc(o.estado||'')}</td></tr>`).join('')}</tbody></table>`;
  const ps=$('#printSheet');const th=document.documentElement.getAttribute('data-theme');ps.className='apr';
- ps.innerHTML=`<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>Informe de inspecciones del cliente</b><i>Comparación con el control interno de Latamks</i></td><td class="cv"><div><span>Alcance</span><b>${esc(apInfAlcance())}</b></div><div><span>Periodo</span><b>${apD(f1)} – ${apD(f2)}</b></div><div><span>Generado</span><b>${apD(today())} · ${esc(U.name)}</b></div></td></tr></table>
+ ps.innerHTML=`<table class="hd"><tr><td class="lge"><img src="${window.LOGO_CO||''}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>Informe de inspecciones del cliente</b><i>Comparación con el control interno de Latamks</i></td><td class="cv"><div><span>Alcance</span><b>${esc(apInfAlcance())}</b></div><div><span>Periodo</span><b>${apD(f1)} – ${apD(f2)}</b></div><div><span>Generado</span><b>${apD(today())} · ${esc(U.name)}</b></div></td><td class="lga"><img src="${LOGO}" alt="Latamks HH"></td></tr></table>
  <div class="kp"><div><b>${V.length}</b><span>visitas</span></div><div><b>${nums.length}</b><span>proyectos</span></div><div><b>${ob.length}</b><span>observaciones</span></div><div class="q1"><b>${pReg} %</b><span>ya registradas (meta ${AP_META} %)</span></div><div class="q2"><b>${pr(cer)} %</b><span>cerradas o corregidas</span></div><div class="q3"><b>${ob.filter(o=>o.criticidad==='C').length}</b><span>críticas</span></div><div class="q4"><b>${cf.length}</b><span>conformidades</span></div></div>
  <h2>1. Lectura del periodo</h2><ul class="lec">${L.map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="two"><div><h2>2. ¿Lo teníamos registrado?</h2>${bar([[reg,'#0ea5e9','Ya registrada'],[des,'#8b5cf6','Registrada después'],[no,'#94a3b8','No estaba registrada']])}</div>
@@ -5820,7 +5870,7 @@ KV.apAbi=function(){const D=apKD(),head=mh('Observaciones del cliente sin cerrar
 const apInP=d=>{d=String(d||'').slice(0,10);return !!d&&(!AP.d1||d>=AP.d1)&&(!AP.d2||d<=AP.d2)};
 const apPer=()=>AP.d1||AP.d2?(AP.d1?apD(AP.d1):'inicio')+' – '+(AP.d2?apD(AP.d2):'hoy'):'Todo el historial';
 function apRepHead(tit,sub,extra){return `<table class="hd"><tr><td class="lg"><img src="${LOGO}" alt="Latamks"></td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>${tit}</b><i>${sub}</i></td><td class="cv">${extra.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</td></tr></table>`}
-const apRepFirm=()=>`<table class="fm"><tr><td>Elaboró · Control de Calidad</td><td>Revisó · Gerencia</td></tr></table>`;
+const apRepFirm=()=>apRepFirm2();
 const apLecTxt=A=>`<ul class="lec">${A.map(a=>`<li><b style="color:${{er:'#dc2626',wa:'#d97706',ok:'#16a34a',in:'#0284c7'}[a.n]}">●</b> <b>${a.t}.</b> ${a.s}</li>`).join('')}</ul>`;
 function apEvents(p,k){const E=[];const add=(f,t,c,x)=>{if(f)E.push({f:String(f).slice(0,10),t,c,x:x||''})};
  add(p.inicio,'Inicio del proyecto','#0284c7');
@@ -6476,6 +6526,88 @@ function apVAn(id){const v=AP.vis.find(x=>x.id===id);if(!v)return;const D=apVisD
  const stg=$('#v3st');APV3=AP3D.view(stg,{cap:p?p.cap:10000,zones:D.zones,onPick:z=>panel(z),onHover:(s,e)=>{if(s&&e){$('#apTip').innerHTML=`<b>${esc(s.z)}</b><br>${s.n} observaci${s.n>1?'ones':'ón'} · ${s.sub}`;$('#apTip').style.opacity=1;$('#apTip').style.left=Math.min(e.clientX+14,innerWidth-340)+'px';$('#apTip').style.top=(e.clientY+14)+'px'}else $('#apTip').style.opacity=0}});
  $('#v3ex').oninput=e=>APV3.explode(e.target.value/100);$('#v3xr').onclick=e=>{const on=!e.currentTarget.classList.contains('on');e.currentTarget.classList.toggle('on',on);APV3.xray(on)}}
 Object.assign(A,{apVAn:(t,e)=>{if(e)e.stopPropagation();apVAn(t.dataset.id)},apVInf:(t,e)=>{if(e)e.stopPropagation();const v=AP.vis.find(x=>x.id===t.dataset.id);if(v){closeModal();apVisRep([v],true)}},apInf:()=>apVisRepF()});
+
+/* ---------- v5.18.1 · Informe de avance: informe resumido + anexo de evidencias aparte ---------- */
+const apInfAvanceFull=apInfAvance;
+let AP_AVARGS=null,AP_ANX=false,AP_RESETANX=()=>{};
+/* encabezado único para todos los informes: logo de la compañía + título + datos + logo de la app */
+const apLogoEmp=()=>window.LOGO_CO||'';
+/* firma digital: el informe lleva marcadores y al imprimir se ponen las firmas guardadas (tabla fmt_firmas) */
+function apRepFirm2(){return `<table class="fm fm2"><tr><td><div class="fs"><!--FIRMA_CAL--></div><b><!--NOM_CAL--></b>Elaboró · Control de Calidad</td><td><div class="fs"><!--FIRMA_GER--></div><b><!--NOM_GER--></b>Revisó · Gerencia</td></tr></table>`}
+async function apFirmas(){const o={cal:null,ger:null};try{if(window.fsLoad)await window.fsLoad()}catch(e){}
+ const k=window.myK?window.myK():'',me=window.FS&&FS.me&&FS.me.img?{img:FS.me.img,nombre:FS.me.nombre||U.name}:null;
+ if(me&&k==='cal')o.cal=me;if(me&&k==='ger')o.ger=me;
+ if(!o.cal&&!S.demo&&NB.sess){try{const r=await nbSel('fmt_firmas','select=img,nombre,rol,actualizado&rol=eq.Calidad&order=actualizado.desc&limit=1');if(r&&r[0]&&r[0].img)o.cal={img:r[0].img,nombre:r[0].nombre||''}}catch(e){}}
+ return o}
+{const _p=apPrintHtml;apPrintHtml=async function(html,cls){if(typeof html==='string'&&html.includes('<!--FIRMA_CAL-->')){const f=await apFirmas();const im=x=>x?`<img src="${x.img}" alt="Firma">`:'';
+  const R=(h,k,v)=>h.split(k).join(v);html=R(R(R(R(html,'<!--FIRMA_CAL-->',im(f.cal)),'<!--NOM_CAL-->',esc(f.cal?f.cal.nombre:'')||'&nbsp;'),'<!--FIRMA_GER-->',im(f.ger)),'<!--NOM_GER-->',esc(f.ger?f.ger.nombre:'')||'&nbsp;')}
+ return _p(html,cls)}}apRepHead=function(t,s,m){if(AP_ANX){t='Anexo de evidencias · avance de calidad';s='Detalle completo por proyecto: ruta de etapas, línea de tiempo, liberaciones, hallazgos y visitas'}
+ const le=apLogoEmp(),emp=le?`<img src="${le}" alt="${esc(S.settings.empresa||'Latamks')}">`:`<span class="lgt">${esc(S.settings.empresa||'LATAMKS S.A.S.')}</span>`;
+ return `<table class="hd"><colgroup><col style="width:28mm"><col><col style="width:58mm"><col style="width:24mm"></colgroup><tr><td class="lge">${emp}</td><td class="ti"><small>CONTROL DE CALIDAD · ${esc(S.settings.empresa||'LATAMKS S.A.S.')}</small><b>${t}</b><i>${s}</i></td><td class="cv">${m.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</td><td class="lga"><img src="${LOGO}" alt="Latamks HH"></td></tr></table>`};
+{const _c=apAvCover,_ps=apProjSec;
+ apAvCover=function(C){return AP_ANX?'':_c(C)};
+ let nAnx=0;apProjSec=function(p,f){if(AP_ANX)return _ps(p,nAnx++===0?true:f);return _ps(p,f)};
+ AP_RESETANX=()=>{nAnx=0};}
+apInfAvance=function(P0,alc0,mode){
+ if(!mode){AP_AVARGS=[P0,alc0];
+  openModal(mh('Informe de avance de calidad')+`<p class="mut" style="margin-bottom:14px">¿Qué documento necesitas?</p>
+  <div style="display:grid;gap:10px">
+   <button class="btn pri" data-act="apAvRes" style="text-align:left;padding:12px 14px;height:auto;display:block"><b style="display:block;font-size:14px">Informe (para presentar)</b><span style="font-size:12px;opacity:.85">Indicadores, gráficos y una ficha corta por proyecto. Para gerencia, dueños y socios.</span></button>
+   <button class="btn" data-act="apAvFull" style="text-align:left;padding:12px 14px;height:auto;display:block"><b style="display:block;font-size:14px">Anexo de evidencias</b><span style="font-size:12px;opacity:.85">Toda la evidencia: ruta de etapas, línea de tiempo, cada liberación, hallazgos y visitas. Para investigación y auditoría.</span></button>
+  </div>`);return}
+ if(mode==='full'){AP_ANX=true;AP_RESETANX();try{return apInfAvanceFull(P0,alc0)}finally{AP_ANX=false}}
+ const P=P0||(AP.v==='uno'?S.proyectos.filter(p=>p.num===AP.p):apSelP());if(!P.length){toast('No hay proyectos en este filtro.','wa');return}
+ const C=P.map(p=>({p,k:apCalc(p)}));
+ const res=P.length>1?apAvCover(C):'';
+ apPrintHtml(apRepHead('Informe de avance de calidad','Avance, liberaciones, hallazgos y cliente por proyecto',[['Alcance',esc(alc0||(AP.v==='uno'?'Proyecto '+AP.p:(AP.vps.length?'Proyectos '+AP.vps.join(', '):AP_SCN[AP.sc])))],['Proyectos',P.length],['Generado',apD(today())+' · '+esc(U.name)]])+res+`<h2 class="pjh2">${P.length>1?'6. Ficha por proyecto':'Ficha del proyecto'}</h2><div class="pjw">${C.map(({p,k})=>apProjCard(p,k)).join('')}</div><p class="nt">La evidencia completa (cada liberación, eventos de la línea de tiempo, hallazgos y visitas) está en el <b>Anexo de evidencias</b>, que se descarga aparte.</p>`+apRepFirm(),'apr')};
+Object.assign(A,{apAvRes:()=>{closeModal();const a=AP_AVARGS||[];apInfAvance(a[0],a[1],'res')},apAvFull:()=>{closeModal();const a=AP_AVARGS||[];apInfAvance(a[0],a[1],'full')}});
+
+/* plan vs real: barra del plan (inicio → entrega), barra real (inicio → hoy o fin) y HH por semana */
+function apPlanReal(p,k){
+ const D=x=>x?new Date(x+'T12:00:00'):null,ds=Object.keys(k.dia||{}).sort();
+ const i0=D(p.inicio)||D(ds[0]),en=D(p.entrega),hoy=D(today()),f1=ds.length?D(ds[ds.length-1]):null;
+ if(!i0)return '<div class="mu">Sin fecha de inicio.</div>';
+ const fin=k.fin&&f1?f1:hoy,a=new Date(Math.min(i0,D(ds[0])||i0)),b=new Date(Math.max(en||fin,fin,f1||fin));const span=Math.max(1,(b-a)/864e5);
+ const W=300,x=d=>8+((d-a)/864e5)/span*(W-16);
+ const wk={};ds.forEach(d=>{const t=D(d),w=Math.floor((t-a)/864e5/7);wk[w]=(wk[w]||0)+(+k.dia[d]||0)});const mx=Math.max(1,...Object.values(wk));const bw=Math.max(3,7/span*(W-16)-2);
+ const bars=Object.entries(wk).map(([w,h])=>{const xx=x(new Date(+a+w*7*864e5));const hh=Math.max(1.5,h/mx*22);return `<rect x="${xx}" y="${26-hh}" width="${bw}" height="${hh}" rx="1" fill="#94a3b8"/>`}).join('');
+ const late=en&&fin>en;
+ return `<svg viewBox="0 0 ${W} 66" width="100%" height="66" role="img" aria-label="Plan contra real">${bars}
+ ${en?`<rect x="${x(i0)}" y="31" width="${Math.max(2,x(en)-x(i0))}" height="9" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width=".8"/>`:''}
+ <rect x="${x(i0)}" y="43" width="${Math.max(2,(en&&late?x(en):x(fin))-x(i0))}" height="9" rx="2" fill="#16a34a"/>
+ ${late?`<rect x="${x(en)}" y="43" width="${Math.max(2,x(fin)-x(en))}" height="9" rx="2" fill="#dc2626"/>`:''}
+ <line x1="${x(hoy)}" x2="${x(hoy)}" y1="0" y2="54" stroke="#7c3aed" stroke-dasharray="2 2"/>
+ <text x="${x(i0)}" y="63" font-size="8" fill="#334155">${apD(p.inicio||ds[0])}</text>
+ ${en?`<text x="${x(en)}" y="63" font-size="8" fill="#2563eb" text-anchor="${x(en)>W-40?'end':'middle'}">entrega ${apD(p.entrega)}</text>`:''}
+ </svg><div class="plg"><i style="background:#94a3b8"></i>HH por semana <i style="background:#dbeafe;border:1px solid #2563eb"></i>plan <i style="background:#16a34a"></i>real ${late?'<i style="background:#dc2626"></i>atraso':''} <i style="background:#7c3aed"></i>hoy</div>`}
+
+/* liberaciones por etapa: aprobadas / rechazadas / pendientes */
+function apLibEt(k){
+ const G={};(k.L||[]).forEach(l=>{const e=l.etapa||'—';const g=G[e]||(G[e]={n:0,ok:0,no:0});g.n++;if(l.estado==='Liberada')g.ok++;else if(l.estado==='Rechazada')g.no++});
+ const E=Object.keys(G).sort((a,b)=>{const ia=VV_ET.indexOf(a),ib=VV_ET.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+ if(!E.length)return '<div class="mu">Sin liberaciones registradas.</div>';
+ const mx=Math.max(...E.map(e=>G[e].n)),sh=E.slice(0,6);
+ return `<div class="le">${sh.map(e=>{const g=G[e],pe=g.n-g.ok-g.no;return `<div><span>${esc(e)}</span><em><i style="width:${g.ok/mx*100}%;background:#16a34a"></i><i style="width:${g.no/mx*100}%;background:#dc2626"></i><i style="width:${pe/mx*100}%;background:#cbd5e1"></i></em><b>${g.ok}/${g.n}${g.no?` <u>${g.no} rech.</u>`:''}</b></div>`}).join('')}${E.length>6?`<div class="mu">+ ${E.length-6} etapa(s) más en el anexo.</div>`:''}</div>`}
+
+function apProjCard(p,k){
+ const g=!k.H.length?'Sin hallazgos':k.gate?'Apto para visita final':'No apto';
+ const A=apAnalisis(p,k).filter(a=>a.n==='er'||a.n==='wa').slice(0,2);
+ const I=apCong(p,k).filter(x=>x.s==='er').slice(0,2);
+ const R=k.rows,nT=R.filter(r=>r.st==='term').length,cur=R.filter(r=>r.st==='curso').map(r=>r.e);
+ const HA=k.hAbL||[];
+ const ring=apRing4(k,p,true).svg.replace('width="240" height="240"','width="104" height="104"');
+ const pts=[...A.map(a=>({c:a.n==='er'?'#dc2626':'#d97706',t:`<b>${a.t}.</b> ${a.s}`})),...I.map(x=>({c:'#dc2626',t:`<b>No cuadra:</b> ${esc(x.t)}`}))].slice(0,3);
+ return `<div class="pjc">
+ <div class="ph"><div><span>Proyecto</span><b class="pn">${esc(p.num)}</b></div><div><span>Tanque</span><b>${nf(p.cap,0)} gal${p.comp?' · '+esc(p.comp)+'C':''}</b></div><div><span>Cliente</span><b>${esc(p.cliente||'')}</b></div><div><span>Inicio / entrega</span><b>${apD(p.inicio)} → ${apD(p.entrega)}</b></div><div><span>Estado</span><b>${esc(p.estado)}${k.atraso?' · vencida '+k.atraso+' d':''}</b></div><div class="avc"><span>Avance</span><b>${k.av} %</b><i><u style="width:${k.av}%"></u></i></div><div class="${k.gate&&k.H.length?'ok':!k.H.length?'':'no'}"><span>Quality Gate</span><b>${g}</b></div></div>
+ <div class="kp k6"><div><b>${nf(k.hh,0)}</b><span>HH registradas</span></div><div class="q2"><b>${k.lib}/${k.L.length}</b><span>liberaciones aprobadas</span></div><div class="${k.rech?'q3':''}"><b>${k.rech}</b><span>rechazadas</span></div><div class="${k.critAb?'q3':''}"><b>${HA.length}</b><span>hallazgos abiertos (${k.critAb} críticos)</span></div><div class="q1"><b>${k.obs.length}</b><span>obs. del cliente</span></div><div class="q4"><b>${k.conf.length}</b><span>conformidades</span></div></div>
+ <div class="pjb">
+  <div class="pjr">${ring}<div class="mu" style="text-align:center">¿Cuadra todo?</div></div>
+  <div class="pjt"><div class="st">Tiempo: plan contra real</div>${apPlanReal(p,k)}<div class="et">Etapas: ${nT} de ${R.length} terminadas${cur.length?' · en curso: '+cur.map(esc).join(', '):''}</div><div class="sbar">${R.map(r=>`<i style="background:${AP_STC[r.st]}"></i>`).join('')}</div></div>
+  <div class="pjl"><div class="st">Liberaciones por etapa</div>${apLibEt(k)}</div>
+ </div>
+ ${pts.length?`<div class="pji">${pts.map(x=>`<div style="border-left:3px solid ${x.c}">${x.t}</div>`).join('')}</div>`:`<div class="pji"><div style="border-left:3px solid #16a34a;color:#166534"><b>Avance, liberaciones y calidad cuadran.</b></div></div>`}
+ ${HA.length?`<div class="pjh"><b>Hallazgos abiertos (${HA.length}):</b> ${HA.slice(0,3).map(h=>`<span>${esc(h.codigo)} · ${esc(h.zona||h.etapa||'')}: ${esc((h.desc||'').length>80?(h.desc||'').slice(0,78)+'…':(h.desc||''))}</span>`).join('')}${HA.length>3?`<span class="mu">+ ${HA.length-3} más en el anexo.</span>`:''}</div>`:''}
+ </div>`}
 
 PAGES.analisis=pAnalisis;PAGES.visitas=pVisitas;
 
@@ -8167,7 +8299,7 @@ const DOCS=['Plano de cotización con firma autorizada','Planos como construido 
 const ITS=[['Plano','Medidas generales cuerpo del tanque'],['Plano','Rolado cuerpo del tanque'],['Acabados superficiales','Sin rayones profundos en la superf.'],['Acabados superficiales','Sin hundimientos o golpes'],['Acabados superficiales','Sin oxidación superf. (interna/externa)'],['Acabados superficiales','Sin rebabas en las piezas'],['Acabados superficiales','Buena presentación de la soldadura'],['Prueba','Prueba de hermeticidad']];
 const nowS=()=>new Date().toLocaleDateString('es-CO')+' '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
 const ini2n=n=>String(n||'').split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,3).toUpperCase();
-const myK=()=>RK[U.role]||'';
+const myK=()=>RK[U.role]||'';window.myK=myK;window.LOGO_CO=LOGO_CO;window.fsLoad=fsLoad;
 const canSign=()=>!NB.guest&&!isAud()&&!!myK();
 /* ---------- proyecto → datos cotizados ---------- */
 function pInfo(pn){const p=S.proyectos.find(x=>x.num===pn)||{};const semi=modeloDe(p)==='semi12k';const tk=fqTk(p);
